@@ -1,41 +1,60 @@
 # Ciudad Talento
 
-Ciudad Talento is a startup atlas and founder outreach workspace for Greater Bengaluru. Map pins and listings share the same search, sector and hiring filters. Each company profile links its founder information to public sources and shows openings from the employer. Signed-in users can compare their private résumé with a role and review an introduction.
+**A Bengaluru job search can start on a map and end with a relevant introduction to a founder.** Explore a company, check what it is hiring for, see which part of your résumé connects to the work, and turn that evidence into an email you can edit.
 
-## Start locally
+![Ciudad Talento’s Bengaluru pixel atlas, with the Hiring now filter enabled, employer pins and a list of open roles](docs/bengaluru-atlas.webp)
 
-Run `npm ci` and `npm start` with Node.js 20.19 or later. Open [the atlas](http://localhost:4190/). Public browsing works without authentication. Use the map-style selector to compare the street map with the illustrated pixel overlay. The pixel map is selected on first use. The selector remembers the visitor’s preferred style. [Pixel preview](http://localhost:4190/?theme=pixel)
+## Try the assessment workflow
 
-## Connect the shared catalogue and accounts
+| Step | What to try |
+| --- | --- |
+| **Find an opening** | On the map, turn on **Hiring now**. Open a company pin or use Listings to search by sector or role. The employer’s application link opens from its profile. The **Ask** panel can also answer a question such as “Which companies are hiring for Python?” using the current catalogue. |
+| **Find a founder** | Sign in with Google. In **Profile**, enter a target role and interests, or upload a text-based PDF or TXT résumé. Open **Founder matches** to see ranked founders with the terms behind each match. |
+| **Check the evidence** | Open a company profile. Read the founder’s background and source links, check the contact’s published purpose, then expand **Your résumé match** to inspect the relevant excerpt. |
+| **Tailor the résumé** | Choose a role in the editor. Review suggestions, accept individual highlights, and save a version for that role. Download a PDF or editable LaTeX in a classic, technical or compact layout. |
+| **Try the outreach** | Use a résumé excerpt in the founder introduction. Edit the draft, then use **Open test email to myself** to open your mail client. After sending and checking your own inbox, record **Test sent**. Saved drafts and follow-ups appear in your outreach tracker. |
 
-1. Create or select a Supabase project. Apply the two SQL migrations in numerical order to a new project schema.
-2. Enable the Google provider and disable all other sign-in providers and methods. Configure the Google Cloud OAuth client with the Supabase callback URI shown in the provider settings. Add the app’s own `/auth/callback` URI to Supabase’s redirect allowlist. The project uses Google’s identity permission to log in. [Google sign-in setup](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
-3. Copy `.env.example` to `.env` and configure the app origin, URL, and publishable key. Use HTTPS on the public origin. Keep the Google client secret in the provider settings. The site uses server-managed HTTP-only cookies.
-4. The local file registry in `data/directory.json` contains five researched companies and citations. To bootstrap a project, run `node scripts/atlas-import.js > atlas-import.sql` with the file registry selected, review the generated public catalogue transaction, and run it in the SQL editor. Set `ATLAS_CATALOGUE=supabase` to read published listings from the new project. The regional discovery snapshot is merged with these records. The public listing policy permits reads of published profiles and reserves edits for administrators.
-5. As an administrator, enter approved company records and their public Ashby or Greenhouse board keys into `companies` and `job_sources`. Enter source-confirmed founders and published professional contacts into the catalogue tables. Keep referral-only addresses labelled with that purpose. Do not put personal addresses or contact guesses into this catalogue.
-6. Give the separate refresh process its Supabase service-role secret. Schedule `npm run refresh` once per day on the worker host. Set `REFRESH_TIME_ZONE` to the local calendar used to deduplicate runs. The script reads enabled sources dynamically. Failed feeds retain their previous state. Successful feeds update existing roles and close roles that disappeared from the feed.
+## What the numbers mean
 
-## Explorer data
+The **7 December 2026** catalogue check found **326 distinct Bengaluru application URLs** across **11 employers**. Nine employer boards supplied 317 of them. Twelve sampled application links across those nine boards returned HTTP 200. Job availability changes, so each company profile links back to the employer.
 
-The map reads the catalogue at runtime. The public discovery worker reads organization facts from the Bangalore Startup Map homepage and employer-owned public boards. December 7 verification found 326 unique regional application links. The app labels missing founder records and published contact types. Application counts can change on the next refresh. The explorer refreshes each employer feed on demand after its 24-hour cache expires. It supports Ashby, Greenhouse and job postings embedded in employer career pages as structured data. Unstructured careers pages remain available as links. Each listing distinguishes a city reference, approximate area or public office pin. The map uses straight-line distance from an optional browser location. Résumé data and coordinates from users never enter the public feed cache.
+The same check found 1,095 source organization records on Bangalore Startup Map, including venture firms. After combining sources, there were 1,102 Bengaluru organization records, 533 with a named founder, and four with a sourced work email. One founder published their address specifically for referrals. Company inboxes carry their published purpose. Office pins distinguish approximate areas and city-level references. [Regional directory source](https://www.bangalorestartupmap.com/) · [Map credits](public/maps/attribution.txt)
 
-Startup news comes from an RSS feed with a one-hour cache. Visitors can filter headlines by publisher or topic. Topic labels are derived from headline text. Both map styles clip to the Karnataka GIS outlines for Bengaluru Urban and the adjoining northern and southern districts. At overview zoom the pixel map uses an illustrated city centre. At street zoom it redraws OpenFreeMap road and building vectors at device resolution. [Map credits](public/maps/attribution.txt)
+**Founder ranking** gives extra weight to title matches and terms that are uncommon across the candidate roles. Each recommendation can draw on three separately labelled inputs: words in the résumé, facts the user entered in their profile, and their target role or interests. A declared interest can improve the order without becoming a claim of experience. [Ranking implementation](src/resume.js)
 
-## Account and résumé flow
+**Role keyword coverage** in the editor is a different measure. For example, a draft matching eight of twenty distinct indexed role terms shows 40%. The denominator comes from the available job title and description terms. This percentage measures text overlap. It has no calibration against interviews, hiring decisions or employers’ applicant tracking systems.
 
-- First Google sign-in creates the display-name profile. Users can edit their name, education, previous companies, skills, target role, and interests. Education, skills and interests found under explicit résumé headings can be reviewed and copied into the profile.
-- Upload a text-based PDF of up to 15 pages or a UTF-8 TXT résumé, up to 4 MB. The source file is private. Extracted text and editable versions are covered by row-level access rules too.
-- Ranked roles use the current résumé plus the user’s preferences. A preference is shown separately from evidence in the résumé.
-- The editor shows both database roles and dynamically discovered job listings. Saving a version records a snapshot of the selected listing. The owner can restore earlier versions and export one of three escaped LaTeX layouts: classic serif, technical sans, or compact.
-- After opt-in, the browser downloads the bundled MiniLM model and a WebAssembly runtime (about 34 MB on first use). It compares existing résumé entries to the selected job and suggests relevant experience for a highlights section. Each suggestion is the user’s own text, and only accepted entries are added. The deployed UI requires no hosted inference key. Credits are in [the inference notice](public/inference/NOTICE.txt).
-- The backend stores provenance for founders and professional contact addresses, and exposes it through the company endpoint. A publisher and purpose are mandatory. The discovery agent records publicly listed founders and checks connected company websites for explicitly published professional addresses. The app distinguishes company inboxes from founder-specific contact details.
+## How it works
 
-The standalone backend is runnable locally, but it requires a configured Supabase and Google OAuth project for end-to-end sign-in. GitHub Actions runs regional discovery once daily at 06:47 India time (01:17 UTC) using the workflow on the default branch. Set BLOB_READ_WRITE_TOKEN as a repository Actions secret and on Vercel for the shared catalogue. Set CRON_SECRET to enable the protected manual refresh endpoint. [View refresh runs](https://github.com/Preethesh16/ciudad-talento/actions/workflows/bengaluru-discovery.yml) The separate SQL ingestion worker can be scheduled independently. Company profiles support editable introductions, an explicit test email opened in the user’s mail client, and account-scoped tracking. The workspace lists saved drafts and manually recorded statuses.
+| Component | Implementation |
+| --- | --- |
+| **Bengaluru atlas** | Leaflet clusters company pins inside the combined Bengaluru Urban, North and South boundary. A pixel illustration covers the city-centre overview. Zooming in redraws mapped streets and buildings from vector tiles. Optional location gives straight-line distance for sufficiently precise pins. |
+| **Daily discovery** | GitHub Actions schedules the public-data worker at **06:47 India time**. It reads organization facts from the public directory, checks connected employer boards for explicitly located openings and inspects approved company pages for published work contacts. It writes a compressed snapshot to Vercel Blob. A bundled snapshot supports cold starts. [Discovery source](src/discovery-refresh.js) · [Workflow runs](https://github.com/Preethesh16/ciudad-talento/actions/workflows/bengaluru-discovery.yml) |
+| **Private workspace** | Express handles Google sign-in through Supabase. PostgreSQL row-level security and a private storage bucket isolate profiles, uploads, versions and outreach by account. PDF.js extracts selectable text. Uploads support text PDFs of up to 15 pages and UTF-8 TXT, up to 4 MB. [Database migrations](supabase/migrations) |
+| **On-device suggestions** | After opt-in, a browser worker loads quantized MiniLM and compares the selected role to existing résumé passages. The user reviews the proposed highlights before saving. The browser runs inference locally. The uploaded résumé and saved versions live in the user’s private workspace. [Worker](public/resume-worker.js) · [Model credits](public/inference/NOTICE.txt) |
 
-## Verification
+## Run locally
 
-- `npm test` checks feed snapshots, date handling, ranking, model evidence links, text import, and LaTeX escaping. Define `RESUME_PDF_FIXTURE` to include a local text PDF in the tests.
-- `bash test/database.sh` applies the migration to a temporary PostgreSQL container and tests owner isolation, version ownership, ingestion privileges, duplicate daily claims, and job closure. It uses an existing local `postgres:17-alpine` Docker image or pulls it if unavailable. The container has no network and is removed when the checks finish.
-- The service-role key belongs only to the worker environment. The test data is generated inside tests and is never inserted into a project catalogue.
+From the repository root on the `bengaluru-atlas` branch, use Node.js 20.19 or newer.
 
-See [Research and trade-offs](RESEARCH.md).
+```sh
+cd platform
+npm ci
+npm start
+```
+
+Open [the local atlas](http://localhost:4190/). Public browsing works with the bundled regional snapshot. Network access loads live feeds and map tiles. To enable private accounts and refreshes in your own installation:
+
+1. Apply the two [Supabase migrations](supabase/migrations) in sequence. Enable Google as the sign-in provider. Register the Supabase callback in Google Cloud and allow the local app’s `/auth/callback` URL in Supabase. [Google provider setup](https://supabase.com/docs/guides/auth/social-sign-in/auth-google)
+2. Copy [.env.example](.env.example) to `.env`. Set the app origin, Supabase URL and publishable key. The OAuth client secret belongs in the provider settings.
+3. To use your shared company registry, review the SQL generated by `node scripts/atlas-import.js`, apply it and set `ATLAS_CATALOGUE=supabase`. Configure the server and Actions repository secret `BLOB_READ_WRITE_TOKEN` for durable daily discovery. `CRON_SECRET` authorizes a manual server refresh. The separate SQL job-ingestion worker uses its own server-side credentials and runs with `npm run refresh`.
+
+Run `npm test` for matching, contact extraction, source handling and export tests. With Docker available, `bash test/database.sh` checks account isolation, version ownership and daily ingestion claims. [Research and trade-offs](RESEARCH.md)
+
+## Proposed founder workspace
+
+A founder could publish a role, invite candidates to opt in and shortlist applicants using the same evidence candidates see. Each applicant would choose which résumé version to share. This is a proposed extension. The current product keeps private résumés within candidate accounts.
+
+## Build and walkthrough credits
+
+Preethesh Carvalho directed the product, specified the assessment workflow and iterated on the prototype. Codex assisted with research, implementation, testing and walkthrough production. The assessment video uses AI-generated narration.
