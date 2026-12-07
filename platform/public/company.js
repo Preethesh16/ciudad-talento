@@ -1,3 +1,4 @@
+import {markApplicationControl,restoreTrackedControls} from './application-tracker.js';
 import {element,link,get,icon} from './ui.js';
 
 function section(label,iconName,box){
@@ -109,13 +110,16 @@ export function showProfile(c){
     nav.onclick=()=>document.getElementById('section-'+id).scrollIntoView({block:'start'});
   }
   const hiring=section('Hiring','briefcase-business',box);
+  const applicationControls=[];
   for(const job of c.jobs){
     const row=element('div','',hiring);row.className='roleRow';
     link(job.title+' ↗',job.url,row);
     const tailor=link('Tailor résumé','/account?company='+encodeURIComponent(c.id)+'&role='+encodeURIComponent(job.url)+'#tailor',row);
     if(tailor)tailor.className='tailorLink';
     element('span',[job.location,job.employment_type].filter(Boolean).join(' · '),row);
+    applicationControls.push(markApplicationControl(c,job,row));
   }
+  restoreTrackedControls(c.id,applicationControls);
   if(!c.jobs.length)element('p',c.feedState==='unavailable'?'The job feed is temporarily unavailable.':'No confirmed openings in the connected feeds.',hiring);
   if(c.careers)link('Employer careers page ↗',c.careers,hiring);
   if(c.checkedAt)element('p','Checked '+new Date(c.checkedAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}),hiring).className='meta';

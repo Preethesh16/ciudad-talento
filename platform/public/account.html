@@ -6,12 +6,13 @@
   <title>Ciudad Talento · Account</title>
   <style>
     [hidden]{display:none!important}:root{font:16px system-ui,sans-serif;color:#172c2c;background:#f3f7f4}body{max-width:980px;margin:auto;padding:24px}h1,h2{margin:0 0 14px}h1{font-size:36px;letter-spacing:-1.6px}h2{font-size:19px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}main{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}.card{display:grid;align-content:start;gap:9px;background:white;border:1px solid #bed0c5;padding:16px;border-radius:9px;min-width:0}.wide{grid-column:1/-1}label{display:grid;gap:6px;font-weight:650}input,textarea,select,button{font:inherit}input,textarea,select{border:1px solid #8faea1;border-radius:5px;background:#f9fbfa;padding:8px;min-width:0}textarea{resize:vertical}button,a.download{display:inline-block;width:max-content;max-width:100%;border:1px solid #367760;background:#e2f0e9;color:#193c31;padding:8px 12px;border-radius:5px;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:8px}.evidence,.hint{color:#465d55;line-height:1.5;font-size:14px}#message{margin:0 0 14px;color:#245e48;min-height:23px}#suggestions article{padding:8px 0;border-top:1px solid #cadbd3}#suggestions p{margin:4px 0}#suggestions del{color:#694943}#suggestions ins{color:#1f5d41}@media(max-width:680px){body{padding:12px}main{grid-template-columns:1fr}}
+    #applicationLog article{display:grid;gap:6px;padding:14px 0;border-top:1px solid #c9c2a9}#applicationLog h3,#applicationLog p{margin:0}#applicationLog h3 a{color:inherit}#applicationLog label{max-width:19rem}#applicationLog output:empty{display:none}
   </style>
 <link rel="stylesheet" href="/workspace.css"></head>
 <body><nav><a href="/">← Explore companies</a></nav>
   <header><h1>Your profile</h1><button type="button" id="logout">Sign out</button></header>
   <p id="message" role="status"></p>
-  <nav class="sectionNav" aria-label="Profile sections"><a href="#profile">Profile</a><a href="#upload">Résumés</a><a href="#founders">Founder matches</a><a href="#tailor">Role editor</a><a href="#tracker">Outreach</a></nav><main>
+  <nav class="sectionNav" aria-label="Profile sections"><a href="#profile">Profile</a><a href="#upload">Résumés</a><a href="#founders">Founder matches</a><a href="#tailor">Role editor</a><a href="#applications">Applications</a><a href="#tracker">Outreach</a></nav><main>
     <form class="card" id="profile">
       <h2><img alt="" src="/pixel-icons/user-round.svg">Profile</h2>
       <label>Name<input name="display_name" required maxlength="120" autocomplete="name"></label>
@@ -43,8 +44,10 @@
       <div class="actions"><button type="button" id="suggest">Find relevant experience</button><button type="button" id="save">Save a version</button><button type="button" id="downloadPdf" disabled>Download PDF</button><a class="download" id="latex" hidden>Download LaTeX</a></div>
       <div id="suggestions"></div>
     </section>
+    <section id="applications" class="card wide"><h2><img alt="" src="/pixel-icons/briefcase-business.svg">Applications</h2><div id="applicationLog" aria-live="polite">Loading applications…</div></section>
     <section id="tracker" class="card wide"><h2><img alt="" src="/pixel-icons/send.svg">Outreach tracker</h2><div id="outreachLog" aria-live="polite">Loading outreach…</div></section>
   </main>
   <script type="module" src="/account.js"></script>
+  <script type="module" src="/application-tracker.js"></script>
 </body>
 </html>

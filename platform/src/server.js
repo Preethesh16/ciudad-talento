@@ -1,3 +1,4 @@
+import { registerApplications } from './application-tracking.js';
 import { directory, news } from './explorer.js';
 import express from 'express';
 import multer from 'multer';
@@ -108,6 +109,7 @@ async function authenticated(req,res,next) {
   next();
 }
 app.use('/api',authenticated);
+registerApplications(app,{directory,news});
 app.get('/account',(_req,res)=>res.sendFile(fileURLToPath(new URL('../public/account.html',import.meta.url))));
 app.get('/account.js',(_req,res)=>res.sendFile(fileURLToPath(new URL('../public/account.js',import.meta.url))));
 app.post('/api/logout',async(req,res)=>{
