@@ -13,6 +13,9 @@
 | **Check the evidence** | Open a company profile. Read the founder’s background and source links, check the contact’s published purpose, then expand **Your résumé match** to inspect the relevant excerpt. |
 | **Tailor the résumé** | Choose a role in the editor. Review suggestions, accept individual highlights, and save a version for that role. Download a PDF or editable LaTeX in a classic, technical or compact layout. |
 | **Try the outreach** | Use a résumé excerpt in the founder introduction. Edit the draft, then use **Open test email to myself** to open your mail client. After sending and checking your own inbox, record **Test sent**. Saved drafts and follow-ups appear in your outreach tracker. |
+| **Track an application** | After submitting on the employer’s site, click **Mark as applied**. Open **Profile → Applications** for the latest listing check and matching company headlines. Record an interview, offer, rejection or withdrawal when you receive an update. |
+
+Opening an employer form alone leaves the tracker unchanged. A missing listing can mean that the employer removed it or the feed changed. It does not establish the outcome of your application.
 
 ## What the numbers mean
 
@@ -32,6 +35,12 @@ The same check found 1,095 source organization records on Bangalore Startup Map,
 | **Daily discovery** | GitHub Actions schedules the public-data worker at **06:47 India time**. It reads organization facts from the public directory, checks connected employer boards for explicitly located openings and inspects approved company pages for published work contacts. It writes a compressed snapshot to Vercel Blob. A bundled snapshot supports cold starts. [Discovery source](src/discovery-refresh.js) · [Workflow runs](https://github.com/Preethesh16/ciudad-talento/actions/workflows/bengaluru-discovery.yml) |
 | **Private workspace** | Express handles Google sign-in through Supabase. PostgreSQL row-level security and a private storage bucket isolate profiles, uploads, versions and outreach by account. PDF.js extracts selectable text. Uploads support text PDFs of up to 15 pages and UTF-8 TXT, up to 4 MB. [Database migrations](supabase/migrations) |
 | **On-device suggestions** | After opt-in, a browser worker loads quantized MiniLM and compares the selected role to existing résumé passages. The user reviews the proposed highlights before saving. The browser runs inference locally. The uploaded résumé and saved versions live in the user’s private workspace. [Worker](public/resume-worker.js) · [Model credits](public/inference/NOTICE.txt) |
+
+## Pixel map performance
+
+The overview uses an illustration. At street level the browser draws buildings and roads from vector geometry at the selected zoom. During rapid zooms, it cancels unfinished tiles at old levels and prioritizes the visible area. A bounded cache keeps recently drawn tiles available when you zoom back.
+
+In a desktop browser test with three rapid zoom-ins and 16 visible tiles, the first sharp tile appeared in **0.32 seconds**, and all 16 were sharp in **3.27 seconds**. The same sequence previously took 9.6 and 18.4 seconds, respectively. Device speed and tile-server latency affect those timings. [Tile renderer](public/map-style.js)
 
 ## Run locally
 
