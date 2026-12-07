@@ -5,7 +5,7 @@ import {element,link,get} from './ui.js';
 import {showProfile} from './company.js';
 const $=id=>document.getElementById(id);
 let userPoint=null;
-let shown=40,lastFilter='';
+let lastFilter=null,results=[];
 let catalog=[],view='map',newsLoaded=false,newsRequest=null,stories=[];
 setupChat(()=>catalog);
 const map=L.map('map',{zoomControl:false,maxZoom:19,maxBoundsViscosity:1}).setView([12.97,77.60],11);
@@ -29,7 +29,7 @@ function changeView(next){
   $('explore').hidden=$('filters').hidden=view==='news';$('news').hidden=view!=='news';
   $('explore').classList.toggle('list',view==='list');
   $('jobFilters').hidden=view==='news'||!$('hiring').checked;
-  if(view==='news')showNews();else{map.invalidateSize();render()}
+  if(view==='news')showNews();else{if(view==='map')map.invalidateSize();render()}
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{changeView(b.dataset.view);writeFilters()});
 async function showNews(){
@@ -56,62 +56,124 @@ function renderNews(){
   if(!box.childElementCount)box.textContent='No headlines match these filters.';
 }
 $('allNews').onclick=()=>{changeView('news');writeFilters()};$('topic').onchange=renderNews;$('publisher').onchange=renderNews;$('newsSearch').oninput=renderNews;
-function render(){
+function filteredCompanies(){
   const q=$('search').value.trim().toLowerCase();
-  const hiring=$('hiring').checked;
-  const state=[q,hiring,$('sector').value,$('employment').value,$('posted').value,view].join('|');
-  if(state!==lastFilter){shown=40;lastFilter=state;}
-  $('jobFilters').hidden=view==='news'||!hiring;
-  const found=catalog.map(company=>{
-    if(!hiring)return company;
-    const type=$('employment').value;
-    const days=Number($('posted').value);
-    const oldest=Date.now()-days*86400000;
-    const jobs=company.jobs.filter(job=>(!type||job.employment_type===type)&&(!days||Date.parse(job.published_at)>=oldest));
-    return {...company,jobs};
-  }).filter(company=>{
-    if($('city').value&&company.city!==$('city').value)return false;
-    if($('sector').value&&company.sector!==$('sector').value)return false;
-    if(hiring&&!company.jobs.length)return false;
-    const searchable=[company.name,company.founder,company.city,company.sector,company.summary,company.precision,...(company.tags||[]),...company.jobs.map(job=>job.title)];
-    return searchable.join(' ').toLowerCase().includes(q);
-  });
-  $('rows').replaceChildren();markers.clearLayers();$('count').textContent=found.length+' '+(found.length===1?'company':'companies');
-  const openRoles=found.reduce((sum,c)=>sum+c.jobs.length,0);
-  $('roleCount').textContent=openRoles+' open '+(openRoles===1?'role':'roles');
-  const bounds=[];
-  let visible=0;
-  for(const c of found){
-    if(visible++<shown){
-    const card=element('button','',$('rows'));card.className='card';const cardHead=element('div','',card);cardHead.className='cardHead';element('strong',c.name,cardHead);element('i','↗',cardHead);element('span',c.city+' · '+c.sector,card);
-    if(userPoint&&c.coordinates&&!c.precision.includes('city reference'))element('span','≈ '+(map.distance(userPoint,c.coordinates)/1000).toFixed(1)+' km straight-line',card);
-    if(view==='list')element('p',c.summary,card);
-    if(c.jobs.length)element('span',c.jobs.length+(c.jobs.length===1?' open role':' open roles'),card).className='hiringCount';card.onclick=()=>openCompany(c);
+  const hiring=$('hiring').checked,city=$('city').value,sector=$('sector').value;
+  const type=hiring?$('employment').value:'',days=hiring?Number($('posted').value):0;
+  const key=JSON.stringify([q,hiring,city,sector,type,days]);
+  if(key===lastFilter)return results;
+  const oldest=Date.now()-days*86400000;
+  const found=[];
+  for(const company of catalog){
+    if((city&&company.city!==city)||(sector&&company.sector!==sector))continue;
+    const jobs=type||days?company.jobs.filter(job=>(!type||job.employment_type===type)&&(!days||Date.parse(job.published_at)>=oldest)):company.jobs;
+    if(hiring&&!jobs.length)continue;
+    if(q){
+      const fields=[company.name,company.founder,company.city,company.sector,company.summary,company.precision,...(company.tags||[]),...jobs.map(job=>job.title)];
+      if(!fields.join(' ').toLowerCase().includes(q))continue;
     }
-    if(c.coordinates){bounds.push(c.coordinates);const badge=element('span','');badge.className='pinLabel';
+    found.push(jobs===company.jobs?company:{...company,jobs});
+  }
+  lastFilter=key;results=found;
+  return results;
+}
+
+function renderCard(c,parent){
+  const card=element('button','',parent);card.className='card';
+  const head=element('div','',card);head.className='cardHead';
+  element('strong',c.name,head);element('i','↗',head);
+  element('span',c.city+' · '+c.sector,card);
+  if(userPoint&&c.coordinates&&!c.precision.includes('city reference'))element('span','≈ '+(map.distance(userPoint,c.coordinates)/1000).toFixed(1)+' km straight-line',card);
+  if(view==='list')element('p',c.summary,card);
+  if(c.jobs.length)element('span',c.jobs.length+(c.jobs.length===1?' open role':' open roles'),card).className='hiringCount';
+  card.onclick=()=>openCompany(c);
+}
+const rows=$('rows');
+const more=element('button','Show more companies');more.className='loadMore';
+let cardResults,cardView,cardPoint,cardCount=0;
+function appendCards(count){
+  const end=Math.min(cardResults.length,cardCount+count);
+  const page=document.createDocumentFragment();
+  for(;cardCount<end;cardCount++)renderCard(cardResults[cardCount],page);
+  rows.insertBefore(page,more.parentNode===rows?more:null);
+  if(cardCount<cardResults.length)rows.append(more);else more.remove();
+}
+more.onclick=()=>appendCards(40);
+function renderCards(found){
+  if(cardResults===found&&cardView===view&&cardPoint===userPoint)return;
+  const count=cardResults===found&&cardView===view?Math.max(40,cardCount):40;
+  cardResults=found;cardView=view;cardPoint=userPoint;cardCount=0;
+  rows.replaceChildren();
+  appendCards(count);
+  if(found.length)return;
+  $('resultsToggle').setAttribute('aria-expanded','true');
+  element('p','No companies match these filters.',rows);
+  const reset=element('button','Clear filters',rows);
+  reset.onclick=()=>{for(const id of filterIds){if(id==='hiring')$(id).checked=false;else $(id).value=''}render();writeFilters()};
+}
+
+// Leaflet asks for a label only when the marker is visible outside a cluster.
+const CompanyIcon=L.DivIcon.extend({
+  createIcon(previous){
+    const c=this.options.company;
+    if(!this.options.html){
+      const badge=element('span','');badge.className='pinLabel';
       if(c.precision.includes('city reference'))badge.classList.add('cityPin');
       const glyph=element('img','',badge);glyph.alt='';glyph.src='/pixel-icons/building-2.svg';
       element('strong',c.name,badge);
       if(c.jobs.length)element('b',String(c.jobs.length),badge);
-      const pin=L.marker(c.coordinates,{title:c.name+' · '+c.precision,alt:'Open '+c.name,icon:L.divIcon({className:'atlasPin',html:badge,iconSize:null,iconAnchor:[12,29]})}).addTo(markers);
-      const preview=element('div','');preview.className='pinPreview';
-      element('strong',c.name,preview);
-      element('p',c.sector+' · '+c.city,preview);
-      element('p',c.precision,preview);
-      const open=element('button','Company profile ↗',preview);
-      open.onclick=()=>{map.closePopup();openCompany(c)};
-      pin.bindPopup(preview,{maxWidth:235,autoPanPaddingTopLeft:[18,160],autoPanPaddingBottomRight:[20,85]});
+      this.options.html=badge;
     }
+    return L.DivIcon.prototype.createIcon.call(this,previous);
   }
-  if(found.length>shown){const more=element('button','Show more companies',$('rows'));more.className='loadMore';more.onclick=()=>{shown+=40;render()}}
-  if(!found.length){
-    $('resultsToggle').setAttribute('aria-expanded','true');
-    element('p','No companies match these filters.',$('rows'));
-    const reset=element('button','Clear filters',$('rows'));
-    reset.onclick=()=>{for(const id of filterIds){if(id==='hiring')$(id).checked=false;else $(id).value=''}render();writeFilters()};
+});
+const companyIcon=c=>new CompanyIcon({className:'atlasPin',company:c,iconSize:null,iconAnchor:[12,29]});
+const activePins=new Map();
+let mapResults,popup,popupCompany;
+markers.on('click',event=>{
+  const pin=event.layer,c=pin.company;
+  if(!c)return;
+  if(popup?.isOpen()&&popupCompany===c.id){popup.remove();return}
+  const preview=element('div','');preview.className='pinPreview';
+  element('strong',c.name,preview);element('p',c.sector+' · '+c.city,preview);element('p',c.precision,preview);
+  const open=element('button','Company profile ↗',preview);
+  open.onclick=()=>{map.closePopup();openCompany(pin.company)};
+  popupCompany=c.id;
+  popup=L.popup({maxWidth:235,autoPanPaddingTopLeft:[18,160],autoPanPaddingBottomRight:[20,85]})
+    .setLatLng(pin.getLatLng()).setContent(preview).openOn(map);
+});
+function renderMap(found){
+  if(mapResults===found)return;
+  const additions=[],removals=[],visible=new Set(),bounds=[];
+  for(const c of found){
+    if(!c.coordinates)continue;
+    bounds.push(c.coordinates);visible.add(c.id);
+    let pin=activePins.get(c.id);
+    if(!pin){
+      pin=L.marker(c.coordinates,{title:c.name+' · '+c.precision,alt:'Open '+c.name,icon:companyIcon(c)});
+      activePins.set(c.id,pin);additions.push(pin);
+    }else if(pin.company.jobs.length!==c.jobs.length)pin.setIcon(companyIcon(c));
+    pin.company=c;
   }
-  if(view==='map'&&bounds.length&&found.length>100&&!q&&!hiring&&!$('sector').value)map.setView([12.962,77.608],13);
-  else if(view==='map'&&bounds.length)map.fitBounds(bounds,{paddingTopLeft:[45,innerWidth<761?180:70],paddingBottomRight:[innerWidth<700?134:190,innerWidth<700?105:110],maxZoom:13});
+  for(const [id,pin] of activePins)if(!visible.has(id)){removals.push(pin);activePins.delete(id)}
+  if(popup?.isOpen()&&!visible.has(popupCompany))popup.remove();
+  if(removals.length)markers.removeLayers(removals);
+  if(additions.length)markers.addLayers(additions);
+  mapResults=found;
+  if(!bounds.length)return;
+  if(found.length>100&&!$('search').value.trim()&&!$('hiring').checked&&!$('sector').value)map.setView([12.962,77.608],13);
+  else map.fitBounds(bounds,{paddingTopLeft:[45,innerWidth<761?180:70],paddingBottomRight:[innerWidth<700?134:190,innerWidth<700?105:110],maxZoom:13});
+}
+function render(){
+  const found=filteredCompanies();
+  $('jobFilters').hidden=view==='news'||!$('hiring').checked;
+  if(found!==cardResults){
+    $('count').textContent=found.length+' '+(found.length===1?'company':'companies');
+    const roles=found.reduce((sum,c)=>sum+c.jobs.length,0);
+    $('roleCount').textContent=roles+' open '+(roles===1?'role':'roles');
+  }
+  renderCards(found);
+  if(view==='map')renderMap(found);
 }
 let userMarker;
 $('locate').onclick=()=>{
@@ -161,6 +223,7 @@ window.addEventListener('popstate',()=>{
 async function initialise(){
   const params=new URLSearchParams(location.search);
   catalog=(await get('/discover/catalog')).filter(c=>c.coordinates?inRegion(c.coordinates):c.city==='Bengaluru');
+  lastFilter=null;
   for(const id of ['city','sector']){
     const values=[...new Set(catalog.map(c=>c[id]).filter(Boolean))].sort();
     for(const v of values)$(id).add(new Option(v,v));
