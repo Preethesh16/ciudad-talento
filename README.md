@@ -17,7 +17,7 @@ Open **http://127.0.0.1:4187/**. To check the production build locally, run `npm
 
 ## Demo recording
 
-[Download the 83-second walkthrough](https://github.com/Preethesh16/ciudad-talento/releases/download/v1.0.0/ciudad-talento-demo.mp4).
+[Download the 90-second walkthrough](https://github.com/Preethesh16/ciudad-talento/releases/download/v1.0.0/ciudad-talento-demo.mp4).
 
 ## Two-minute walkthrough
 
