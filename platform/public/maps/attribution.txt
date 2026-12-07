@@ -1,0 +1,7 @@
+The Bengaluru and Mangaluru raster illustrations were rendered from OpenStreetMap geography extracted on 7 December 2026. Streets, greenspace and water follow the source geometries. Buildings and trees are illustrative.
+Map data copyright OpenStreetMap contributors, available under the Open Data Commons Open Database License (ODbL) 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Greater Bengaluru exploration boundary: union of Bengaluru Urban, Bengaluru Rural (North), and Ramanagara (South) in the Karnataka GIS district boundary dataset, simplified for screen display. Source: https://github.com/samashti/KGIS
+Detail tiles: OpenFreeMap, OpenMapTiles, © OpenStreetMap contributors.

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "functions": {
+    "api/server.js": {
+      "maxDuration": 300,
+      "includeFiles": "{data/**,node_modules/leaflet/dist/**,node_modules/leaflet.markercluster/dist/**,public/account.html}",
+      "excludeFiles": "{public/models/**,public/inference/**,test/**,supabase/**}"
+    }
+  },
+  "rewrites": [
+    {"source": "/account", "destination": "/account.html"},
+    {"source": "/(api|auth|discover|map-assets|map-clusters|icons)/:path*", "destination": "/api/server"},
+    {"source": "/health", "destination": "/api/server"}
+  ],
+  "crons": [{"path": "/api/cron/discover", "schedule": "17 1 * * *"}]
+}

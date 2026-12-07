@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ciudad Talento · Account</title>
+  <style>
+    [hidden]{display:none!important}:root{font:16px system-ui,sans-serif;color:#172c2c;background:#f3f7f4}body{max-width:980px;margin:auto;padding:24px}h1,h2{margin:0 0 14px}h1{font-size:36px;letter-spacing:-1.6px}h2{font-size:19px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}main{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}.card{display:grid;align-content:start;gap:9px;background:white;border:1px solid #bed0c5;padding:16px;border-radius:9px;min-width:0}.wide{grid-column:1/-1}label{display:grid;gap:6px;font-weight:650}input,textarea,select,button{font:inherit}input,textarea,select{border:1px solid #8faea1;border-radius:5px;background:#f9fbfa;padding:8px;min-width:0}textarea{resize:vertical}button,a.download{display:inline-block;width:max-content;max-width:100%;border:1px solid #367760;background:#e2f0e9;color:#193c31;padding:8px 12px;border-radius:5px;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:8px}.evidence,.hint{color:#465d55;line-height:1.5;font-size:14px}#message{margin:0 0 14px;color:#245e48;min-height:23px}#suggestions article{padding:8px 0;border-top:1px solid #cadbd3}#suggestions p{margin:4px 0}#suggestions del{color:#694943}#suggestions ins{color:#1f5d41}@media(max-width:680px){body{padding:12px}main{grid-template-columns:1fr}}
+  </style>
+<link rel="stylesheet" href="/workspace.css"></head>
+<body><nav><a href="/">← Explore companies</a></nav>
+  <header><h1>Your profile</h1><button type="button" id="logout">Sign out</button></header>
+  <p id="message" role="status"></p>
+  <nav class="sectionNav" aria-label="Profile sections"><a href="#profile">Profile</a><a href="#upload">Résumés</a><a href="#founders">Founder matches</a><a href="#tailor">Role editor</a><a href="#tracker">Outreach</a></nav><main>
+    <form class="card" id="profile">
+      <h2><img alt="" src="/pixel-icons/user-round.svg">Profile</h2>
+      <label>Name<input name="display_name" required maxlength="120" autocomplete="name"></label>
+      <label>Target role<input name="target_role" maxlength="180"></label>
+      <label>Education<input name="education" maxlength="350" placeholder="Degree and institution"></label>
+      <label>Previous companies<input name="past_companies" maxlength="350" placeholder="Where you have worked"></label>
+      <label>Skills<input name="skills" maxlength="350" placeholder="Skills you use"></label>
+      <label>Interests<input name="interests" placeholder="Separate interests with commas"></label>
+      <div id="factPreview" hidden></div>
+      <button>Save profile</button>
+    </form>
+    <form class="card" id="upload">
+      <h2><img alt="" src="/pixel-icons/file-text.svg">Private résumés</h2>
+      <label>Upload a PDF or TXT file (up to 4 MB)<input name="file" type="file" accept=".pdf,.txt" required></label>
+      <button>Upload</button>
+      <label>Résumé to edit<select id="resume"><option value="">Choose a résumé</option></select></label>
+    </form>
+    <section id="founders" class="card wide"><h2><img src="/pixel-icons/compass.svg" alt="">Founder matches</h2><div id="founderMatches" aria-live="polite">Choose a résumé or save your role and interests to see matches.</div></section><section id="tailor" class="card wide">
+      <h2><img alt="" src="/pixel-icons/scan-text.svg">Match and tailor</h2>
+      <label>Ranked roles<select id="role"><option value="">Choose a role</option></select></label>
+      <p class="evidence" id="evidence"></p>
+      <details id="skillsChart" hidden><summary>Where my résumé overlaps with open roles</summary><div id="skillBars"></div></details>
+      <label>Saved versions<select id="versions"><option value="">Original upload</option></select></label>
+      <label>LaTeX template<select id="template"><option value="classic">Classic serif</option><option value="technical">Technical sans</option><option value="compact">Compact</option></select></label>
+      <label>Editable résumé<textarea id="editor" rows="12" placeholder="Upload a résumé to start"></textarea></label>
+      <p class="hint">Start a section with a hash and a space. Keep each résumé entry on its own line.</p>
+      <label><span><input id="consent" type="checkbox"> Download the on-device AI (about 34 MB on first use) model and compare this draft with the selected role. The comparison runs in this browser.</span></label>
+      <div class="actions"><button type="button" id="suggest">Find relevant experience</button><button type="button" id="save">Save a version</button><a class="download" id="latex" hidden>Download LaTeX</a></div>
+      <div id="suggestions"></div>
+    </section>
+    <section id="tracker" class="card wide"><h2><img alt="" src="/pixel-icons/send.svg">Outreach tracker</h2><div id="outreachLog" aria-live="polite">Loading outreach…</div></section>
+  </main>
+  <script type="module" src="/account.js"></script>
+</body>
+</html>

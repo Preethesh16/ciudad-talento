@@ -1,0 +1,6 @@
+Transformers.js 2.17.2 (Apache-2.0), ONNX Runtime Web 1.14.0 (MIT).
+Model: sentence-transformers/all-MiniLM-L6-v2, Apache-2.0.
+Quantized model conversion: Xenova/all-MiniLM-L6-v2, revision 751bff37182d3f1213fa05d7196b954e230abad9.
+https://huggingface.co/Xenova/all-MiniLM-L6-v2
+https://github.com/xenova/transformers.js
+https://github.com/microsoft/onnxruntime

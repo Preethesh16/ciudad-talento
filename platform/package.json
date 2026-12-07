@@ -1,0 +1,34 @@
+{
+  "name": "ciudad-talento-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "refresh": "node --env-file-if-exists=.env src/refresh.js",
+    "test": "node --test",
+    "build:pixel": "esbuild src/pixel-detail.js --bundle --format=esm --target=es2020 --minify --outfile=public/pixel-detail.bundle.js"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "^3.0.0",
+    "@supabase/ssr": "0.8.0",
+    "@supabase/supabase-js": "2.95.3",
+    "@vercel/blob": "^2.9.0",
+    "cookie": "1.0.2",
+    "express": "5.3.0",
+    "html-to-text": "9.0.5",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.5.3",
+    "lucide-static": "^1.88.0",
+    "multer": "2.5.0",
+    "pbf": "^5.2.1",
+    "pdfjs-dist": "4.10.38",
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

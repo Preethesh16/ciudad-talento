@@ -1,0 +1,17 @@
+:root{font:15px/1.45 system-ui,sans-serif;color:#202d37;background:#f4f5f0}
+*{box-sizing:border-box}body{max-width:1120px;padding:20px clamp(14px,3vw,42px) 40px}
+nav a{display:inline-flex;align-items:center;gap:6px;color:#155c55;text-decoration:none;font-weight:600}
+header{margin:14px 0}h1{font:650 clamp(25px,4vw,36px)/1.15 system-ui;letter-spacing:-1px}
+main{grid-template-columns:repeat(2,minmax(0,1fr))}.card{border:1px solid #c7cfca;background:#fffefa;padding:20px;gap:12px;box-shadow:0 2px 8px #1c333307}
+h2{display:flex;align-items:center;gap:8px;font-size:18px}h2 img{width:18px;height:18px}
+input,textarea,select{background:#fff;border-color:#bac7c0}button,a.download{font-size:14px;font-weight:600;color:#fff;background:#164f50;border:1px solid #164f50}
+button:hover,a.download:hover{background:#10383b}#logout{color:#37504c;background:#fffefa;border-color:#bac7c0}
+summary{cursor:pointer;padding:8px 0;color:#234f49}#outreachLog p{white-space:pre-line}
+@media(max-width:680px){main{grid-template-columns:1fr}.card{padding:15px}}
+:root{color:#242e39;background:#eeeadd}body{max-width:1100px}header{padding:18px 20px;background:#242e39;color:#fff9e6;box-shadow:4px 4px 0 #c4b388}header h1{font-family:"Trebuchet MS",system-ui}h2{font-family:"Trebuchet MS",system-ui}h2 img{image-rendering:pixelated}
+.sectionNav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.sectionNav a{border:1px solid #c7bda3;background:#fff9e8;padding:6px 10px;color:#353e49;font-size:13px}
+.card{background:#fffdf2;border:1px solid #c9c2a9;border-radius:2px;box-shadow:2px 2px 0 #d8d0b7}.card:target{border-color:#9b5f31}button,a.download{border-radius:2px;background:#323f4a;color:#fff8e6}input,select,textarea{border-radius:2px}
+#founderMatches article{padding:10px 0;border-top:1px solid #d6cfbb}#founderMatches p{margin:3px 0;color:#4e5859;font-size:14px}#founderMatches a{color:#774421;font-weight:700}
+#skillBars{display:grid;gap:6px;padding:8px 0}#skillBars>div{display:grid;align-items:center;grid-template-columns:minmax(85px,.7fr) 1fr auto;gap:9px}
+#skillBars meter{width:100%;accent-color:#347566}
+#factPreview>div{padding:8px;border-left:3px solid #b88b58;background:#f5eddd}#factPreview p{margin:3px 0}#factPreview button{font-size:12px;padding:4px 8px}

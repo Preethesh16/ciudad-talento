@@ -1,3 +1,9 @@
+# Ciudad Talento · Bengaluru atlas
+
+Open the [platform source and setup instructions](platform/README.md) for the Google sign-in, role discovery, founder outreach and résumé editor version. Start it locally with `cd platform`, `npm ci` and `npm start`.
+
+## Earlier playable prototype
+
 # Ciudad Talento
 
 A playable pixel-art town for exploring Bengaluru and Mangaluru startup opportunities. Walk a sprite to a job building to view the opening, see why the startup fits your profile, and draft a personal introduction. A separate real-world inset shows geographic reference points and opt-in distances.
