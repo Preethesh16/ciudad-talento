@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#182426">
+<meta name="description" content="Explore five Indian startups, find relevant founders, and write a personal introduction.">
+<title>Ciudad Talento — The startup city</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#map"><span class="logo" aria-hidden="true">▥</span><span>CIUDAD <strong>TALENTO</strong><small>THE STARTUP CITY</small></span></a>
+  <nav aria-label="Workspace"><button data-panel="map" class="on">Explore</button><button data-panel="profile">My profile</button><button data-panel="tracker">Outreach <b id="tracker-count">0</b></button></nav>
+  <button id="header-profile" class="profile-chip" data-panel="profile"><span id="avatar">✦</span><span id="header-name">Build my profile</span></button>
+</header>
+<main>
+  <section id="map-panel" class="panel-section active" aria-labelledby="main-title">
+    <div class="hero"><div><div class="eyebrow"><i></i> FOUNDER OUTREACH · INDIA</div><h1 id="main-title">Find your next <em>door.</em></h1><p>Explore Indian startups on a pixel-art street map, meet their founders, and write a personal introduction.</p></div><button type="button" id="edit-profile" data-panel="profile" class="button outline">✦ &nbsp; Set up profile</button></div>
+    <div class="explore-grid" id="map">
+      <section class="map-card" aria-labelledby="map-title">
+        <div class="card-head"><div><h2 id="map-title">Bengaluru street map</h2><p id="map-context">Choose a city or select a startup pin.</p></div><span class="map-count" id="map-count"></span></div>
+        <div class="map-controls" id="map-controls" aria-label="Filter by city"></div>
+        <div class="map-art" id="map-art"><canvas id="city-canvas" width="640" height="350" aria-hidden="true"></canvas><div id="map-pins" class="map-pins"></div></div>
+        <div class="map-footer"><span><b class="dot coral"></b> Selected founder</span><span><b class="dot green"></b> Startup</span><span class="map-note" id="map-note">Pin precision is listed in each profile.</span><a class="attribution" id="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+      </section>
+      <aside class="shortlist" aria-labelledby="shortlist-title">
+        <div class="card-head"><div><h2 id="shortlist-title">Your shortlist</h2><p id="shortlist-subtitle">Build a profile to get ranked matches.</p></div><span class="count" id="shortlist-count">0</span></div>
+        <div id="startup-list" class="startup-list"></div>
+      </aside>
+    </div>
+    <section class="detail-card" id="startup-detail" aria-live="polite"></section>
+  </section>
+  <section id="profile-panel" class="panel-section" aria-labelledby="profile-title">
+    <div class="hero profile-hero"><div><div class="eyebrow"><i></i> MATCHING PROFILE</div><h1 id="profile-title">Make it <em>personal.</em></h1><p>Add your real experience or start with an example. You can edit every extracted field.</p></div></div>
+    <div class="profile-grid">
+      <section class="card profile-form-card"><div class="card-head"><div><h2>Your background</h2><p>Saved in this browser when you click Save profile.</p></div><button id="example-profile" type="button" class="button outline">Use example</button></div>
+        <div class="upload"><label for="resume-file">Upload résumé</label><input id="resume-file" type="file" accept=".pdf,.txt,application/pdf,text/plain"><p id="upload-status" role="status">PDF or TXT up to 10 MB. Text is processed locally.</p></div>
+        <form id="profile-form">
+          <div class="form-fields">
+            <label>Name<input name="name" maxlength="100" placeholder="Your name"></label>
+            <label>Target role<input name="goal" maxlength="160" placeholder="e.g. Full-stack developer"></label>
+            <label>Education<input name="education" maxlength="350" placeholder="Degree, institution, or coursework"></label>
+            <label>Skills<input name="skills" maxlength="350" placeholder="e.g. Python, React, SQL"></label>
+            <label class="wide">Past companies or projects<textarea name="experience" rows="3" maxlength="1500" placeholder="What have you built or worked on?"></textarea></label>
+            <label class="wide">Interests<input name="interests" maxlength="350" placeholder="e.g. AI, SaaS, design"></label>
+          </div>
+          <div class="form-actions"><button class="button primary" type="submit">Save profile & see matches →</button><button class="button text" id="clear-profile" type="button">Clear profile</button></div>
+        </form>
+      </section>
+      <aside class="card analysis-card"><div class="card-head"><div><h2>Profile at a glance</h2><p>Counts of the details you’ve entered.</p></div></div><div id="profile-chart" class="profile-chart"></div><div class="analysis-note"><strong>How matching works</strong><p>Startup tags are compared with your skills, interests, target role, and experience. Each result shows the matched evidence.</p></div></aside>
+    </div>
+  </section>
+  <section id="tracker-panel" class="panel-section" aria-labelledby="tracker-title">
+    <div class="hero"><div><div class="eyebrow"><i></i> OUTREACH ACTIVITY</div><h1 id="tracker-title">Keep in <em>touch.</em></h1><p>Review drafts and record what happened after each test.</p></div><button class="button outline" data-panel="map">← Explore startups</button></div>
+    <section class="card tracker-card"><div class="card-head"><div><h2>Outreach tracker</h2><p>Statuses are recorded manually and stored on this browser.</p></div></div><div id="tracker-list"></div></section>
+  </section>
+</main>
+<footer class="footer"><span>▥ &nbsp; Ciudad Talento</span><span>A local Proofr assessment demo</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="draft-dialog">
+  <form id="draft-form" method="dialog">
+    <header><div><div class="eyebrow"><i></i> REVIEW BEFORE SENDING</div><h2>Outreach draft</h2><p id="draft-target"></p></div><button type="button" id="close-draft" aria-label="Close draft" class="icon-button">×</button></header>
+    <label>Subject<input id="draft-subject" required maxlength="180"></label>
+    <label>Message<textarea id="draft-body" rows="8" required maxlength="3000"></textarea></label>
+    <div class="test-box"><label>Send the test to your own email<input id="test-email" type="email" placeholder="you@example.com"></label><p>Opens your email app. No message is sent automatically. The founder address is excluded.</p></div>
+    <div class="draft-actions"><button type="button" id="save-draft" class="button outline">Save draft</button><button type="button" id="test-send" class="button primary">Open test email ↗</button></div>
+  </form>
+</dialog>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

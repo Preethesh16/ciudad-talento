@@ -1,0 +1,113 @@
+[
+  {
+    "id": "outcom",
+    "name": "Outcom.AI",
+    "city": "Bengaluru",
+    "sector": "Applied AI",
+    "summary": "Builds software that turns customer usage, conversations, and account data into next steps for enterprise customer success teams.",
+    "founder": "Abhishek Gupta",
+    "role": "Founder & CEO",
+    "background": "Previously COO and Chief Customer Officer at CleverTap. Studied computer science at IIT (BHU) Varanasi and earned an MBA at IIM Bangalore.",
+    "website": "https://www.outcom.ai/",
+    "careers": "https://www.outcom.ai/careers/software-engineering-intern",
+    "careersLabel": "Software Engineering Intern",
+    "opportunityType": "Internship",
+    "email": "hello@outcom.ai",
+    "emailLabel": "Company application inbox",
+    "tags": ["TypeScript", "SQL", "PostgreSQL", "Redis", "AI", "LLM", "backend", "full stack", "data", "enterprise software", "internship"],
+    "sources": [
+      {"label": "Founder profile", "url": "https://outcom.ai/leadership"},
+      {"label": "Bengaluru internship and application contact", "url": "https://www.outcom.ai/careers/software-engineering-intern"},
+      {"label": "Company and product", "url": "https://outcom.ai/about"}
+    ]
+  },
+  {
+    "id": "reo-dev",
+    "name": "Reo.Dev",
+    "city": "Bengaluru",
+    "sector": "Developer SaaS",
+    "summary": "Helps developer-tool companies use product activity and technical buying signals to prioritize outreach.",
+    "founder": "Piyush Agarwal",
+    "role": "Co-founder & Chief Revenue Officer",
+    "background": "Leads go-to-market and sales. Previously built Scholr, an education platform, and worked in consulting and fintech.",
+    "website": "https://www.reo.dev/",
+    "careers": "https://www.reo.dev/careers",
+    "careersLabel": "Company careers page",
+    "opportunityType": "Careers",
+    "email": "piyush.agarwal@reo.dev",
+    "emailLabel": "Founder work email published for referrals",
+    "tags": ["developer tools", "analytics", "data", "backend", "APIs", "AI", "SaaS", "growth", "marketing", "sales", "product"],
+    "sources": [
+      {"label": "Founder profile", "url": "https://www.reo.dev/author/piyush-agarwal"},
+      {"label": "Public founder email and intended referral use", "url": "https://www.reo.dev/referral"},
+      {"label": "Careers", "url": "https://www.reo.dev/careers"},
+      {"label": "Bengaluru location on employer job board", "url": "https://jobs.ashbyhq.com/reo-dev/f3964eba-b346-4ad3-83d8-4774b258a5cf"}
+    ]
+  },
+  {
+    "id": "smallcase",
+    "name": "smallcase",
+    "city": "Bengaluru",
+    "sector": "Fintech",
+    "summary": "Builds portfolio investing products and connects investors, brokers, and advisers in India.",
+    "founder": "Vasanth Kamath",
+    "role": "Co-founder & CEO",
+    "background": "One of three IIT Kharagpur graduates who started smallcase. Leads a team building investment products for Indian capital markets.",
+    "website": "https://www.smallcase.com/",
+    "careers": "https://app.pyjamahr.com/careers?company=smallcase&company_uuid=2615584222",
+    "careersLabel": "Company jobs board",
+    "opportunityType": "Careers",
+    "email": "work@smallcase.com",
+    "emailLabel": "Company careers inbox",
+    "tags": ["fintech", "investing", "finance", "data", "analytics", "engineering", "product", "design", "frontend", "research"],
+    "sources": [
+      {"label": "Company, Bengaluru headquarters, and careers contact", "url": "https://www.smallcase.com/about"},
+      {"label": "Founder profile", "url": "https://www.smallcase.com/blog/building-meaningful-scale-how-fintechs-are-evolving-for-sustainable-growth/"},
+      {"label": "Employer-linked jobs board", "url": "https://app.pyjamahr.com/careers?company=smallcase&company_uuid=2615584222"}
+    ]
+  },
+  {
+    "id": "wrkwrk",
+    "name": "wrkwrk",
+    "city": "Mangaluru",
+    "sector": "Flexible workspaces",
+    "summary": "Operates coworking and managed office spaces for founders, professionals, and growing teams in coastal Karnataka.",
+    "founder": "Rohith Bhat",
+    "role": "Founder",
+    "background": "Also founded 99Games and Robosoft Technologies. Serves as a lead industry anchor for the Mangaluru cluster.",
+    "website": "https://www.wrkwrk.in/",
+    "careers": "https://www.wrkwrk.in/careers",
+    "careersLabel": "Browse workspace and community roles",
+    "opportunityType": "Careers",
+    "email": "sales@wrkwrk.in",
+    "emailLabel": "Company sales inbox · use careers page for jobs",
+    "tags": ["marketing", "community", "operations", "sales", "partnerships", "finance", "events", "project management", "design"],
+    "sources": [
+      {"label": "Founder profile from Karnataka Digital Economy Mission", "url": "https://beyondbengaluru.com/the-big-tech-show-2026-v2/"},
+      {"label": "Mangaluru locations and company contact", "url": "https://www.wrkwrk.in/contact"},
+      {"label": "Open roles", "url": "https://www.wrkwrk.in/careers"}
+    ]
+  },
+  {
+    "id": "makewave",
+    "name": "MakeWave",
+    "city": "Mangaluru",
+    "sector": "Community & events",
+    "summary": "Builds local experiences with independent hosts, creative spaces, and brands around Mangaluru.",
+    "founder": "Prithvee",
+    "role": "Founder",
+    "background": "MakeWave names Prithvee as its founder and describes its early events across farms, studios, pool decks, and the coast. The company does not publish a fuller founder biography on its team page.",
+    "website": "https://makewave.in/",
+    "careers": "https://makewave.in/join",
+    "careersLabel": "Browse MakeWave roles",
+    "opportunityType": "Careers",
+    "email": "jobs@makewave.in",
+    "emailLabel": "Company jobs inbox",
+    "tags": ["community", "social media", "marketing", "events", "photography", "video", "operations", "creative", "content", "design"],
+    "sources": [
+      {"label": "Founder and team", "url": "https://makewave.in/about"},
+      {"label": "Mangaluru location", "url": "https://makewave.in/contact"},
+      {"label": "Open roles and application inbox", "url": "https://makewave.in/join"}
+    ]
+  }
+]
