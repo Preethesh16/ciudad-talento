@@ -23,13 +23,15 @@ async function getTile(z,x,y){
     if(!res.ok)throw Error('Vector tile');
     return new VectorTile(new PbfReader(new Uint8Array(await res.arrayBuffer())));
   })().catch(e=>{cache.delete(key);throw e});
-  if(cache.size>=100)cache.delete(cache.keys().next().value);
+  if(cache.size>=24)cache.delete(cache.keys().next().value);
   cache.set(key,pending);return pending;
 }
 const roof=['#e1bf92','#c9d3bc','#d59c80','#bab8ce','#a6c6c0','#dfcba8'];
 export async function drawDetail(ctx,{x,y,z},cancelled=()=>false){
   const native=Math.min(z,14),zoom=2**(z-native),tx=Math.floor(x/zoom),ty=Math.floor(y/zoom);
   const {layers}=await getTile(native,tx,ty);
+  // Give tile-unload messages a turn before painting a batch of resolved siblings.
+  await new Promise(resolve=>setTimeout(resolve,0));
   if(cancelled())return;
   const dx=(x-tx*zoom)*256,dy=(y-ty*zoom)*256;
   ctx.fillStyle='#d1d6b4';ctx.fillRect(0,0,256,256);
@@ -72,25 +74,34 @@ export async function drawDetail(ctx,{x,y,z},cancelled=()=>false){
   each('landuse',(p,f)=>fill(p,f.properties.class==='residential'?'#d9d7bf':'#c3cdad'));
   each('landcover',(p,f)=>{if(['wood','grass'].includes(f.properties.class))foliage(p)});
   each('park',foliage);each('water',(p)=>fill(p,'#79b9bc'));each('waterway',p=>stroke(p,'#79b9bc',1.5));
-  const roads=[];
+  const roads=new Map();
   each('transportation',(p,f)=>{
     if(f.type!==2)return;
     const k=f.properties.class,major=['motorway','trunk','primary','secondary'].includes(k);
-    const w=(major?3.6:['tertiary','minor'].includes(k)?2:.9)*Math.min(2.8,Math.max(.6,2**((z-13)/3)));
-    roads.push({p,w,major});
+    const width=(major?3.6:['tertiary','minor'].includes(k)?2:.9)*Math.min(2.8,Math.max(.6,2**((z-13)/3)));
+    if(!roads.has(width))roads.set(width,{path:new Path2D(),major});
+    roads.get(width).path.addPath(p);
   });
-  for(const {p,w} of roads)stroke(p,'#a69e85',w+1.4);
-  for(const {p,w,major} of roads)stroke(p,major?'#f2ca8c':'#f7e8c9',w);
+  for(const [width,{path}] of roads)stroke(path,'#a69e85',width+1.4);
+  for(const [width,{path,major}] of roads)stroke(path,major?'#f2ca8c':'#f7e8c9',width);
+  const buildings=new Path2D(),roofs=roof.map(()=>new Path2D());
   each('building',(p,f,i)=>{
     if(f.type!==3)return;
-    ctx.save();ctx.translate(1,2);fill(p,'#9a9987');ctx.restore();
-    fill(p,roof[(f.id??i)%roof.length]);stroke(p,'#8f9082',.8);
+    buildings.addPath(p);
+    roofs[(f.id??i)%roof.length].addPath(p);
   });
+  ctx.save();ctx.translate(1,2);ctx.fillStyle='#9a9987';ctx.fill(buildings);ctx.restore();
+  roofs.forEach((path,i)=>{ctx.fillStyle=roof[i];ctx.fill(path)});
+  stroke(buildings,'#8f9082',.8);
   // Label only named geometry. Leave space at tile edges and between road labels.
   const names=layers[z>=15?'transportation_name':'place'];
   if(!names)return;
   const occupied=[];
+  const nameBounds=layerBounds(names),labelScale=256*zoom/names.extent;
   for(let i=0;i<names.length&&occupied.length<4;i++){
+    const b=i*4;
+    if(nameBounds[b+2]*labelScale<dx||nameBounds[b+3]*labelScale<dy||
+       nameBounds[b]*labelScale>dx+256||nameBounds[b+1]*labelScale>dy+256)continue;
     const f=names.feature(i),name=f.properties['name:en']||f.properties.name;
     if(!name||name.length>32)continue;
     const line=f.loadGeometry()[0];if(!line?.length)continue;

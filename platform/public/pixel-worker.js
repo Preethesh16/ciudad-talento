@@ -10,7 +10,7 @@ self.onmessage = async ({data}) => {
   active.set(id, true);
   try {
     const canvas = new OffscreenCanvas(size, size);
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
     ctx.scale(size / 256, size / 256);
     await drawDetail(ctx, {x, y, z}, () => !active.has(id));
     if (!active.has(id)) return;

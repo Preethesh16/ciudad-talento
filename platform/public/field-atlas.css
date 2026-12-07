@@ -40,3 +40,5 @@ body:has(#jobFilters:not([hidden])) #explore:not(.list) aside{top:210px}
 #atlasChat{width:min(470px,94vw);background:var(--panel);color:var(--ink);padding:18px;border:2px solid #303d40;border-radius:3px;box-shadow:6px 6px 0 #28373e42}
 .chatHeading,#chatForm,.chatPrompts{display:flex;align-items:center;gap:8px}.chatHeading{justify-content:space-between}.chatHeading h2{font:700 23px system-ui;margin:0}#atlasChat p{margin:9px 0}.chatPrompts{flex-wrap:wrap}.chatPrompts button,.chatReply button{background:#ede8d4;font-size:12px;padding:5px 8px}.chatQuestion{margin-left:12%!important;background:#263d48;color:#fff;padding:8px 10px}.chatReply{padding:4px 8px 12px;border-bottom:1px solid var(--line);white-space:pre-line}.chatReply a{display:block;margin-bottom:5px}.chatReply p{white-space:pre-line}#chatLog{max-height:47dvh;overflow:auto}#chatForm{margin-top:10px}#chatInput{flex:1;min-width:0;padding:9px}#chatForm button{background:#24353e;color:white}
 @media(max-width:760px){.tabs{grid-template-columns:repeat(5,1fr)}}
+
+body[data-theme="pixel"] .leaflet-tile-pane canvas.leaflet-tile{image-rendering:pixelated}

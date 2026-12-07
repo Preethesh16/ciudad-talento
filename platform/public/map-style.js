@@ -19,13 +19,18 @@ function clipToRegion(ctx, z, left, top) {
   ctx.translate(left-origin.x, top-origin.y);
 }
 
-let worker, nextId = 0, workerDisabled = false;
+const workers = [];
+const parallelism = Math.max(1, Math.min(4, Math.floor((navigator.hardwareConcurrency || 2) / 2)));
+let nextId = 0, workerDisabled = false;
 const pending = new Map();
-function tileWorker() {
+function tileWorker(coords) {
   if (workerDisabled || typeof OffscreenCanvas === 'undefined' || typeof Worker === 'undefined') return null;
-  if (worker) return worker;
+  const slot = (coords.x + 3 * coords.y) % parallelism;
+  if (workers[slot]) return workers[slot];
+  let worker;
   try {
     worker = new Worker('/pixel-worker.js', {type:'module'});
+    workers[slot] = worker;
     worker.onmessage = ({data}) => {
       const task = pending.get(data.id);
       if (!task) { data.bitmap?.close(); return; }
@@ -35,8 +40,8 @@ function tileWorker() {
     };
     worker.onerror = () => {
       workerDisabled = true;
-      worker.terminate();
-      worker = null;
+      for (const w of workers) w?.terminate();
+      workers.length = 0;
       for (const task of pending.values()) task.reject(new Error('Tile worker unavailable'));
       pending.clear();
     };
@@ -45,7 +50,7 @@ function tileWorker() {
 }
 
 async function paintDetail(ctx, coords, size, signal) {
-  const renderer = tileWorker();
+  const renderer = tileWorker(coords);
   if (renderer) {
     const id = ++nextId;
     const abort = () => {
@@ -78,6 +83,19 @@ function loadImage(url){
     image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Map image unavailable'));image.src=url;
   });
 }
+// Reuse fully rendered pixels when the user zooms back or pans across a tile again.
+const rendered = new Map();
+let renderedBytes = 0;
+function remember(key,tile) {
+  if (rendered.has(key)) return;
+  rendered.set(key,tile);
+  renderedBytes += tile.width * tile.height * 4;
+  while (renderedBytes > 20 * 1024 * 1024) {
+    const oldest = rendered.keys().next().value, old = rendered.get(oldest);
+    rendered.delete(oldest);
+    renderedBytes -= old.width * old.height * 4;
+  }
+}
 let overview;
 const artworkBounds=[[13.074,77.473],[12.875,77.835]];
 const RegionTiles=L.GridLayer.extend({
@@ -88,6 +106,14 @@ const RegionTiles=L.GridLayer.extend({
     const left=coords.x*256,top=coords.y*256;
     const cancel=new AbortController();
     tile.cancelRender=()=>cancel.abort();
+    const key=[coords.z,coords.x,coords.y,tile.width].join('/');
+    const cached=this.options.theme==='pixel' && rendered.get(key);
+    if(cached){
+      rendered.delete(key);rendered.set(key,cached);
+      ctx.drawImage(cached,0,0,256,256);tile.dataset.source=cached.dataset.source;
+      queueMicrotask(()=>{if(!cancel.signal.aborted)done(null,tile)});
+      return tile;
+    }
     clipToRegion(ctx,coords.z,left,top);
     const draw=async()=>{
       const street=async()=>{
@@ -108,7 +134,11 @@ const RegionTiles=L.GridLayer.extend({
         if(covered)tile.dataset.source='illustration';
       }
     };
-    draw().then(()=>done(null,tile),err=>done(err,tile));
+    draw().then(()=>{
+      if(cancel.signal.aborted)return;
+      if(tile.dataset.source==='vector'||tile.dataset.source==='illustration')remember(key,tile);
+      done(null,tile);
+    },err=>{if(!cancel.signal.aborted)done(err,tile)});
     return tile;
   }
 });
@@ -126,6 +156,13 @@ export function setupMapStyle(map){
     layer=new RegionTiles({theme,bounds,noWrap:true,minZoom:8,maxZoom:19,keepBuffer:2,updateWhenZooming:false,updateWhenIdle:true,
       attribution:theme==='pixel'?'<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · '+credit:credit}).on('tileunload',({tile})=>tile.cancelRender?.()).addTo(map);
   }
+  map.on('zoomend',()=>{
+    const z=map.getZoom();
+    for(const [key,entry] of Object.entries(layer?._tiles || {})){
+      // Remove unfinished obsolete entries so revisiting that zoom requests them again.
+      if(entry.coords.z!==z && !entry.loaded)layer._removeTile(key);
+    }
+  });
   select.onchange=()=>{
     update();
     const url=new URL(location.href);
