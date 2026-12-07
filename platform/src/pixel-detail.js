@@ -64,4 +64,21 @@ export async function drawDetail(ctx,{x,y,z}){
     ctx.save();ctx.translate(1,2);fill(p,'#9a9987');ctx.restore();
     fill(p,roof[(f.id??i)%roof.length]);stroke(p,'#8f9082',.8);
   });
+  // Label only named geometry. Leave space at tile edges and between road labels.
+  const names=layers[z>=15?'transportation_name':'place'];
+  if(!names)return;
+  const occupied=[];
+  for(let i=0;i<names.length&&occupied.length<4;i++){
+    const f=names.feature(i),name=f.properties['name:en']||f.properties.name;
+    if(!name||name.length>32)continue;
+    const line=f.loadGeometry()[0];if(!line?.length)continue;
+    const scale=256*zoom/f.extent;
+    const anchor=line[Math.floor(line.length/2)];
+    const px=anchor.x*scale-dx,py=anchor.y*scale-dy;
+    ctx.font='600 11px system-ui,sans-serif';
+    const half=ctx.measureText(name).width/2+3;
+    if(px-half<2||px+half>254||py<12||py>247||occupied.some(o=>Math.abs(o.y-py)<18&&Math.abs(o.x-px)<o.half+half))continue;
+    occupied.push({x:px,y:py,half});
+    ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#f7edd0';ctx.strokeText(name,px,py);ctx.fillStyle='#504e42';ctx.fillText(name,px,py);
+  }
 }
