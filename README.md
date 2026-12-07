@@ -1,39 +1,29 @@
 # Ciudad Talento
 
-A playable pixel-art town for exploring Bengaluru and Mangaluru startup opportunities. Walk a sprite to a job building to view the opening, see why the startup fits your profile, and draft a personal introduction. A separate real-world inset shows geographic reference points and opt-in distances.
+A pixel-art map of Bengaluru for job seekers. Find a real opening, see which project on your résumé fits it, then apply through the employer or draft a personal introduction to a founder.
 
-## Run locally
+![Bengaluru startup atlas with hiring filters, clustered company pins and open roles](https://raw.githubusercontent.com/Preethesh16/ciudad-talento/bengaluru-atlas/platform/docs/bengaluru-atlas.webp)
 
-Use Node.js 20.19+ and npm.
+## Try one application from start to finish
+
+1. **Find a role.** Turn on **Hiring now** and search for a skill or job title. Open a company to see its listings, founder information and sources.
+2. **Check your fit.** Sign in with Google and upload a text-based résumé. Choose a role to see which terms appear in your draft. Review suggested passages from your own experience, then export the edited résumé as PDF or LaTeX.
+3. **Choose your next step.** Follow the employer’s application link, or use a relevant project to draft an introduction. The self-test opens an editable message addressed to your own inbox.
+4. **Follow up.** After you submit to an employer, click **Mark as applied**. In **Profile → Applications**, check the listing and related company headlines. Update your interview or offer stage when you hear back.
+
+The December 7 catalogue check found **326 distinct Bengaluru application links across 11 employers**. Of 1,102 organizations in the combined directory, 533 had a named founder and four had a sourced work email. Each profile links to the evidence available for that company. [Data coverage and matching method](https://github.com/Preethesh16/ciudad-talento/blob/bengaluru-atlas/platform/README.md#what-the-numbers-mean)
+
+## Run the current atlas
+
+Use Node.js 20.19 or newer. The current app lives in the **platform** directory on the **bengaluru-atlas** branch.
 
 ```sh
-git clone https://github.com/Preethesh16/ciudad-talento.git
-cd ciudad-talento
+git clone --branch bengaluru-atlas https://github.com/Preethesh16/ciudad-talento.git
+cd ciudad-talento/platform
 npm ci
-npm run dev
+npm start
 ```
 
-Open **http://127.0.0.1:4187/**. To check the production build locally, run `npm run build`. This assessment demo is local and has no deployed site.
+Open [the local atlas](http://localhost:4190/). Public browsing works before you configure sign-in. The platform guide covers Google OAuth, private résumé storage, the daily job refresh and tests. [Platform setup](https://github.com/Preethesh16/ciudad-talento/blob/bengaluru-atlas/platform/README.md#run-locally) · [Original playable prototype](PROTOTYPE.md)
 
-## Demo recording
-
-[Download the playable town walkthrough](https://github.com/Preethesh16/ciudad-talento/releases/download/v1.1.0/ciudad-talento-demo.mp4).
-
-## Two-minute walkthrough
-
-1. Select **My profile**. Use the fictional example, upload a text-based PDF or TXT résumé, or enter your details by hand. Review the editable fields and save.
-2. Explore a city with **WASD**, the arrow keys, the on-screen direction controls, or click a destination. Click a job building to walk there automatically, or press **E** beside its entrance to record the visit in the explorer log. **Listed jobs** is on by default. Turn it off to see the remaining founder records without a confirmed job listing.
-3. Select **Use my location** to see straight-line distances in the real-map inset and stop panels. Enable **Nearest** or choose a search radius to narrow the shortlist. City-only locations are omitted from numerical distance calculations. Coordinates stay in memory and can be cleared with the same button.
-4. Open **Draft intro**. Review and edit the subject and body. **Save draft** places it in the outreach tracker.
-5. For a self-test, enter **your own inbox** and choose **Open test email**. Your mail client opens a draft addressed to that inbox. Send it manually and, after checking delivery, set the outreach status to **Test sent**. Never send to the listed founders during the assessment.
-
-Real geography comes from OpenStreetMap. A marker identifies a published office pin, a verified neighborhood, or a city reference. The founder panel labels that precision and links to the available location source. See [map source and licensing](MAP-DATA.md). The five profiles and contact classifications in `startups.json` cite public sources. Company and referral inbox labels describe their published purpose. The demo excludes those domains from test email destinations.
-
-## How it works
-
-- Vite serves a browser JavaScript app. The game canvas draws original pixel art and uses a walkable grid around buildings. The inset separately renders OpenStreetMap geometry, with source precision for the startup markers. Accessible controls also work without walking.
-- PDF.js extracts selectable text locally. The parser recognises common section headings and skill terms. Scans and unusual layouts can be entered manually. Files and profile information are processed on the device. Saved profile fields and outreach are stored in the current browser.
-- Keyword matching ranks against curated startup tags and shows observable matches. Email drafts use editable templates grounded in recorded profile details.
-- The tracker distinguishes opening a mail draft from marking confirmed delivery. No background sending, remote database, or runtime API keys are required.
-
-The project was designed by the applicant with Codex assistance for research, implementation, and demo recording. See the assessment methodology for the data sourcing, trade-offs, and future direction.
+Designed and directed by Preethesh Carvalho. Codex assisted with research, implementation, tests and walkthrough production.
