@@ -1,0 +1,56 @@
+name: Refresh Bengaluru employer catalogue
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh_now:
+        description: Fetch the current employer boards even if the last snapshot is fresh
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bengaluru-public-catalogue
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bengaluru-atlas
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+        working-directory: platform
+      - name: Discover openings and publish snapshot
+        working-directory: platform
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          REFRESH_NOW: ${{ inputs.refresh_now || false }}
+        run: |
+          node --input-type=module <<'JS'
+          import { gzipSync } from 'node:zlib';
+          import { put } from '@vercel/blob';
+          import { createDiscoverySnapshot, discoverySnapshot, refreshDiscovery, summarizeDiscovery } from './src/discovery-refresh.js';
+          if (!process.env.BLOB_READ_WRITE_TOKEN) throw Error('Catalogue storage is not configured');
+          let stats;
+          if (process.env.REFRESH_NOW === 'true') {
+            const snapshot = await createDiscoverySnapshot(await discoverySnapshot());
+            await put('discovery/bengaluru-v1.json.gz', gzipSync(JSON.stringify(snapshot)), {
+              access: 'public', addRandomSuffix: false, allowOverwrite: true, contentType: 'application/gzip', cacheControlMaxAge: 60
+            });
+            stats = summarizeDiscovery(snapshot);
+          } else {
+            stats = await refreshDiscovery();
+          }
+          console.log(JSON.stringify(stats));
+          JS
