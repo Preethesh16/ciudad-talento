@@ -1,3 +1,4 @@
+import {roleTextCoverage} from './match-terms.js';
 const get = (id) => document.getElementById(id);
 const companyReturn=new URLSearchParams(location.search).get('company');
 if(companyReturn&&/^[a-z0-9-]{1,100}$/.test(companyReturn)){
@@ -13,6 +14,29 @@ let matches = [];
 let load = 0;
 let versions=[], originalText='';
 let suggestionWorker;
+function renderCoverage(){
+  const job=matches.find(row=>row.job.id===role.value)?.job;
+  const coverage=get('roleCoverage');
+  get('downloadPdf').disabled=!resume.value||!editor.value.trim();
+  if(!job){coverage.hidden=true;return;}
+  const {percent,matched,total}=roleTextCoverage(editor.value,job);
+  coverage.hidden=percent===null;
+  if(percent===null)return;
+  get('coverageLabel').textContent=percent+'% role keyword coverage';
+  get('coverageMeter').value=percent;
+  get('coverageDetail').textContent=matched.length+' of '+total+' distinct terms in the available role title and description appear in this draft.';
+}
+editor.addEventListener('input',renderCoverage);
+action(get('downloadPdf'),'click',async()=>{
+  const doc=currentDocument();
+  if(!doc.name||!doc.sections.some(s=>s.entries.length))throw Error('Add your name and résumé content before exporting.');
+  const saved=versions.find(row=>row.id===get('versions').value);
+  const target=matches.find(row=>row.job.id===role.value)?.job;
+  const company=target?.companies?.name||saved?.document.target?.company||'';
+  const {downloadResumePdf}=await import('./resume-pdf.js');
+  await downloadResumePdf(doc,company);
+  status('PDF downloaded.');
+});
 const searchParams=new URLSearchParams(location.search);
 let requestedRole=searchParams.get('role');
 if(requestedRole){try{sessionStorage.setItem('ciudad-tailor-role',requestedRole)}catch{}}
@@ -116,7 +140,7 @@ async function loadResume() {
   get('suggestions').replaceChildren();
   get('latex').hidden=true;
   get('evidence').textContent='';
-  editor.value='';
+  editor.value='';matches=[];renderCoverage();
   showOptions(role,'Choose a role',[]);
   versions=[];originalText='';renderSkillChart([]);renderVersions();renderExtractedSections('');cancelSuggestions();
   loadFounders();
@@ -128,7 +152,7 @@ async function loadResume() {
   originalText=record.extracted_text;editor.value=originalText;renderExtractedSections(originalText);versions=saved;renderVersions();
   matches=results;
   showOptions(role,results.length?'Choose a role':'No matched jobs in the catalogue',results.map(({job})=>({id:job.id,name:job.title+' · '+job.companies.name})));
-  renderSkillChart(results);
+  renderSkillChart(results);renderCoverage();
   if(requestedRole){
     const selected=matches.find(({job})=>job.url===requestedRole);
     if(selected){role.value=selected.job.id;role.dispatchEvent(new Event('change'));get('tailor').scrollIntoView();}
@@ -174,6 +198,7 @@ action(role,'change',()=>{
     found.profileFacts?.length?'Your background · '+found.profileFacts.join(', '):'',
     found.preferences.length?'Profile preferences · '+found.preferences.join(', '):''
   ].filter(Boolean).join(' / '):'';
+  renderCoverage();
 });
 action(get('save'),'click',async()=>{
   if(!resume.value)throw new Error('Choose a résumé first');
@@ -197,7 +222,7 @@ function cancelSuggestions(){
 action(get('versions'),'change',()=>{
   cancelSuggestions();
   const v=versions.find(row=>row.id===get('versions').value);
-  if(!v){editor.value=originalText;get('latex').hidden=true;return}
+  if(!v){editor.value=originalText;get('latex').hidden=true;renderCoverage();return}
   compose(v.document);get('template').value=v.document.template||'classic';
   role.value=v.document.target?.id||v.job_id||'';
   role.dispatchEvent(new Event('change'));
@@ -234,7 +259,7 @@ action(get('suggest'),'click',()=>{
         let highlights=current.sections.find(section=>section.title==='Selected highlights');
         if(!highlights){highlights={title:'Selected highlights',entries:[]};current.sections.unshift(highlights);}
         if(!highlights.entries.includes(row.text))highlights.entries.push(row.text);
-        compose(current);add.disabled=true;status('Highlight added. Save a version to keep it.');
+        compose(current);renderCoverage();add.disabled=true;status('Highlight added. Save a version to keep it.');
       });
       area.append(item);
     }

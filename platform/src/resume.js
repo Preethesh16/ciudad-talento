@@ -1,6 +1,4 @@
-const tokens = (text) => String(text ?? '').normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}+#.-]{2,}/gu) || [];
-const ignored = new Set('the and for are you may with our your about from that this they have has will was were can role work team into across using we their also'.split(' '));
-const terms = (text) => [...new Set(tokens(text).map(term=>term.replace(/[.-]+$/g,'')).filter((term) => term && !ignored.has(term)))];
+import {terms} from '../public/match-terms.js';
 
 export function matchingExcerpt(text,evidence){
   const keywords=new Set(evidence);

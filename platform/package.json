@@ -26,6 +26,7 @@
     "multer": "2.5.0",
     "pbf": "^5.2.1",
     "pdfjs-dist": "4.10.38",
+    "pdfmake": "^0.2.20",
     "rss-parser": "^3.13.0"
   },
   "devDependencies": {

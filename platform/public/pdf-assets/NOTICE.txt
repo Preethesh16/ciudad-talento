@@ -1,0 +1,1 @@
+pdfmake is distributed under the MIT license. Noto Sans and Noto Serif fonts are distributed under the SIL Open Font License, version 1.1. The original copyright notices are embedded in each font.

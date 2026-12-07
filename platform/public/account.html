@@ -32,14 +32,15 @@
     <section id="founders" class="card wide"><h2><img src="/pixel-icons/compass.svg" alt="">Founder matches</h2><div id="founderMatches" aria-live="polite">Choose a résumé or save your role and interests to see matches.</div></section><section id="tailor" class="card wide">
       <h2><img alt="" src="/pixel-icons/scan-text.svg">Match and tailor</h2>
       <label>Ranked roles<select id="role"><option value="">Choose a role</option></select></label>
+      <div id="roleCoverage" class="roleCoverage" hidden><strong id="coverageLabel"></strong><meter id="coverageMeter" min="0" max="100" aria-label="Role keyword coverage"></meter><p id="coverageDetail"></p></div>
       <p class="evidence" id="evidence"></p>
       <details id="skillsChart" hidden><summary>Where my résumé overlaps with open roles</summary><div id="skillBars"></div></details>
       <label>Saved versions<select id="versions"><option value="">Original upload</option></select></label>
-      <label>LaTeX template<select id="template"><option value="classic">Classic serif</option><option value="technical">Technical sans</option><option value="compact">Compact</option></select></label>
+      <label>Résumé template<select id="template"><option value="classic">Classic serif</option><option value="technical">Technical sans</option><option value="compact">Compact</option></select></label>
       <label>Editable résumé<textarea id="editor" rows="12" placeholder="Upload a résumé to start"></textarea></label>
       <p class="hint">Start a section with a hash and a space. Keep each résumé entry on its own line.</p>
       <label><span><input id="consent" type="checkbox"> Download the on-device AI (about 34 MB on first use) model and compare this draft with the selected role. The comparison runs in this browser.</span></label>
-      <div class="actions"><button type="button" id="suggest">Find relevant experience</button><button type="button" id="save">Save a version</button><a class="download" id="latex" hidden>Download LaTeX</a></div>
+      <div class="actions"><button type="button" id="suggest">Find relevant experience</button><button type="button" id="save">Save a version</button><button type="button" id="downloadPdf" disabled>Download PDF</button><a class="download" id="latex" hidden>Download LaTeX</a></div>
       <div id="suggestions"></div>
     </section>
     <section id="tracker" class="card wide"><h2><img alt="" src="/pixel-icons/send.svg">Outreach tracker</h2><div id="outreachLog" aria-live="polite">Loading outreach…</div></section>
