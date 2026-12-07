@@ -1,3 +1,4 @@
+import {setupChat} from './atlas-chat.js';
 import {inRegion,restrictMap,bounds as cityBounds} from './region.js';
 import {setupMapStyle} from './map-style.js';
 import {element,link,get} from './ui.js';
@@ -6,6 +7,7 @@ const $=id=>document.getElementById(id);
 let userPoint=null;
 let shown=40,lastFilter='';
 let catalog=[],view='map',newsLoaded=false,newsRequest=null,stories=[];
+setupChat(()=>catalog);
 const map=L.map('map',{zoomControl:false,maxZoom:19,maxBoundsViscosity:1}).setView([12.97,77.60],11);
 restrictMap(map);
 setupMapStyle(map);
