@@ -12,6 +12,5 @@
     {"source": "/account", "destination": "/account.html"},
     {"source": "/(api|auth|discover|map-assets|map-clusters|icons)/:path*", "destination": "/api/server"},
     {"source": "/health", "destination": "/api/server"}
-  ],
-  "crons": [{"path": "/api/cron/discover", "schedule": "17 1 * * *"}]
+  ]
 }
