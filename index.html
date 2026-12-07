@@ -3,33 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#182426">
+<meta name="theme-color" content="#231b35">
 <meta name="description" content="Explore five Indian startups, find relevant founders, and write a personal introduction.">
 <title>Ciudad Talento — The startup city</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#map"><span class="logo" aria-hidden="true">▥</span><span>CIUDAD <strong>TALENTO</strong><small>THE STARTUP CITY</small></span></a>
-  <nav aria-label="Workspace"><button data-panel="map" class="on">Explore</button><button data-panel="profile">My profile</button><button data-panel="tracker">Outreach <b id="tracker-count">0</b></button></nav>
-  <button id="header-profile" class="profile-chip" data-panel="profile"><span id="avatar">✦</span><span id="header-name">Build my profile</span></button>
+  <a class="brand" href="#map"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>CIUDAD <strong>TALENTO</strong><small>THE STARTUP TOWN</small></span></a>
+  <nav aria-label="Workspace"><button data-panel="map" class="on" aria-current="page">Explore</button><button data-panel="profile">My profile</button><button data-panel="tracker">Outreach <b id="tracker-count">0</b></button></nav>
+  <div class="header-actions">
+    <button id="location-toggle" class="locate" type="button" aria-pressed="false"><span aria-hidden="true">◎</span> <span id="location-button-label">Use my location</span></button>
+    <button id="header-profile" class="profile-chip" aria-label="Open my profile" data-panel="profile"><span id="avatar">P</span><span id="header-name">My profile</span></button>
+  </div>
 </header>
 <main>
   <section id="map-panel" class="panel-section active" aria-labelledby="main-title">
-    <div class="hero"><div><div class="eyebrow"><i></i> FOUNDER OUTREACH · INDIA</div><h1 id="main-title">Find your next <em>door.</em></h1><p>Explore Indian startups on a pixel-art street map, meet their founders, and write a personal introduction.</p></div><button type="button" id="edit-profile" data-panel="profile" class="button outline">✦ &nbsp; Set up profile</button></div>
-    <div class="explore-grid" id="map">
-      <section class="map-card" aria-labelledby="map-title">
-        <div class="card-head"><div><h2 id="map-title">Bengaluru street map</h2><p id="map-context">Choose a city or select a startup pin.</p></div><span class="map-count" id="map-count"></span></div>
-        <div class="map-controls" id="map-controls" aria-label="Filter by city"></div>
-        <div class="map-art" id="map-art"><canvas id="city-canvas" width="640" height="350" aria-hidden="true"></canvas><div id="map-pins" class="map-pins"></div></div>
-        <div class="map-footer"><span><b class="dot coral"></b> Selected founder</span><span><b class="dot green"></b> Startup</span><span class="map-note" id="map-note">Pin precision is listed in each profile.</span><a class="attribution" id="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
-      </section>
-      <aside class="shortlist" aria-labelledby="shortlist-title">
-        <div class="card-head"><div><h2 id="shortlist-title">Your shortlist</h2><p id="shortlist-subtitle">Build a profile to get ranked matches.</p></div><span class="count" id="shortlist-count">0</span></div>
-        <div id="startup-list" class="startup-list"></div>
+    <div class="town-layout" id="map">
+      <aside class="district-rail" aria-label="Districts and job stops">
+        <div class="rail-section">
+          <h2>Districts</h2>
+          <div class="map-controls" id="map-controls" aria-label="Filter by city"></div>
+        </div>
+        <section class="rail-section stops-section" aria-labelledby="shortlist-title">
+          <div class="rail-heading"><h2 id="shortlist-title">Job stops</h2><span class="count" id="shortlist-count">0</span></div>
+          <div class="rail-filters">
+            <label class="scope"><input id="jobs-only" type="checkbox" checked> Listed jobs</label>
+            <button id="distance-sort" type="button" aria-pressed="false" disabled>Nearest</button>
+          </div>
+          <label class="radius-control" for="job-radius"><span>Search radius</span><select id="job-radius" disabled><option value="">Any distance</option><option value="5">Within 5 km</option><option value="15">Within 15 km</option><option value="30">Within 30 km</option></select></label>
+          <div id="startup-list" class="startup-list"></div>
+        </section>
+        <section class="rail-section passport" aria-labelledby="passport-title">
+          <div class="rail-heading"><h2 id="passport-title">Explorer log</h2><span id="passport-count"></span></div>
+          <div id="passport-stops" class="passport-stops"></div>
+        </section>
       </aside>
+      <section class="world-shell" aria-labelledby="map-title">
+        <div class="world-top">
+          <div><h1 id="main-title"><span id="map-title">Bengaluru</span> <em>Job District</em></h1><p id="map-context">Walk to a building or select it to visit.</p></div>
+          <span class="map-count" id="map-count"></span>
+        </div>
+        <div class="world-stage" id="map-art" role="region" aria-label="Playable job town" tabindex="0" aria-describedby="world-instructions">
+          <canvas id="town-canvas" width="400" height="248" aria-hidden="true"></canvas>
+          <div id="map-pins" class="map-pins"></div>
+          <div class="walk-bubble" id="walk-status" aria-live="polite"></div>
+          <div class="direction-pad" aria-label="Walk controls">
+            <button type="button" data-move="up" aria-label="Walk up">▲</button>
+            <button type="button" data-move="left" aria-label="Walk left">◀</button>
+            <button type="button" data-move="down" aria-label="Walk down">▼</button>
+            <button type="button" data-move="right" aria-label="Walk right">▶</button>
+          </div>
+          <button type="button" class="interact" id="inspect-stop">Enter <kbd>E</kbd></button>
+        </div>
+        <div class="world-bottom">
+          <p id="world-instructions"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to move <span>·</span> Click to walk</p>
+          <span>Playable district · schematic</span>
+        </div>
+        <div class="map-inset">
+          <div class="inset-map"><canvas id="city-canvas" width="640" height="350" role="img" aria-label="Real city reference map with startup and live location markers"></canvas></div>
+          <div class="inset-text"><h2>Real-world map</h2><p id="location-status" role="status">Share your location to see straight-line distances.</p><a id="map-attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></div>
+        </div>
+      </section>
+      <aside class="detail-card" id="startup-detail" aria-label="Selected job stop" aria-live="polite"></aside>
     </div>
-    <section class="detail-card" id="startup-detail" aria-live="polite"></section>
   </section>
   <section id="profile-panel" class="panel-section" aria-labelledby="profile-title">
     <div class="hero profile-hero"><div><div class="eyebrow"><i></i> MATCHING PROFILE</div><h1 id="profile-title">Make it <em>personal.</em></h1><p>Add your real experience or start with an example. You can edit every extracted field.</p></div></div>

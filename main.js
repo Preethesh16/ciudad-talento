@@ -1,11 +1,14 @@
 import startups from './startups.json';
 import { draftOutreach, parseResumeText, profileBreakdown, rankStartups } from './profile.js';
 import { locations, paintCity, project, worldHeight, worldWidth } from './geo.js';
+import { createTown, getTownStops, townHeight, townWidth } from './town.js';
+import { distanceKm, formatDistance, opportunities } from './opportunity.js';
 
 const get = (selector) => document.querySelector(selector);
 const fieldNames = ['name','education','experience','skills','interests','goal'];
 const profileKey = 'ciudad-talento.profile.1';
 const trackerKey = 'ciudad-talento.outreach.1';
+const tourKey = 'ciudad-talento.visits.1';
 const sample = {
   name:'Priya Rao',
   education:'B.E. Computer Science, Bengaluru',
@@ -14,7 +17,7 @@ const sample = {
   interests:'Developer tools, SaaS, AI',
   goal:'Software engineering intern'
 };
-const colours = ['#eeb38a','#aec0d5','#ebc98b','#b1c691','#d2abc9'];
+const colours = ['#ddcbff','#ffcda8','#a9ece2'];
 const exampleHost = /(^|\.)(example\.(com|org|net)|example|test|invalid|localhost)$/i;
 const emptyProfile = () => Object.fromEntries(fieldNames.map((name) => [name,'']));
 const readLocal = (key,fallback) => {
@@ -37,12 +40,30 @@ const state = {
   tracker:readLocal(trackerKey,{}),
   selected:startups[0]?.id,
   city:'Bengaluru',
-  draftId:null
+  draftId:null,
+  jobsOnly:true,
+  sort:'match',
+  radius:null,
+  visits:new Set(readLocal(tourKey,[])),
+  location:null,
+  locationPaused:false,
+  locationMessage:'Share your location to see straight-line distances.'
 };
 let toastTimer;
 let uploadSequence=0;
+let watchingLocation=null;
+let locating=false;
+let locationGeneration=0;
+let insetKey='';
 const form=get('#profile-form');
 const dialog=get('#draft-dialog');
+const town=createTown(get('#town-canvas'),{
+  onArrive:visitStop,
+  onNear:(id)=>{
+    get('#inspect-stop').disabled=!id;
+    get('#inspect-stop').setAttribute('aria-label',id?'Enter nearby job stop':'Walk to a job stop to enter');
+  }
+});
 
 function notice(text) {
   const toast=get('#toast');
@@ -72,6 +93,7 @@ function showPanel(panel) {
     if(active) button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
+  if(panel!=='map') town.clear();
   if(panel==='tracker') renderTracker();
   if(panel==='profile') updateChart();
   window.scrollTo({top:0,behavior:'instant'});
@@ -89,60 +111,191 @@ function renderProfileHeader() {
   const label=state.profile.name || (fieldNames.some((key)=>state.profile[key])?'My profile':'Build my profile');
   get('#header-name').textContent=label;
   get('#avatar').textContent=state.profile.name ? state.profile.name.slice(0,1).toUpperCase() : '✦';
-  get('#edit-profile').textContent=fieldNames.some((key)=>state.profile[key])?'✦  Edit profile':'✦  Set up profile';
+}
+
+function physicalDistance(id) {
+  const location=locations[id];
+  return state.location&&location?.usableForDistance
+    ? distanceKm(state.location,location.coordinates)
+    : null;
 }
 
 function filteredMatches() {
-  const matches=rankStartups(state.profile,startups);
-  return matches.filter(({startup})=>startup.city===state.city);
+  const records=startups.filter((startup)=>{
+    if(startup.city!==state.city||(state.jobsOnly&&!opportunities[startup.id]))return false;
+    return state.radius===null||(physicalDistance(startup.id)??Infinity)<=state.radius;
+  });
+  const matches=rankStartups(state.profile,records);
+  if(state.sort==='nearest'&&state.location){
+    matches.sort((a,b)=>(physicalDistance(a.startup.id)??Infinity)-(physicalDistance(b.startup.id)??Infinity));
+  }
+  return matches;
+}
+
+function renderLocationControls() {
+  const active=Boolean(state.location)||locating;
+  get('#location-toggle').setAttribute('aria-pressed',String(active));
+  get('#location-button-label').textContent=state.location?'Location on':locating?'Finding location…':'Use my location';
+  const button=get('#distance-sort');
+  button.disabled=!state.location;
+  get('#job-radius').disabled=!state.location;
+  get('#job-radius').value=String(state.radius??'');
+  button.setAttribute('aria-pressed',String(state.sort==='nearest'));
+  const position=state.location?project(state.city,state.location):null;
+  const outside=position&&(position[0]<0||position[0]>worldWidth||position[1]<0||position[1]>worldHeight);
+  get('#location-status').textContent=outside
+    ? 'You are outside this map. Distances are straight-line estimates.'
+    : state.location
+      ? state.locationPaused?'GPS is reconnecting. Distances use your last reported position.':'Your location is shown in pink. Distances are straight-line estimates.'
+      : state.locationMessage;
+}
+
+function stopLocation(message='Share your location to see straight-line distances.') {
+  locationGeneration++;
+  if(watchingLocation!==null)navigator.geolocation?.clearWatch(watchingLocation);
+  watchingLocation=null;
+  locating=false;
+  state.location=null;
+  state.locationPaused=false;
+  state.sort='match';
+  state.radius=null;
+  state.locationMessage=message;
+}
+
+function toggleLocation() {
+  if(state.location||locating) {
+    stopLocation('Location is off. Share it again whenever you want distances.');
+    renderMap();
+    return;
+  }
+  if(!navigator.geolocation) {
+    state.locationMessage='This browser does not provide location access.';
+    renderLocationControls();
+    return;
+  }
+  const generation=++locationGeneration;
+  locating=true;
+  state.locationMessage='Waiting for permission and a location fix…';
+  renderLocationControls();
+  watchingLocation=navigator.geolocation.watchPosition(({coords})=>{
+    if(generation!==locationGeneration)return;
+    locating=false;
+    state.location=[coords.latitude,coords.longitude];
+    state.locationPaused=false;
+    renderMap();
+  },(error)=>{
+    if(generation!==locationGeneration)return;
+    if(error.code!==1&&state.location){
+      state.locationPaused=true;
+      renderLocationControls();
+      return;
+    }
+    const message=error.code===1
+      ? 'Location permission was blocked. You can still explore every stop.'
+      : 'Location is unavailable. Try again or explore without it.';
+    stopLocation(message);
+    renderMap();
+  },{enableHighAccuracy:false,maximumAge:30000,timeout:12000});
+}
+
+function renderLog(records) {
+  const visited=records.filter((item)=>state.visits.has(item.id)).length;
+  get('#passport-count').textContent=visited+'/'+records.length;
+  get('#passport-stops').innerHTML=records.map((startup)=>{
+    const done=state.visits.has(startup.id);
+    return '<li class="'+(done?'visited':'')+'"><span aria-hidden="true">'+(done?'✓':'○')+'</span><span>'+safe(startup.name)+'</span><small>'+(done?'Visited':'Unvisited')+'</small></li>';
+  }).join('');
 }
 
 function renderMap() {
   const matches=filteredMatches();
-  if(!matches.some(({startup})=>startup.id===state.selected)) state.selected=matches[0]?.startup.id;
+  const records=startups.filter((startup)=>matches.some((match)=>match.startup.id===startup.id));
+  if(!matches.some(({startup})=>startup.id===state.selected))state.selected=matches[0]?.startup.id;
   get('#map-controls').innerHTML=cities.map((city)=>
-    '<button type="button" data-city="'+safe(city)+'" class="'+(state.city===city?'selected':'')+'" aria-pressed="'+(state.city===city)+'">'+safe(city)+'</button>'
+    '<button type="button" data-city="'+safe(city)+'" class="'+(state.city===city?'selected':'')+'" aria-pressed="'+(state.city===city)+'"><span class="city-icon" aria-hidden="true">'+(city==='Bengaluru'?'▥':'≋')+'</span>'+safe(city)+'</button>'
   ).join('');
-  get('#map-count').textContent=matches.length+' '+(matches.length===1?'startup':'startups');
+  get('#map-count').textContent=matches.length+(matches.length===1?' stop':' stops');
   get('#shortlist-count').textContent=matches.length;
-  get('#shortlist-subtitle').textContent=matches.some((item)=>item.score>0)?'Ranked by overlap with your profile.':'Build a profile to see your strongest matches.';
-  const cityRecords=startups.filter((startup)=>startup.city===state.city);
-  get('#map-title').textContent=state.city+' street map';
-  get('#map-context').textContent=state.city==='Bengaluru'
-    ? 'Real roads, metro lines, parks and lakes. Select a startup pin.'
-    : 'Real roads, parks and waterways. Select a startup pin.';
-  paintCity(get('#city-canvas'),state.city,cityRecords,state.selected);
-  get('#map-pins').innerHTML=cityRecords.map((startup)=>{
-    const location=locations[startup.id];
-    const [x,y]=project(state.city,location.coordinates);
-    const chosen=startup.id===state.selected;
-    const point=(left,top)=>'left:'+left/worldWidth*100+'%;top:'+top/worldHeight*100+'%';
-    const hit='<button class="building-hit" type="button" tabindex="-1" aria-hidden="true" title="'+safe(location.precision)+'" data-startup="'+safe(startup.id)+'" style="'+point(x,y-9)+'"></button>';
-    const label='<button class="pin '+(chosen?'selected':'')+'" type="button" data-startup="'+safe(startup.id)+'" aria-pressed="'+chosen+'" title="'+safe(location.precision)+'" style="'+point(x+location.shift,y-location.rise-14)+'">'+safe(startup.name)+'</button>';
-    return hit+label;
+  get('#map-title').textContent=state.city;
+  get('#map-context').textContent='Walk to a building or select it to visit.';
+  get('#jobs-only').checked=state.jobsOnly;
+  town.setWorld(state.city,records,state.selected);
+  get('#map-pins').innerHTML=getTownStops(records).map((lot)=>{
+    const match=matches.find(({startup})=>startup.id===lot.id);
+    const chosen=lot.id===state.selected;
+    const visited=state.visits.has(lot.id);
+    const label=(visited?'✓ ':match.score>0?'✦ ':'')+lot.name;
+    return '<button class="pin '+(chosen?'selected ':'')+(visited?'visited':'')+'" type="button" data-startup="'+safe(lot.id)+'" aria-pressed="'+chosen+'" title="Walk to '+safe(lot.name)+'" style="left:'+lot.x/townWidth*100+'%;top:'+(lot.y-48)/townHeight*100+'%">'+safe(label)+'</button>';
   }).join('');
   get('#startup-list').innerHTML=matches.map(({startup,score,matchedTags})=>{
     const selected=startup.id===state.selected;
-    const colour=colours[startups.indexOf(startup)];
+    const colour=colours[startups.indexOf(startup)%colours.length];
     const short=startup.name.replace(/[^a-z0-9]/gi,'').slice(0,2).toUpperCase();
-    return '<button type="button" class="startup-row '+(selected?'selected':'')+'" data-startup="'+safe(startup.id)+'" aria-pressed="'+selected+'"><span class="mark" style="--tile:'+colour+'">'+safe(short)+'</span><span class="row-info"><strong>'+safe(startup.name)+'</strong><small>'+safe(startup.city+' · '+startup.sector)+'</small></span><span class="row-score">'+(score>0?safe(matchedTags.length+' tags'):'View →')+'</span></button>';
-  }).join('');
+    const distance=physicalDistance(startup.id);
+    const sub=distance!==null?formatDistance(distance)+' away':opportunities[startup.id]?.type||'Founder profile';
+    return '<button type="button" class="startup-row '+(selected?'selected':'')+'" data-startup="'+safe(startup.id)+'" aria-pressed="'+selected+'"><span class="mark" style="--tile:'+colour+'">'+safe(short)+'</span><span class="row-info"><strong>'+safe(startup.name)+'</strong><small>'+safe(sub)+'</small></span><span class="row-score">'+(score>0?safe(matchedTags.length+' tags'):'›')+'</span></button>';
+  }).join('')||'<p class="list-empty">No listed stops within this radius.</p>';
+  const nextInset=JSON.stringify([state.city,records.map((startup)=>startup.id),state.selected,state.location]);
+  if(nextInset!==insetKey) {
+    paintCity(get('#city-canvas'),state.city,records,state.selected,state.location);
+    insetKey=nextInset;
+  }
+  renderLocationControls();
+  renderLog(records);
   renderDetail(matches.find(({startup})=>startup.id===state.selected));
+}
+
+function visitStop(id) {
+  const startup=startups.find((item)=>item.id===id);
+  if(!startup)return;
+  const fresh=!state.visits.has(id);
+  state.visits.add(id);
+  state.selected=id;
+  if(fresh)saveLocal(tourKey,[...state.visits]);
+  get('#walk-status').textContent=(fresh?'Visited ':'At ')+startup.name;
+  renderMap();
+}
+
+function travelToStop(id) {
+  const startup=startups.find((item)=>item.id===id);
+  if(!startup)return;
+  state.selected=id;
+  renderMap();
+  get('#walk-status').textContent='Walking to '+startup.name+'…';
+  if(!town.walkToStop(id))get('#walk-status').textContent='Choose a reachable stop.';
 }
 
 function renderDetail(match) {
   const container=get('#startup-detail');
-  if(!match) { container.innerHTML='<p class="empty">No startups match this city filter.</p>'; return; }
+  if(!match){container.innerHTML='<p class="empty">No stops match. Try a larger radius or switch districts.</p>';return;}
   const {startup,roleFit,reasons,matchedTags}=match;
+  const opportunity=opportunities[startup.id];
+  const link=webLink(opportunity?.url||startup.careers);
   const sourceLinks=startup.sources.filter(({url})=>webLink(url)).map(({label,url})=>
     '<a href="'+safe(webLink(url))+'" target="_blank" rel="noopener noreferrer">'+safe(label)+'</a>'
   ).join('');
-  const careers=webLink(startup.careers);
   const location=locations[startup.id];
-  const coordinates=location?.coordinates;
-  const mapLink=coordinates ? 'https://www.openstreetmap.org/?mlat='+coordinates[0]+'&mlon='+coordinates[1]+'#map=14/'+coordinates.join('/') : null;
-  const locationHtml=location ? '<p class="location"><strong>Map pin</strong> · '+safe(location.precision)+(mapLink?' <a href="'+safe(mapLink)+'" target="_blank" rel="noopener noreferrer">View map ↗</a>':'')+(location.source?' · <a href="'+safe(location.source)+'" target="_blank" rel="noopener noreferrer">Location source</a>':'')+'</p>' : '';
-  container.innerHTML='<div class="detail-layout"><div><div class="eyebrow"><i></i> '+safe(startup.city)+' · '+safe(startup.sector)+'</div><h3>'+safe(startup.name)+'</h3><p>'+safe(startup.summary)+'</p><p class="finder"><strong>'+safe(startup.founder)+'</strong> · '+safe(startup.role)+'</p><p>'+safe(startup.background)+'</p>'+locationHtml+'<div class="detail-source">'+sourceLinks+'</div></div><div><h3>Why this match?</h3><p>'+safe(reasons.join(' '))+'</p><div class="taglist">'+matchedTags.map((tag)=>'<span>'+safe(tag)+'</span>').join('')+'</div><p><strong>Suggested area</strong> · '+safe(roleFit)+'</p><p><strong>'+safe(startup.emailLabel || 'Public contact')+'</strong> · '+safe(startup.email || 'No published address in this dataset')+'</p><div class="detail-actions"><button id="draft-open" class="button primary" type="button" data-draft="'+safe(startup.id)+'">Draft introduction →</button>'+(careers?'<a class="button outline" href="'+safe(careers)+'" target="_blank" rel="noopener noreferrer">'+safe(startup.careersLabel)+' ↗</a>':'')+'</div></div></div>';
+  const coords=location.coordinates;
+  const realMap='https://www.openstreetmap.org/?mlat='+coords[0]+'&mlon='+coords[1]+'#map=14/'+coords.join('/');
+  const distance=physicalDistance(startup.id);
+  const locationText=distance!==null?formatDistance(distance)+' away':location.usableForDistance?'Enable location for distance':'Office address unlisted';
+  const locationSource=location.source?'<a href="'+safe(location.source)+'" target="_blank" rel="noopener noreferrer">Location source</a>':'';
+  const visited=state.visits.has(startup.id);
+  const badge=opportunity?'Listed opportunity':'Careers page';
+  const roleTitle=opportunity?.title||'Explore company careers';
+  const icon=startup.name.replace(/[^a-z0-9]/gi,'').slice(0,2).toUpperCase();
+  const fit=matchedTags.length
+    ? '<strong>'+matchedTags.length+' matched '+(matchedTags.length===1?'tag':'tags')+'</strong><p>'+safe(reasons.join(' '))+'</p><div class="taglist">'+matchedTags.map((tag)=>'<span>'+safe(tag)+'</span>').join('')+'</div><p class="role-hint">Your target · '+safe(roleFit)+'</p>'
+    : '<p>'+safe(reasons.join(' '))+'</p><button type="button" class="inline-action" data-panel="profile">Edit matching profile ↗</button>';
+  const openDetails=container.querySelector('details')?.open;
+  const sameStartup=container.dataset.company===startup.id;
+  container.dataset.company=startup.id;
+  container.innerHTML='<div class="job-cover"><span class="company-icon">'+safe(icon)+'</span><span class="status-badge">'+safe(badge)+'</span><h2>'+safe(startup.name)+'</h2><p>'+safe(startup.sector)+' · '+safe(startup.city)+'</p></div>'
+    +'<div class="job-panel-body"><div class="job-opportunity"><div><h3>'+safe(roleTitle)+'</h3><p>'+safe(opportunity?.type||'Check source for open positions')+'</p></div></div>'
+    +'<div class="distance-field"><span aria-hidden="true">◎</span><div><strong>'+safe(locationText)+'</strong><p>'+safe(location.precision)+'</p></div><a href="'+safe(realMap)+'" target="_blank" rel="noopener noreferrer" aria-label="Open the real map">↗</a></div>'
+    +'<div class="detail-actions">'+(link?'<a class="button primary" href="'+safe(link)+'" target="_blank" rel="noopener noreferrer">'+(opportunity?'View opening':'Visit careers')+' ↗</a>':'')+'<button id="draft-open" class="button outline" type="button" data-draft="'+safe(startup.id)+'">Draft intro</button></div>'
+    +'<section class="fit-panel"><h3>Match evidence</h3>'+fit+'</section>'
+    +'<details class="founder-panel" '+(sameStartup&&openDetails?'open':'')+'><summary>Founder &amp; sources'+(visited?' <span>✓ Visited</span>':'')+'</summary><p class="finder"><strong>'+safe(startup.founder)+'</strong> · '+safe(startup.role)+'</p><p>'+safe(startup.background)+'</p><p>'+safe(startup.summary)+'</p><p><strong>'+safe(startup.emailLabel||'Public contact')+'</strong><br>'+safe(startup.email||'No published address in this dataset')+'</p><div class="detail-source">'+locationSource+sourceLinks+'</div></details></div>';
 }
 
 function renderTracker() {
@@ -159,6 +312,7 @@ function openDraft(id) {
   const match=rankStartups(state.profile,startups).find(({startup})=>startup.id===id);
   if(!match) return;
   const draft=state.tracker[id] || draftOutreach(state.profile,match);
+  town.clear();
   state.draftId=id;
   get('#draft-target').textContent=match.startup.founder+' · '+match.startup.name;
   get('#draft-subject').value=draft.subject;
@@ -205,15 +359,86 @@ document.addEventListener('click',(event)=>{
   if(!button) return;
   if(button.dataset.panel) showPanel(button.dataset.panel);
   if(button.dataset.city) {
-    state.city=button.dataset.city; renderMap();
+    state.city=button.dataset.city;
+    get('#walk-status').textContent='';
+    renderMap();
+    get('.map-controls .selected')?.focus({preventScroll:true});
   }
   if(button.dataset.startup) {
-    state.selected=button.dataset.startup; renderMap();
-    if(button.classList.contains('startup-row')) get('.startup-row.selected')?.focus({preventScroll:true});
-    if(button.classList.contains('pin')) get('.pin.selected')?.focus({preventScroll:true});
+    travelToStop(button.dataset.startup);
+    const selector=button.classList.contains('pin')?'.pin.selected':'.startup-row.selected';
+    get(selector)?.focus({preventScroll:true});
   }
+  if(button.dataset.move&&event.detail===0)town.nudge(button.dataset.move);
   if(button.dataset.draft) openDraft(button.dataset.draft);
 });
+const keyboard = {ArrowUp:'up',KeyW:'up',ArrowLeft:'left',KeyA:'left',ArrowDown:'down',KeyS:'down',ArrowRight:'right',KeyD:'right'};
+const mapArt=get('#map-art');
+
+function tryInspect() {
+  if(!town.inspect())get('#walk-status').textContent='Walk up to a job building to enter.';
+}
+
+document.addEventListener('keydown',(event)=>{
+  if(!get('#map-panel').classList.contains('active')||dialog.open||event.target.closest('input,textarea,select,[contenteditable]')||event.altKey||event.metaKey||event.ctrlKey)return;
+  const dir=keyboard[event.code];
+  if(dir){
+    event.preventDefault();
+    if(!event.repeat){
+      get('#walk-status').textContent='';
+      town.engage(dir);
+    }
+  } else if(event.code==='KeyE'||(event.key==='Enter'&&event.target===mapArt)) {
+    event.preventDefault();
+    if(!event.repeat)tryInspect();
+  }
+});
+document.addEventListener('keyup',(event)=>town.release(keyboard[event.code]));
+window.addEventListener('blur',()=>town.clear());
+window.addEventListener('pagehide',()=>stopLocation());
+window.addEventListener('pageshow',()=>{
+  if(watchingLocation===null&&!state.location)renderLocationControls();
+});
+
+mapArt.addEventListener('click',(event)=>{
+  if(event.target.closest('button'))return;
+  const rect=mapArt.getBoundingClientRect();
+  get('#walk-status').textContent='';
+  town.walkToPoint((event.clientX-rect.left)/rect.width*townWidth,(event.clientY-rect.top)/rect.height*townHeight);
+  mapArt.focus({preventScroll:true});
+});
+
+document.querySelectorAll('[data-move]').forEach((button)=>{
+  const dir=button.dataset.move;
+  button.addEventListener('pointerdown',(event)=>{
+    if(event.button!==0)return;
+    button.setPointerCapture(event.pointerId);
+    town.engage(dir);
+    get('#walk-status').textContent='';
+  });
+  for(const name of ['pointerup','pointercancel','lostpointercapture']) {
+    button.addEventListener(name,()=>town.release(dir));
+  }
+});
+get('#inspect-stop').addEventListener('click',tryInspect);
+get('#location-toggle').addEventListener('click',toggleLocation);
+get('#jobs-only').addEventListener('change',(event)=>{
+  state.jobsOnly=event.target.checked;
+  get('#walk-status').textContent='';
+  renderMap();
+});
+get('#job-radius').addEventListener('change',(event)=>{
+  if(!state.location)return;
+  state.radius=Number(event.target.value)||null;
+  get('#walk-status').textContent='';
+  renderMap();
+});
+get('#distance-sort').addEventListener('click',()=>{
+  if(!state.location)return;
+  state.sort=state.sort==='nearest'?'match':'nearest';
+  renderMap();
+});
+
 get('.brand').addEventListener('click',(event)=>{event.preventDefault();showPanel('map');});
 form.addEventListener('input',updateChart);
 form.addEventListener('submit',(event)=>{
