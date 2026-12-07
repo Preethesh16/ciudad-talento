@@ -4,7 +4,7 @@ Ciudad Talento is a startup atlas and founder outreach workspace for Greater Ben
 
 ## Start locally
 
-Run `npm ci` and `npm start` with Node.js 20.19 or later. Open [the atlas](http://localhost:4190/). Public browsing works without authentication. Use the map-style selector to compare the street map with the illustrated pixel overlay. On first use the street view is selected. [Pixel preview](http://localhost:4190/?theme=pixel)
+Run `npm ci` and `npm start` with Node.js 20.19 or later. Open [the atlas](http://localhost:4190/). Public browsing works without authentication. Use the map-style selector to compare the street map with the illustrated pixel overlay. The pixel map is selected on first use. The selector remembers the visitor’s preferred style. [Pixel preview](http://localhost:4190/?theme=pixel)
 
 ## Connect the shared catalogue and accounts
 
@@ -17,7 +17,7 @@ Run `npm ci` and `npm start` with Node.js 20.19 or later. Open [the atlas](http:
 
 ## Explorer data
 
-The map reads the catalogue at runtime. The explorer refreshes each employer feed on demand after its 24-hour cache expires. It supports Ashby, Greenhouse and job postings embedded in employer career pages as structured data. Unstructured careers pages remain available as links. Each listing distinguishes a city reference, approximate area or public office pin. The map uses straight-line distance from an optional browser location. Résumé data and coordinates from users never enter the public feed cache.
+The map reads the catalogue at runtime. The public discovery worker reads organization facts from the Bangalore Startup Map homepage and employer-owned public boards. December 7 verification found 326 unique regional application links. The app labels missing founder records and published contact types. Application counts can change on the next refresh. The explorer refreshes each employer feed on demand after its 24-hour cache expires. It supports Ashby, Greenhouse and job postings embedded in employer career pages as structured data. Unstructured careers pages remain available as links. Each listing distinguishes a city reference, approximate area or public office pin. The map uses straight-line distance from an optional browser location. Résumé data and coordinates from users never enter the public feed cache.
 
 Startup news comes from an RSS feed with a one-hour cache. Visitors can filter headlines by publisher or topic. Topic labels are derived from headline text. Both map styles clip to the Karnataka GIS outlines for Bengaluru Urban and the adjoining northern and southern districts. At overview zoom the pixel map uses an illustrated city centre. At street zoom it redraws OpenFreeMap road and building vectors at device resolution. [Map credits](public/maps/attribution.txt)
 

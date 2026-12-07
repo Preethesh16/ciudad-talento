@@ -26,13 +26,18 @@ const RegionTiles=L.GridLayer.extend({
         ctx.drawImage(image,0,0,256,256);
       };
       if(this.options.theme==='street'){await street();return;}
-      try{await drawDetail(ctx,coords);tile.dataset.source='vector'}catch{await street();tile.dataset.source='street-fallback'}
-      if(coords.z<11||coords.z>13)return;
       const [a,b]=artworkBounds.map(p=>L.CRS.EPSG3857.latLngToPoint(L.latLng(p),coords.z));
-      if(a.x>left+256||b.x<left||a.y>top+256||b.y<top)return;
-      overview??=loadImage('/maps/bengaluru-pixel.png').catch(e=>{overview=null;throw e});
-      const img=await overview;
-      ctx.imageSmoothingEnabled=false;ctx.drawImage(img,a.x-left,a.y-top,b.x-a.x,b.y-a.y);
+      const illustrated=coords.z>=11&&coords.z<=13&&a.x<left+256&&b.x>left&&a.y<top+256&&b.y>top;
+      const covered=illustrated&&a.x<=left&&b.x>=left+256&&a.y<=top&&b.y>=top+256;
+      if(!covered){
+        try{await drawDetail(ctx,coords);tile.dataset.source='vector'}catch{await street();tile.dataset.source='street-fallback'}
+      }
+      if(illustrated){
+        overview??=loadImage('/maps/bengaluru-pixel.png').catch(e=>{overview=null;throw e});
+        const img=await overview;
+        ctx.imageSmoothingEnabled=false;ctx.drawImage(img,a.x-left,a.y-top,b.x-a.x,b.y-a.y);
+        if(covered)tile.dataset.source='illustration';
+      }
     };
     draw().then(()=>done(null,tile),err=>done(err,tile));
     return tile;
@@ -43,7 +48,7 @@ export function setupMapStyle(map){
   const requested=new URL(location.href).searchParams.get('theme');
   let saved,layer;
   try{saved=localStorage.getItem('ciudad-map-style')}catch{}
-  select.value=(requested||saved)==='pixel'?'pixel':'street';
+  select.value=(requested||saved)==='street'?'street':'pixel';
   function update(){
     layer?.remove();
     const theme=select.value;
