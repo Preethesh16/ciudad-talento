@@ -7,7 +7,7 @@ import {suggestEdits} from '../src/model.js';
 
 test('Ashby uses its published feed and omits an unlisted role',async()=>{
   const results=await fetchJobs({provider:'ashby',board_key:'fixture'},async(url)=>{
-    assert.equal(url,'https://api.ashbyhq.com/posting-api/job-board/fixture');
+    assert.equal(url,'https://api.ashbyhq.com/posting-api/job-board/fixture?includeCompensation=true');
     return Response.json({jobs:[
       {title:'Open role',jobUrl:'https://jobs.ashbyhq.com/fixture/open',isListed:true,descriptionPlain:'Show evidence.'},
       {title:'Unlisted role',jobUrl:'https://jobs.ashbyhq.com/fixture/hidden',isListed:false}

@@ -83,7 +83,7 @@ function loadImage(url){
     image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Map image unavailable'));image.src=url;
   });
 }
-// Reuse fully rendered pixels when the user zooms back or pans across a tile again.
+// Reuse fully rendered pixels when the user pans back across a tile.
 const rendered = new Map();
 let renderedBytes = 0;
 function remember(key,tile) {
@@ -118,17 +118,31 @@ const RegionTiles=L.GridLayer.extend({
     const draw=async()=>{
       const street=async()=>{
         const image=await loadImage('https://tile.openstreetmap.org/'+[coords.z,coords.x,coords.y].join('/')+'.png');
+        if(this.options.theme==='pixel')ctx.filter='saturate(.72) brightness(.9)';
         ctx.drawImage(image,0,0,256,256);
+        ctx.filter='none';
       };
       if(this.options.theme==='street'){await street();return;}
       const [a,b]=artworkBounds.map(p=>L.CRS.EPSG3857.latLngToPoint(L.latLng(p),coords.z));
-      const illustrated=coords.z>=11&&coords.z<=13&&a.x<left+256&&b.x>left&&a.y<top+256&&b.y>top;
-      const covered=illustrated&&a.x<=left&&b.x>=left+256&&a.y<=top&&b.y>=top+256;
+      const overlaps=coords.z<=14&&a.x<left+256&&b.x>left&&a.y<top+256&&b.y>top;
+      const covered=overlaps&&a.x<=left&&b.x>=left+256&&a.y<=top&&b.y>=top+256;
       if(!covered){
-        try{await paintDetail(ctx,coords,tile.width,cancel.signal);tile.dataset.source='vector'}catch{if(cancel.signal.aborted)return;await street();tile.dataset.source='street-fallback'}
+        try{
+          await paintDetail(ctx,coords,tile.width,cancel.signal);
+          tile.dataset.source='vector';
+        }catch{
+          if(cancel.signal.aborted)return;
+          try{
+            await street();
+            tile.dataset.source='street-fallback';
+          }catch(error){
+            // The bundled artwork is available even if both live tile sources fail.
+            if(!overlaps)throw error;
+          }
+        }
       }
-      if(illustrated){
-        overview??=loadImage('/maps/bengaluru-pixel.png').catch(e=>{overview=null;throw e});
+      if(overlaps){
+        overview??=loadImage('/maps/bengaluru-city.webp').catch(e=>{overview=null;throw e});
         const img=await overview;
         ctx.imageSmoothingEnabled=false;ctx.drawImage(img,a.x-left,a.y-top,b.x-a.x,b.y-a.y);
         if(covered)tile.dataset.source='illustration';
@@ -157,10 +171,8 @@ export function setupMapStyle(map){
       attribution:theme==='pixel'?'<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · '+credit:credit}).on('tileunload',({tile})=>tile.cancelRender?.()).addTo(map);
   }
   map.on('zoomend',()=>{
-    const z=map.getZoom();
-    for(const [key,entry] of Object.entries(layer?._tiles || {})){
-      // Remove unfinished obsolete entries so revisiting that zoom requests them again.
-      if(entry.coords.z!==z && !entry.loaded)layer._removeTile(key);
+    for(const [key,entry] of Object.entries(layer?._tiles||{})){
+      if(entry.coords.z!==map.getZoom()&&!entry.loaded)layer._removeTile(key);
     }
   });
   select.onchange=()=>{

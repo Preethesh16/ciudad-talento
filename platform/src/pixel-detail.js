@@ -26,7 +26,7 @@ async function getTile(z,x,y){
   if(cache.size>=24)cache.delete(cache.keys().next().value);
   cache.set(key,pending);return pending;
 }
-const roof=['#e1bf92','#c9d3bc','#d59c80','#bab8ce','#a6c6c0','#dfcba8'];
+const roof=['#b48a64','#7a8f96','#ae8a77','#96a5a7','#9faf82','#b1a178'];
 export async function drawDetail(ctx,{x,y,z},cancelled=()=>false){
   const native=Math.min(z,14),zoom=2**(z-native),tx=Math.floor(x/zoom),ty=Math.floor(y/zoom);
   const {layers}=await getTile(native,tx,ty);
@@ -34,7 +34,7 @@ export async function drawDetail(ctx,{x,y,z},cancelled=()=>false){
   await new Promise(resolve=>setTimeout(resolve,0));
   if(cancelled())return;
   const dx=(x-tx*zoom)*256,dy=(y-ty*zoom)*256;
-  ctx.fillStyle='#d1d6b4';ctx.fillRect(0,0,256,256);
+  ctx.fillStyle='#aab984';ctx.fillRect(0,0,256,256);
   function each(name,paint){
     const layer=layers[name];if(!layer)return;
     const scale=256*zoom/layer.extent;
@@ -62,18 +62,19 @@ export async function drawDetail(ctx,{x,y,z},cancelled=()=>false){
       const stamp=typeof OffscreenCanvas==='function'?new OffscreenCanvas(16,32):document.createElement('canvas');
       stamp.width=16;stamp.height=32;
       const brush=stamp.getContext('2d');
-      brush.fillStyle='#91b880';brush.fillRect(0,0,16,32);
+      brush.fillStyle='#8fab65';brush.fillRect(0,0,16,32);
       for(const [xx,yy] of [[4,2],[12,18],[-4,18]]){
-        brush.fillStyle='#638f70';brush.fillRect(xx,yy,5,4);
-        brush.fillStyle='#a5c98e';brush.fillRect(xx+1,yy-1,3,2);
+        brush.fillStyle='#4c6b60';brush.fillRect(xx+1,yy+1,7,6);
+        brush.fillStyle='#527e60';brush.fillRect(xx,yy,6,5);
+        brush.fillStyle='#85a87b';brush.fillRect(xx+1,yy-1,4,3);
       }
       canopy=ctx.createPattern(stamp,'repeat');
     }
     fill(p,canopy);
   }
-  each('landuse',(p,f)=>fill(p,f.properties.class==='residential'?'#d9d7bf':'#c3cdad'));
+  each('landuse',(p,f)=>fill(p,f.properties.class==='residential'?'#c8c298':'#b9bf8e'));
   each('landcover',(p,f)=>{if(['wood','grass'].includes(f.properties.class))foliage(p)});
-  each('park',foliage);each('water',(p)=>fill(p,'#79b9bc'));each('waterway',p=>stroke(p,'#79b9bc',1.5));
+  each('park',foliage);each('water',p=>{fill(p,'#427e96');stroke(p,'#77a7a0',1.2)});each('waterway',p=>stroke(p,'#77a7a0',1.5));
   const roads=new Map();
   each('transportation',(p,f)=>{
     if(f.type!==2)return;
@@ -82,17 +83,17 @@ export async function drawDetail(ctx,{x,y,z},cancelled=()=>false){
     if(!roads.has(width))roads.set(width,{path:new Path2D(),major});
     roads.get(width).path.addPath(p);
   });
-  for(const [width,{path}] of roads)stroke(path,'#a69e85',width+1.4);
-  for(const [width,{path,major}] of roads)stroke(path,major?'#f2ca8c':'#f7e8c9',width);
+  for(const [width,{path}] of roads)stroke(path,'#b49b75',width+2.5);
+  for(const [width,{path,major}] of roads)stroke(path,major?'#f8d891':'#fbedd1',width);
   const buildings=new Path2D(),roofs=roof.map(()=>new Path2D());
   each('building',(p,f,i)=>{
     if(f.type!==3)return;
     buildings.addPath(p);
     roofs[(f.id??i)%roof.length].addPath(p);
   });
-  ctx.save();ctx.translate(1,2);ctx.fillStyle='#9a9987';ctx.fill(buildings);ctx.restore();
+  ctx.save();ctx.translate(2,3);ctx.fillStyle='#3f595e';ctx.fill(buildings);ctx.restore();
   roofs.forEach((path,i)=>{ctx.fillStyle=roof[i];ctx.fill(path)});
-  stroke(buildings,'#8f9082',.8);
+  stroke(buildings,'#506a6c',.7);
   // Label only named geometry. Leave space at tile edges and between road labels.
   const names=layers[z>=15?'transportation_name':'place'];
   if(!names)return;
@@ -112,6 +113,6 @@ export async function drawDetail(ctx,{x,y,z},cancelled=()=>false){
     const half=ctx.measureText(name).width/2+3;
     if(px-half<2||px+half>254||py<12||py>247||occupied.some(o=>Math.abs(o.y-py)<18&&Math.abs(o.x-px)<o.half+half))continue;
     occupied.push({x:px,y:py,half});
-    ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#f7edd0';ctx.strokeText(name,px,py);ctx.fillStyle='#504e42';ctx.fillText(name,px,py);
+    ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#172832';ctx.strokeText(name,px,py);ctx.fillStyle='#c7d9c7';ctx.fillText(name,px,py);
   }
 }

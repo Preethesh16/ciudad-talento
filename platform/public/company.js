@@ -1,5 +1,7 @@
 import {markApplicationControl,restoreTrackedControls} from './application-tracker.js';
 import {element,link,get,icon} from './ui.js';
+import {companyMark} from './company-mark.js';
+import {appendRoleDetails} from './role-details.js';
 
 function section(label,iconName,box){
   const panel=element('section','',box);panel.id='section-'+iconName;
@@ -97,7 +99,10 @@ export function showProfile(c){
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
   element('small',c.city+' / '+c.sector,box);
-  element('h2',c.name,box).id='companyName';
+  const identity=element('div','',box);
+  identity.className='profileIdentity';
+  companyMark(c,'companyBadge',identity);
+  element('h2',c.name,identity).id='companyName';
   element('p',c.summary,box).className='companySummary';
   element('p',c.precision,box).className='meta';
   link('Company website ↗',c.website,box);
@@ -111,13 +116,34 @@ export function showProfile(c){
   }
   const hiring=section('Hiring','briefcase-business',box);
   const applicationControls=[];
+  const departments=new Map();
   for(const job of c.jobs){
-    const row=element('div','',hiring);row.className='roleRow';
-    link(job.title+' ↗',job.url,row);
-    const tailor=link('Tailor résumé','/account?company='+encodeURIComponent(c.id)+'&role='+encodeURIComponent(job.url)+'#tailor',row);
-    if(tailor)tailor.className='tailorLink';
-    element('span',[job.location,job.employment_type].filter(Boolean).join(' · '),row);
-    applicationControls.push(markApplicationControl(c,job,row));
+    const department=job.department||'Other';
+    if(!departments.has(department))departments.set(department,[]);
+    departments.get(department).push(job);
+  }
+  for(const [department,jobs] of departments){
+    const group=element('details','',hiring);
+    group.className='departmentRoles';
+    group.open=departments.size===1||hiring.querySelector('.departmentRoles[open]')===null;
+    element('summary',department+' · '+jobs.length+(jobs.length===1?' role':' roles'),group);
+    const groups=new Map();
+    for(const job of jobs){
+      const level=job.level||'Level not specified';
+      if(!groups.has(level))groups.set(level,[]);
+      groups.get(level).push(job);
+    }
+    for(const [level,roles] of groups){
+      element('h4',level,group);
+      for(const job of roles){
+        const row=element('div','',group);row.className='roleRow';
+        link(job.title+' ↗',job.url,row);
+        appendRoleDetails(row,job,{showLocation:true});
+        const tailor=link('Tailor résumé','/account?company='+encodeURIComponent(c.id)+'&role='+encodeURIComponent(job.url)+'#tailor',row);
+        if(tailor)tailor.className='tailorLink';
+        applicationControls.push(markApplicationControl(c,job,row));
+      }
+    }
   }
   restoreTrackedControls(c.id,applicationControls);
   if(!c.jobs.length)element('p',c.feedState==='unavailable'?'The job feed is temporarily unavailable.':'No confirmed openings in the connected feeds.',hiring);

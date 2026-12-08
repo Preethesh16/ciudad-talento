@@ -1,14 +1,22 @@
-import {readFile} from 'node:fs/promises';
+import {mkdir,readFile,rename,rm,writeFile} from 'node:fs/promises';
+import {dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {randomUUID} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {get,put} from '@vercel/blob';
 import {convert} from 'html-to-text';
 import {boards,reference,contactPages} from './discovery-sources.js';
+import {fetchJobs,normalizeJob,sourceLabels} from './job-feeds.js';
+import {isBengaluruJob} from './job-intelligence.js';
+import {readCareerPage} from './career-page.js';
+import {readDirectory} from './directory-source.js';
+import {attachSocialSources,classifyUnclearJobs} from './discovery-enrichment.js';
 
 const objectName='discovery/bengaluru-v1.json.gz';
 const bundled=new URL('../data/discovery-bengaluru.json.gz',import.meta.url);
+const localSnapshot=fileURLToPath(new URL('../.cache/discovery-bengaluru.json.gz',import.meta.url));
 let memory,pending,readAt=0;
 const text=value=>typeof value==='string'&&!value.startsWith('$')?value.trim():'';
-const bengaluru=/\b(?:bengaluru|bangalore)\b/i;
 function httpsUrl(value){
   try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:null}catch{return null}
 }
@@ -62,17 +70,15 @@ function jobEvidence(content){
 }
 export function regionalJobs(rows,now=Date.now()){
   if(!Array.isArray(rows))throw Error('Malformed employer board');
-  const jobs=new Map();
-  for(const r of rows){
-    const location=text(r.location?.name),url=httpsUrl(r.absolute_url),title=text(r.title);
-    if(!bengaluru.test(location)||!url||!title||!r.id||Date.parse(r.application_deadline)<now)continue;
-    const first=Date.parse(r.first_published);
-    if(first>now)continue;
-    const type=r.metadata?.find?.(m=>/employment type/i.test(m.name||''))?.value;
-    const description=jobEvidence(r.content);
-    jobs.set(url,{external_id:String(r.id),title,location,url,description,employment_type:text(type)||null,published_at:Number.isFinite(first)?new Date(first).toISOString():null});
-  }
-  return [...jobs.values()];
+  return verifiedJobs(rows.map(row=>{
+    try{return normalizeJob('greenhouse',row)}catch{return null}
+  }).filter(Boolean),now);
+}
+function verifiedJobs(jobs,now){
+  return [...new Map(jobs.filter(job=>isBengaluruJob(job,now)).map(job=>[job.url,{
+    ...job,description:jobEvidence(job.description),
+    source:{...job.source,status:'verified',checkedAt:new Date(now).toISOString()}
+  }])).values()];
 }
 function employerStub(source){
   // A location in a posting supports a city reference, not an inferred office address.
@@ -104,21 +110,32 @@ export function publishedContacts(html,page,founders=''){
   if(generic)return {email:generic,emailLabel:'Published company inbox'};
   return null;
 }
-async function employerBoard(source,companies,previous,now){
-  const entry=companies.get(source.slug)||employerStub(source);
-  const api='https://boards-api.greenhouse.io/v1/boards/'+source.board+'/jobs?content=true';
+const boardPages={greenhouse:'https://job-boards.greenhouse.io/',ashby:'https://jobs.ashbyhq.com/',lever:'https://jobs.lever.co/'};
+
+function lastKnownJobs(company,now){
+  if(!company?.checkedAt||now-Date.parse(company.checkedAt)>7*86400000)return [];
+  return company.jobs.filter(job=>isBengaluruJob(job,now)).map(job=>({
+    ...job,source:{label:'Employer career feed',url:job.url,...job.source,checkedAt:company.checkedAt,status:'stale'}
+  }));
+}
+
+async function collectEmployer(source,entry,previous,now){
+  const provider=source.provider||'greenhouse';
+  const boardPage=source.board&&boardPages[provider]+source.board;
+  const careers=source.careers||boardPage;
   try{
-    const raw=JSON.parse(await fetchLimited(api,14000000));
-    entry.jobs=regionalJobs(raw.jobs,now);
+    const jobs=source.board?await fetchJobs({provider,board_key:source.board}):await readCareerPage(careers);
+    entry.jobs=verifiedJobs(jobs,now);
     entry.checkedAt=new Date(now).toISOString();entry.feedState='live';
-  }catch{
-    const old=previous?.companies.find(c=>c.id===source.slug);
-    entry.jobs=[];entry.checkedAt=old?.checkedAt||null;entry.feedState='unavailable';
+  }catch(error){
+    console.warn('Job source unavailable for '+entry.name+': '+error.message);
+    entry.jobs=lastKnownJobs(previous,now);
+    entry.checkedAt=previous?.checkedAt||null;
+    entry.feedState=entry.jobs.length?'stale':'unavailable';
   }
-  entry.careers='https://job-boards.greenhouse.io/'+source.board;
-  entry.sources.push({label:'Employer job board · location and listings',url:entry.careers});
+  entry.careers=careers;
+  entry.sources.push({label:(source.board?sourceLabels[provider]:'Employer careers page')+' · listings',url:boardPage||careers});
   if(source.contactPage)await refreshContact(entry,source.contactPage);
-  companies.set(source.slug,entry);
 }
 async function refreshContact(entry,url){
   if(!entry)return;
@@ -127,20 +144,50 @@ async function refreshContact(entry,url){
     if(contact){Object.assign(entry,contact);entry.sources.push({label:'Company-published contact',url})}
   }catch{/* A missing contact remains unpublished. */}
 }
+async function runCollection(tasks){
+  for(let offset=0;offset<tasks.length;offset+=6)await Promise.all(tasks.slice(offset,offset+6).map(task=>task()));
+}
+
+function resetCompany(company){
+  return {...company,jobs:[],checkedAt:null,feedState:'careers',sources:[...new Map((company.sources||[]).map(source=>[source.url,source])).values()]};
+}
+
 export async function createDiscoverySnapshot(previous=null){
   const now=Date.now();
-  const list=parseCompanies(await fetchLimited(reference));
-  const companies=new Map(list.map(c=>[c.id,c]));
-  await Promise.all([...boards.map(source=>employerBoard(source,companies,previous,now)),
-    ...contactPages.map(({slug,url})=>refreshContact(companies.get(slug),url))]);
-  const values=[...companies.values()];
+  const before=new Map(previous?.companies.map(company=>[company.id,company]));
+  const regional=fetchLimited(reference).then(parseCompanies).catch(error=>{
+    if(!before.size)throw error;
+    console.warn('Regional directory unavailable. Reusing the last directory.');
+    return [...before.values()];
+  });
+  const [list,curated]=await Promise.all([regional,readDirectory()]);
+  const companies=new Map(list.map(company=>[company.id,resetCompany(company)]));
+  const sources=new Map(boards.map(source=>[source.slug,source]));
+  for(const row of curated){
+    const current=companies.get(row.id);
+    companies.set(row.id,resetCompany({...current,...row,sources:[...(row.sources||[]),...(current?.sources||[])]}));
+    if(!sources.has(row.id)&&(row.board||row.careers)){
+      sources.set(row.id,{slug:row.id,provider:row.board?.provider,board:row.board?.board_key,careers:row.careers});
+    }
+  }
+  const feeds=[...sources.values()].map(source=>async()=>{
+    const entry=companies.get(source.slug)||employerStub(source);
+    await collectEmployer(source,entry,before.get(entry.id),now);
+    companies.set(entry.id,entry);
+  });
+  await runCollection([...feeds,...contactPages.map(({slug,url})=>()=>refreshContact(companies.get(slug),url))]);
+  const values=[...companies.values()].map(company=>({...company,sources:[...new Map(company.sources.map(source=>[source.url,source])).values()]}));
   if(!values.some(c=>c.feedState==='live'))throw Error('All employer feeds unavailable');
-  return {schema:1,checkedAt:new Date(now).toISOString(),companies:values};
+  await Promise.all([attachSocialSources(values),classifyUnclearJobs(values)]);
+  return {schema:2,checkedAt:new Date(now).toISOString(),companies:values};
 }
 export function summarizeDiscovery(snapshot){
   return {checkedAt:snapshot.checkedAt,companies:snapshot.companies.length,mapped:snapshot.companies.filter(c=>c.coordinates).length,
-    jobs:new Set(snapshot.companies.flatMap(c=>c.jobs.map(j=>j.url))).size,connectedBoards:boards.length,publishedContacts:snapshot.companies.filter(c=>c.email).length,
-    unavailableBoards:snapshot.companies.filter(c=>c.feedState==='unavailable').map(c=>c.name)};
+    jobs:new Set(snapshot.companies.flatMap(c=>c.jobs.map(j=>j.url))).size,
+    liveSources:snapshot.companies.filter(c=>c.feedState==='live').length,
+    publishedCompensation:snapshot.companies.reduce((count,c)=>count+c.jobs.filter(j=>j.compensation).length,0),
+    publishedContacts:snapshot.companies.filter(c=>c.email).length,
+    unavailableBoards:snapshot.companies.filter(c=>['unavailable','stale'].includes(c.feedState)).map(c=>c.name)};
 }
 async function persisted(){
   if(process.env.BLOB_READ_WRITE_TOKEN){
@@ -149,6 +196,8 @@ async function persisted(){
       if(blob?.statusCode===200)return JSON.parse(gunzipSync(Buffer.from(await new Response(blob.stream).arrayBuffer())));
     }catch{/* Local bundled snapshot remains available during provider outages. */}
   }
+  try{return JSON.parse(gunzipSync(await readFile(process.env.DISCOVERY_SNAPSHOT_FILE||localSnapshot)))}
+  catch(error){if(error.code!=='ENOENT')throw error}
   return JSON.parse(gunzipSync(await readFile(bundled)));
 }
 export async function discoverySnapshot(){
@@ -161,14 +210,22 @@ export async function refreshDiscovery(){
   if(pending)return pending;
   pending=(async()=>{
     const before=await discoverySnapshot();
-    // Calls in one daily refresh window share the same public snapshot.
-    if(process.env.BLOB_READ_WRITE_TOKEN&&new Date().toISOString().slice(0,10)===before.checkedAt.slice(0,10)){
-      const remote=await get(objectName,{access:'public',useCache:false});
+    if(process.env.BLOB_READ_WRITE_TOKEN&&Date.now()-Date.parse(before.checkedAt)<4*3600000){
+      const remote=await get(objectName,{access:'public',useCache:false}).catch(()=>null);
       if(remote?.statusCode===200){await remote.stream.cancel();return summarizeDiscovery(before)}
     }
     const after=await createDiscoverySnapshot(before);
+    const bytes=gzipSync(JSON.stringify(after));
+    const output=process.env.DISCOVERY_SNAPSHOT_FILE||localSnapshot;
     if(process.env.BLOB_READ_WRITE_TOKEN){
-      await put(objectName,gzipSync(JSON.stringify(after)),{access:'public',allowOverwrite:true,addRandomSuffix:false,contentType:'application/gzip',cacheControlMaxAge:60});
+      await put(objectName,bytes,{access:'public',allowOverwrite:true,addRandomSuffix:false,contentType:'application/gzip',cacheControlMaxAge:60});
+    }else if(!process.env.VERCEL){
+      await mkdir(dirname(output),{recursive:true});
+      const draft=output+'.'+randomUUID()+'.tmp';
+      try{
+        await writeFile(draft,bytes);
+        await rename(draft,output);
+      }finally{await rm(draft,{force:true})}
     }else if(process.env.VERCEL)throw Error('Durable discovery storage is not configured');
     memory=after;readAt=Date.now();return summarizeDiscovery(after);
   })().finally(()=>{pending=null});

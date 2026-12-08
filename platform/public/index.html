@@ -1,9 +1,169 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Startup atlas · Ciudad Talento</title><link rel="stylesheet" href="/map-assets/leaflet.css"><link rel="stylesheet" href="/map-clusters/MarkerCluster.css"><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/map-shell.css"><link rel="stylesheet" href="/field-atlas.css"></head><body data-mode="map">
-<header><strong><img src="/pixel-icons/compass.svg" alt="">Ciudad Talento</strong><a href="/account#profile"><img src="/pixel-icons/user-round.svg" alt=""> Profile</a></header>
-<main><nav class="tabs" aria-label="Explore"><button data-view="map"><img src="/pixel-icons/map.svg" alt="">Map</button><button data-view="list"><img src="/pixel-icons/layout-grid.svg" alt="">Listings</button><button data-view="news"><img src="/pixel-icons/newspaper.svg" alt="">News</button><button id="openChat" aria-haspopup="dialog"><img src="/pixel-icons/chat.svg" alt="">Ask</button><a class="profileTab" href="/account#profile"><img src="/pixel-icons/user-round.svg" alt="">Profile</a></nav><section id="filters"><div class="placeHeading"><small>Ciudad Talento</small><h1>Bengaluru</h1></div><input id="search" type="search" placeholder="Search companies, founders, roles…" aria-label="Search companies, founders and roles"><select id="city" hidden aria-label="City"><option value="">Greater Bengaluru</option></select><select id="sector" aria-label="Sector"><option value="">All sectors</option></select><label><input type="checkbox" id="hiring"> Hiring now</label></section>
-<section id="jobFilters" aria-label="Hiring filters" hidden><span>Open roles</span><select id="employment" aria-label="Employment type"><option value="">All contract types</option></select><select id="posted" aria-label="Posting date"><option value="">Any posting date</option><option value="7">Past week</option><option value="30">Past month</option><option value="90">Past 90 days</option></select></section>
-<div id="explore"><aside><button id="resultsToggle" aria-expanded="true" aria-controls="rows"><img src="/pixel-icons/layers.svg" alt=""><span id="count" aria-live="polite">Loading companies…</span><span id="roleCount"></span><span aria-hidden="true">⌃</span></button><div id="rows"></div></aside><section id="newsPreview" hidden><details open><summary><img src="/pixel-icons/radio.svg" alt=""> City dispatch <span>⌄</span></summary><div id="previewLinks"></div><button id="allNews">All headlines ↗</button></details></section><section class="mapframe"><div id="map" aria-label="Startup map"></div><button id="extent" title="Show the entire Bengaluru region" aria-label="Show the entire Bengaluru region"><img src="/pixel-icons/scan.svg" alt=""> Bengaluru extent</button><button id="locate"><img src="/pixel-icons/locate-fixed.svg" alt=""> Near me</button><label class="styleControl"><img src="/pixel-icons/layers.svg" alt=""><select id="mapStyle" aria-label="Map style"><option value="street">Street</option><option value="pixel">Pixel city</option></select></label><output id="geo"></output></section></div>
-<section id="news" hidden><div class="newsbar"><h2>Startup news</h2><input id="newsSearch" type="search" placeholder="Search headlines" aria-label="Search headlines"><select id="topic" aria-label="News topic"><option value="">All topics</option><option>Funding</option><option>Launches</option><option>Hiring</option></select><select id="publisher" aria-label="Publisher"><option value="">All publishers</option></select></div><div id="stories" aria-live="polite"></div></section></main>
-<dialog id="atlasChat" aria-labelledby="chatTitle"><div class="chatHeading"><h2 id="chatTitle">Ask the atlas</h2><form method="dialog"><button aria-label="Close chat">Close ×</button></form></div><p>Find Bengaluru openings or look up a founder using the current catalogue.</p><div class="chatPrompts"><button data-prompt>Find engineer jobs</button><button data-prompt>Who founded Outcom.AI?</button></div><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><input id="chatInput" aria-label="Your question" placeholder="Ask about a role or company…" maxlength="320" required><button>Ask</button></form></dialog>
-<dialog id="detail" aria-labelledby="companyName"><form method="dialog"><button aria-label="Close profile">Close ×</button></form><div id="profile"></div></dialog>
-<script src="/map-assets/leaflet.js"></script><script src="/map-clusters/leaflet.markercluster.js"></script><script type="module" src="/atlas.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#10191d">
+  <title>Bengaluru Jobs Atlas · Ciudad Talento</title>
+  <link rel="stylesheet" href="/map-assets/leaflet.css">
+  <link rel="stylesheet" href="/map-clusters/MarkerCluster.css">
+  <link rel="stylesheet" href="/atlas-experience.css">
+</head>
+<body data-mode="map">
+  <header class="masthead">
+    <strong class="brand"><img src="/pixel-icons/compass.svg" alt=""> Ciudad Talento</strong>
+    <nav class="tabs" aria-label="Explore">
+      <button data-view="map" type="button"><img src="/pixel-icons/map.svg" alt="">Map</button>
+      <button data-view="list" type="button"><img src="/pixel-icons/layout-grid.svg" alt="">Listings</button>
+      <button data-view="news" type="button"><img src="/pixel-icons/newspaper.svg" alt="">News</button>
+      <button id="openChat" type="button" aria-haspopup="dialog"><img src="/pixel-icons/chat.svg" alt="">Ask</button>
+      <a class="profileTab" href="/account#profile"><img src="/pixel-icons/user-round.svg" alt="">Profile</a>
+    </nav>
+  </header>
+  <main>
+    <div id="explore">
+      <section class="mapframe" aria-label="Map view">
+        <div id="map" aria-label="Bengaluru jobs map. Drag or use the arrow keys to pan."></div>
+        <div class="mapTools" aria-label="Map controls" role="group">
+          <button id="extent" type="button" title="Center the map" aria-label="Center the map"><img src="/pixel-icons/building-2.svg" alt=""><span>Center map</span></button>
+          <button id="locate" type="button"><img src="/pixel-icons/locate-fixed.svg" alt=""><span>Near me</span></button>
+          <label class="styleControl"><img src="/pixel-icons/layers.svg" alt=""><select id="mapStyle" aria-label="Map style"><option value="street">Street map</option><option value="pixel">Pixel city</option></select></label>
+        </div>
+        <output id="geo" aria-live="polite"></output>
+      </section>
+
+      <aside class="discovery" aria-label="Find companies and jobs">
+        <section id="filters" class="discoveryIntro">
+          <div class="placeHeading">
+            <h1>Bengaluru<span> Jobs</span></h1>
+            <label class="hiringToggle"><input type="checkbox" id="hiring" checked><span>Hiring now</span></label>
+          </div>
+          <div class="atlasSearch">
+            <img src="/pixel-icons/search.svg" alt="">
+            <input id="search" type="search" placeholder="Company, role or skill" aria-label="Search companies, roles or skills" aria-keyshortcuts="/">
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <div class="quickFilters" aria-label="Quick job filters" role="group" hidden>
+            <button type="button" data-quick-filter="department" data-value="Engineering" aria-pressed="false">Engineering</button>
+            <button type="button" data-quick-filter="experience" data-value="Internship" aria-pressed="false">Internships</button>
+            <button type="button" data-quick-filter="pay" data-value="published" aria-pressed="false">Published pay</button>
+          </div>
+          <details id="filterPanel">
+            <summary>
+              <span><img src="/pixel-icons/scan-text.svg" alt="">Filters</span>
+            </summary>
+            <div class="filterContent">
+              <select id="city" hidden aria-label="City"><option value="">Greater Bengaluru</option></select>
+              <label class="field">Sector
+                <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+              </label>
+              <div id="jobFilters" aria-label="Hiring filters" hidden>
+                <label class="field">Department
+                  <select id="department" aria-label="Department"><option value="">All departments</option></select>
+                </label>
+                <label class="field">Specialty
+                  <select id="specialty" aria-label="Role specialty"><option value="">All specialties</option></select>
+                </label>
+                <label class="field">Experience
+                  <select id="experience" aria-label="Experience level">
+                    <option value="">All experience</option>
+                    <optgroup label="Level">
+                      <option value="Internship">Internship</option>
+                      <option value="Entry-level">Entry-level / fresher</option>
+                      <option value="Mid-level">Mid-level</option>
+                      <option value="Senior">Senior</option>
+                      <option value="Lead &amp; leadership">Lead &amp; leadership</option>
+                      <option value="Level not specified">Level not specified</option>
+                    </optgroup>
+                    <optgroup label="Published minimum experience">
+                      <option value="years:0-2">Minimum 0–2 years</option>
+                      <option value="years:3-5">Minimum 3–5 years</option>
+                      <option value="years:6-35">Minimum 6+ years</option>
+                    </optgroup>
+                  </select>
+                </label>
+                <label class="field">Compensation
+                  <select id="pay" aria-label="Pay disclosure"><option value="">Any pay disclosure</option><option value="published">Published pay only</option></select>
+                </label>
+                <label class="field">Contract
+                  <select id="employment" aria-label="Employment type"><option value="">All contract types</option></select>
+                </label>
+                <label class="field">Posted
+                  <select id="posted" aria-label="Posting date"><option value="">Any posting date</option><option value="7">Past week</option><option value="30">Past month</option><option value="90">Past 90 days</option></select>
+                </label>
+              </div>
+              <button type="button" id="resetFilters" hidden>Clear filters</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="resultsPane" aria-label="Matching companies">
+          <button id="resultsToggle" type="button" aria-expanded="true" aria-controls="rows">
+            <span>Companies</span>
+            <span class="resultsChevron" aria-hidden="true"></span>
+          </button>
+          <span id="count" class="srOnly" aria-live="polite">Loading companies…</span>
+          <div id="rows"></div>
+          <p id="catalogChecked" class="jobFreshness" hidden></p>
+        </section>
+      </aside>
+    </div>
+
+    <section id="companyPreview" aria-labelledby="previewCompanyName" hidden>
+      <button id="closeCompanyPreview" type="button" aria-label="Close company preview">×</button>
+      <div class="previewIdentity">
+        <div id="previewCompanyMark"></div>
+        <div>
+          <h2 id="previewCompanyName"></h2>
+          <p id="previewCompanyMeta"></p>
+          <p id="previewLocation"></p>
+        </div>
+      </div>
+      <p id="previewSummary" hidden></p>
+      <div id="previewRole"></div>
+      <div id="previewNavigation">
+        <button class="previewProfile" type="button">Company profile</button>
+      </div>
+    </section>
+
+    <section id="news" hidden>
+      <h1>Startup news</h1>
+      <div class="newsbar">
+        <input id="newsSearch" type="search" placeholder="Search headlines" aria-label="Search headlines">
+        <select id="topic" aria-label="News topic"><option value="">All topics</option><option>Funding</option><option>Launches</option><option>Hiring</option></select>
+        <select id="publisher" aria-label="Publisher"><option value="">All publishers</option></select>
+      </div>
+      <div id="stories" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="atlasChat" aria-labelledby="chatTitle">
+    <div class="chatHeading">
+      <h2 id="chatTitle">Ask the atlas</h2>
+      <form method="dialog"><button aria-label="Close chat">Close ×</button></form>
+    </div>
+    <p>Search job openings or look up a company using the current catalogue.</p>
+    <div class="chatPrompts"><button data-prompt>Find engineer jobs</button><button data-prompt>Who founded Outcom.AI?</button></div>
+    <div id="chatLog" role="log" aria-live="polite"></div>
+    <form id="chatForm"><input id="chatInput" aria-label="Your question" placeholder="Ask about a role or company…" maxlength="320" required><button>Ask</button></form>
+  </dialog>
+  <dialog id="detail" aria-labelledby="companyName">
+    <form method="dialog"><button aria-label="Close profile">Close ×</button></form>
+    <div id="profile"></div>
+  </dialog>
+  <dialog id="clusterChooser" aria-labelledby="clusterTitle">
+    <div class="chatHeading">
+      <h2 id="clusterTitle">Companies in this area</h2>
+      <form method="dialog"><button aria-label="Close nearby companies">Close ×</button></form>
+    </div>
+    <input id="clusterSearch" type="search" aria-label="Find a company in this area" placeholder="Find a company in this area" hidden>
+    <div id="clusterCompanies"></div>
+    <div class="clusterActions">
+      <button id="clusterMore" type="button" hidden>Show more companies</button>
+    </div>
+  </dialog>
+  <script src="/map-assets/leaflet.js"></script>
+  <script src="/map-clusters/leaflet.markercluster.js"></script>
+  <script type="module" src="/atlas.js"></script>
+</body>
+</html>

@@ -1,4 +1,5 @@
 The Bengaluru and Mangaluru raster illustrations were rendered from OpenStreetMap geography extracted on 7 December 2026. Streets, greenspace and water follow the source geometries. Buildings and trees are illustrative.
+The Bengaluru pixel city uses original illustrated sprites. Streets, parks and metro tracks use the bundled extract in Web Mercator. Six named lake outlines come from OpenStreetMap relations, cited in scripts/bengaluru-lakes.geojson. The illustrated train follows a section of mapped track.
 Map data copyright OpenStreetMap contributors, available under the Open Data Commons Open Database License (ODbL) 1.0.
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/

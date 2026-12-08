@@ -10,7 +10,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "refresh": "node --env-file-if-exists=.env src/refresh.js",
     "test": "node --test",
-    "build:pixel": "esbuild src/pixel-detail.js --bundle --format=esm --target=es2020 --minify --outfile=public/pixel-detail.bundle.js"
+    "build:pixel": "esbuild src/pixel-detail.js --bundle --format=esm --target=es2020 --minify --outfile=public/pixel-detail.bundle.js",
+    "refresh:discovery": "node --env-file-if-exists=.env scripts/refresh-discovery.js"
   },
   "dependencies": {
     "@mapbox/vector-tile": "^3.0.0",

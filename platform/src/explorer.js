@@ -3,34 +3,60 @@ import {discoverySnapshot} from './discovery-refresh.js';
 import {readCareerPage} from './career-page.js';
 import Parser from 'rss-parser';
 import {fetchJobs} from './job-feeds.js';
+import {canonicalJobUrl,enrichJob,isBengaluruJob} from './job-intelligence.js';
 
 import {loadPublicFeed} from './public-cache.js';
 
+const officialCareerPages=new Map([
+  ['nvidia-india','https://www.nvidia.com/en-us/about-nvidia/careers/']
+]);
+
 export async function directory(){
   const [rows,snapshot]=await Promise.all([readDirectory(),discoverySnapshot()]);
+  const combined=new Map(snapshot.companies.map(company=>[company.id,company]));
   const checked=await Promise.all(rows.map(async company=>{
+    const recorded=combined.get(company.id);
+    if(snapshot.schema>=2&&['live','stale','unavailable'].includes(recorded?.feedState)){
+      return {...company,jobs:recorded.jobs,feedState:recorded.feedState,checkedAt:recorded.checkedAt};
+    }
     let jobs=[],feedState='careers',checkedAt=null;
     if(company.board||company.careers){
       try{
-        const key=company.board?JSON.stringify(company.board):"career-v2:"+company.careers;
+        const key=company.board?JSON.stringify(company.board):"career-v3:"+company.careers;
         const result=await loadPublicFeed(key,86400000,()=>company.board?fetchJobs(company.board):readCareerPage(company.careers));
-        jobs=company.city==='Bengaluru'?result.items.filter(j=>/\b(?:bengaluru|bangalore)\b/i.test(j.location)):result.items;
         checkedAt=new Date(result.checkedAt).toISOString();
+        jobs=result.items.filter(job=>company.city!=='Bengaluru'||isBengaluruJob(job)).map(job=>({
+          ...job,source:{...job.source,checkedAt,status:'verified'}
+        }));
         feedState=jobs.length||company.board?'live':'careers';
       }
       catch{feedState='unavailable'}
     }
     return {...company,jobs,feedState,checkedAt};
   }));
-  const combined=new Map(snapshot.companies.map(company=>[company.id,company]));
   for(const entry of checked){
     const regional=combined.get(entry.id);
     if(!regional){combined.set(entry.id,entry);continue}
-    const jobs=new Map([...regional.jobs,...entry.jobs].map(j=>[j.url,j]));
-    combined.set(entry.id,{...regional,...entry,jobs:[...jobs.values()],founderVerified:Boolean(entry.founder)||regional.founderVerified,
-      sources:[...entry.sources,...regional.sources]});
+    const jobs=entry.feedState==='live'?entry.jobs:[...regional.jobs,...entry.jobs];
+    combined.set(entry.id,{...regional,...entry,jobs,founderVerified:Boolean(entry.founder)||regional.founderVerified,
+      sources:[...new Map([...(entry.sources||[]),...(regional.sources||[])].map(source=>[source.url,source])).values()]});
   }
-  return [...combined.values()];
+  for(const [id,careers] of officialCareerPages){
+    const company=combined.get(id);
+    if(company&&!company.careers)combined.set(id,{...company,careers});
+  }
+  return [...combined.values()].map(company=>{
+    const jobs=new Map();
+    for(const job of company.jobs){
+      if(company.city==='Bengaluru'&&!isBengaluruJob(job))continue;
+      try{
+        const url=canonicalJobUrl(job.url);
+        const source=job.source||{label:'Employer posting',url,checkedAt:company.checkedAt,status:company.feedState==='live'?'verified':'stale'};
+        jobs.set(url,job.department?{...job,url,source}:enrichJob({...job,url,source}));
+      }catch{/* Ignore unusable links from earlier snapshots. */}
+    }
+    return {...company,jobs:[...jobs.values()]};
+  });
 }
 export async function news(){
   const url=process.env.NEWS_RSS_URL || 'https://news.google.com/rss/search?q=Bengaluru+startup&hl=en-IN&gl=IN&ceid=IN:en';
