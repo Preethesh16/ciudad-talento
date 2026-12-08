@@ -195,6 +195,59 @@ async function cerebral(stats){
   stats.pages++;stats.scanned+=list.itemListElement.length;
   return list.itemListElement.filter(i=>i.item?.startDate).map(e=>schemaEvent(e.item)).filter(Boolean);
 }
+export function campusListing(records){
+  const e=records.find(r=>r['@type']==='Event');
+  if(!e||!hack.test(e.name+' '+e.description)||/EventCancelled|EventPostponed/.test(e.eventStatus))return null;
+  const locations=[].concat(e.location||[]);
+  const loc=locations.find(l=>l['@type']==='Place'&&city.test([l.name,l.address?.addressLocality,l.address?.streetAddress,typeof l.address==='string'?l.address:''].join(' ')));
+  if(!loc)return null;
+  const event=schemaEvent({...e,location:loc});
+  if(!event)return null;
+  event.venue=loc.name||event.venue;
+  const questions=records.find(r=>r['@type']==='FAQPage')?.mainEntity||[];
+  const fee=questions.find(q=>/registration fee|entry fee/i.test(q.name))?.acceptedAnswer?.text;
+  if(fee)event.fee=bounded(fee,320);
+  if(event.organizer==='Eventopia')event.organizer=null;
+  return event;
+}
+async function eventopia(stats){
+  const page=schemas(await read('https://eventopia.in/events/city/bengaluru'));
+  const list=page.find(r=>r['@type']==='ItemList')?.itemListElement;
+  if(!Array.isArray(list))throw Error('Unexpected college event directory');
+  stats.pages++;stats.scanned+=list.length;
+  const events=[];
+  for(const {url} of list){
+    if(!/^https:\/\/eventopia\.in\/event\/[a-z0-9-]+$/.test(url))continue;
+    const event=campusListing(schemas(await read(url)));
+    stats.pages++;
+    if(event)events.push(event);
+  }
+  return events;
+}
+async function gdg(stats){
+  const candidates=new Map();
+  for(const query of ['hackathon','buildathon','hackfest']){
+    const rows=await collectPages(async(index,from)=>{
+      const data=await read('https://gdg.community.dev/api/event/?search='+query+'&page_size=500&page='+(index+1),true);
+      if(!Array.isArray(data.results)||!Number.isInteger(data.count))throw Error('Unexpected Google Developer Groups listing');
+      return {rows:data.results,more:from+data.results.length<data.count};
+    },e=>e.id,stats);
+    for(const e of rows){
+      if(e.status==='Published'&&!e.is_test&&!e.is_hidden&&notEnded(e.end_date)&&city.test([e.chapter?.city,e.title].join(' ')))candidates.set(e.id,e);
+    }
+  }
+  const events=[];
+  for(const {id,chapter} of candidates.values()){
+    if(!Number.isInteger(id))continue;
+    const e=await read('https://gdg.community.dev/api/event/'+id+'/',true);stats.pages++;
+    if(!['IN_PERSON','HYBRID'].includes(e.audience_type)||!city.test([e.venue_name,e.venue_city,e.venue_address].join(' '))||!hack.test(e.title))continue;
+    const coords=e.hide_location?null:point(e.venue_latitude,e.venue_longitude);
+    events.push(base({title:e.title,url:e.url,start:date(e.start_date),end:date(e.end_date),
+      organizer:chapter.title,venue:e.hide_location?e.venue_city:[e.venue_name,e.venue_address,e.venue_city].filter(Boolean).join(', '),
+      coordinates:coords,precision:coords?'Published venue':null,fee:e.event_type_slug==='free-registration'?'Free':null},plain(e.description)));
+  }
+  return events;
+}
 // Social posts are leads. Only recognized registration pages with verifiable event data become map records.
 export function registrationTarget(raw){
   let u;try{u=new URL(raw)}catch{return null;}
@@ -247,7 +300,7 @@ export async function discoverSocial(stats,known,{token=process.env.X_BEARER_TOK
   }
   return events;
 }
-export const sources={Luma:luma,Unstop:unstop,Devfolio:devfolio,Devpost:devpost,'Cerebral Valley':cerebral};
+export const sources={Luma:luma,Unstop:unstop,Devfolio:devfolio,Devpost:devpost,'Cerebral Valley':cerebral,Eventopia:eventopia,'Google Developer Groups':gdg};
 export function uniqueEvents(events,now=Date.now()){
   const retained=[];
   const normalized=e=>e.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -257,6 +310,7 @@ export function uniqueEvents(events,now=Date.now()){
     const name=normalized(event);
     const duplicate=retained.find(e=>{
       if(e.url===event.url)return true;
+      if(name===normalized(e)&&localDay({end:e.end})===localDay({end:event.end}))return true;
       if(localDay(e)!==localDay(event))return false;
       const other=normalized(e);if(name===other)return true;
       const short=name.length<other.length?name:other,long=name.length<other.length?other:name;
@@ -266,7 +320,7 @@ export function uniqueEvents(events,now=Date.now()){
       for(const a of [{source:event.source,url:event.url},...(event.alsoListed||[])]){
         if(a.url!==duplicate.url&&!duplicate.alsoListed.some(b=>b.url===a.url))duplicate.alsoListed.push(a);
       }
-      for(const field of ['fee','team','partners','hiring','organizer','deadline'])duplicate[field]??=event[field];
+      for(const field of ['start','fee','team','partners','hiring','organizer','deadline'])duplicate[field]??=event[field];
       duplicate.jobLinks=[...new Set([...(duplicate.jobLinks||[]),...(event.jobLinks||[])])];
     }else retained.push({...event,alsoListed:[...new Map((event.alsoListed||[]).map(a=>[a.url,a])).values()]});
   }

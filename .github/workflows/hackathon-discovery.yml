@@ -19,7 +19,13 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: platform/package-lock.json
-      - run: npm ci --prefix platform --omit=dev
+      - uses: actions/cache@v4
+        with:
+          path: platform/.cache/hackathon-luma-detail.json
+          key: hackathon-luma-v1-${{ github.run_id }}
+          restore-keys: hackathon-luma-v1-
+      - run: npm ci --prefix platform --ignore-scripts --omit=dev
+      - run: node --test platform/test/hackathons.test.js
       - run: node platform/scripts/refresh-hackathons.js
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
