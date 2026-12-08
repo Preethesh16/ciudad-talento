@@ -1,5 +1,8 @@
+import {eventAtlas} from './hackathons.js';
+import {streetZoom,overviewMaxZoom} from './map-zoom.js';
 import {setupChat} from './atlas-chat.js';
 import {inRegion,restrictMap} from './region.js';
+import metroLines from './maps/metro-lines.js';
 import {setupMapStyle} from './map-style.js';
 import {element,link,get} from './ui.js';
 import {showProfile} from './company.js';
@@ -16,8 +19,8 @@ const preview=$('companyPreview');
 const clusterChooser=$('clusterChooser');
 let selectedCompany,selectionTrigger,profileTrigger,landmark;
 setupChat(()=>catalog);
-const cityCenter=[12.956,77.642];
-const cityScale=14;
+const cityCenter=[12.962,77.608];
+const cityScale=13;
 const map=L.map('map',{
   zoomControl:false,minZoom:8,maxZoom:19,maxBoundsViscosity:1,
   zoomAnimation:!reduceMotion.matches,fadeAnimation:!reduceMotion.matches
@@ -25,7 +28,7 @@ const map=L.map('map',{
 restrictMap(map);
 setupMapStyle(map);
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.layerGroup([
+const localLabels=L.layerGroup([
   ['Cubbon Park',[12.9759,77.5924],'park'],['Lalbagh',[12.9489,77.5867],'park'],
   ['Ulsoor Lake',[12.982389,77.619167],'water'],['Bellandur Lake',[12.937145,77.672023],'water'],
   ['Agara Lake',[12.920174,77.641824],'water'],['Varthur Lake',[12.948353,77.739263],'water'],
@@ -37,33 +40,71 @@ L.layerGroup([
 ].map(([name,point,kind='district'])=>L.marker(point,{
   pane:'overlayPane',interactive:false,keyboard:false,
   icon:L.divIcon({className:'districtMarker mapLabel-'+kind,iconSize:[0,0],html:element('span',name)})
-}))).addTo(map);
+})));
 
-// An illustrated metro car follows the westbound track from the bundled geography.
-const metroRoute=[
-  [12.972794,77.620063],[12.972794,77.622325],[12.975069,77.624587],
-  [12.975069,77.625719],[12.976206,77.625719],[12.976206,77.62685],
-  [12.977343,77.62685],[12.977343,77.627981],[12.97848,77.627981],
-  [12.97848,77.640425],[12.984166,77.640425],[12.984166,77.641556],
-  [12.985303,77.642687]
-];
-const metroCar=element('span');
-function positionMetro(){
-  const zoom=map.getZoom();
-  const origin=map.project(metroRoute[0],zoom);
-  const path=metroRoute.map((point,index)=>{
-    const {x,y}=map.project(point,zoom).subtract(origin);
-    return (index?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
-  }).join(' ');
-  metroCar.style.offsetPath='path("'+path+'")';
+const stationLayer=L.layerGroup();
+const trainPane=map.createPane('metroTrains');
+trainPane.style.zIndex='625';
+trainPane.style.pointerEvents='none';
+const metroAnimations=[];
+for(const line of metroLines){
+  const label=line.name+' Line · '+line.stations[0][0]+' ↔ '+line.stations.at(-1)[0];
+  L.polyline(line.path,{color:'#fff6db',weight:6,opacity:.87,interactive:false}).addTo(map);
+  L.polyline(line.path,{color:line.color,weight:3.5,opacity:1,className:'metroRoute'}).bindTooltip(label,{sticky:true}).addTo(map);
+  for(const [name,point] of line.stations){
+    L.circleMarker(point,{radius:3.5,color:line.color,weight:2,fillColor:'#fffaf0',fillOpacity:1})
+      .bindTooltip(name+' · '+line.name+' Line').addTo(stationLayer);
+  }
+  const car=element('span');
+  car.style.setProperty('--train-color',line.color);
+  car.setAttribute('aria-hidden','true');
+  const marker=L.marker(line.path[0],{pane:'metroTrains',interactive:false,keyboard:false,
+    icon:L.divIcon({className:'metroScene',iconSize:[0,0],html:car})}).addTo(map);
+  metroAnimations.push({path:line.path,car,marker});
 }
-positionMetro();
-map.on('zoomend',positionMetro);
-metroCar.setAttribute('aria-hidden','true');
-L.marker(metroRoute[0],{
-  pane:'overlayPane',interactive:false,keyboard:false,
-  icon:L.divIcon({className:'metroScene',iconSize:[0,0],html:metroCar})
-}).addTo(map);
+// Follow the longest visible continuous stretch; avoid jumping across offscreen bends.
+function positionTrains(){
+  const zoom=map.getZoom(),bounds=map.getPixelBounds();
+  for(const {path,car,marker} of metroAnimations){
+    let best=[],longest=0,points=[],length=0,from=map.project(path[0],zoom);
+    for(const station of path.slice(1)){
+      const to=map.project(station,zoom);
+      const segment=L.LineUtil.clipSegment(from,to,bounds);
+      if(segment){
+        const [a,b]=segment;
+        if(!points.length||!a.equals(points.at(-1))){points=[a];length=0;}
+        points.push(b);length+=a.distanceTo(b);
+        if(length>longest){best=points;longest=length;}
+      }else{points=[];length=0;}
+      from=to;
+    }
+    car.hidden=longest<2;
+    if(car.hidden)continue;
+    const origin=best[0];
+    marker.setLatLng(map.unproject(origin,zoom));
+    const steps=best.map((point,index)=>{
+      const {x,y}=point.subtract(origin);
+      return (index?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    });
+    car.style.offsetPath='path("'+steps.join(' ')+'")';
+    car.style.animationDuration=Math.max(6,longest/24)+'s';
+  }
+}
+function updateLocalDetails(){
+  const zoom=map.getZoom(),detailed=zoom>=14;
+  map.getContainer().classList.toggle('atlas-overview',zoom<=overviewMaxZoom);
+  map.getContainer().classList.toggle('city-neighborhood',zoom>overviewMaxZoom&&zoom<streetZoom);
+  map.getContainer().classList.toggle('street-detail',zoom>=streetZoom);
+  $('cityDispatch').hidden=zoom>overviewMaxZoom;
+  for(const layer of [localLabels,stationLayer]){
+    if(detailed)layer.addTo(map);else layer.remove();
+  }
+
+}
+updateLocalDetails();
+positionTrains();
+map.on('moveend resize',positionTrains);
+map.on('zoomend',updateLocalDetails);
 $('extent').onclick=()=>{
   clearSelection();
   map.setView(cityCenter,cityScale,{animate:!reduceMotion.matches});
@@ -73,11 +114,22 @@ const markers=L.markerClusterGroup({
   zoomToBoundsOnClick:false,
   spiderfyOnMaxZoom:false,
   animate:!reduceMotion.matches,
-  maxClusterRadius:51,
+  maxClusterRadius:zoom=>zoom<=14?76:48,
   iconCreateFunction:cluster=>{
     const count=cluster.getChildCount();
+    if(count===2&&$('hiring').checked){
+      const names=element('span');
+      names.className='townCompanyPair';
+      for(const company of companiesInCluster(cluster)){
+        const row=element('span','',names);
+        companyMark(company,'pairLogo',row);
+        element('strong',company.name,row);
+      }
+      return L.divIcon({html:names,className:'companyCluster',iconSize:[108,44],iconAnchor:[54,22]});
+    }
     const label=element('span',String(count));
     label.className='clusterCount';
+    label.dataset.density=count<10?'low':count<100?'medium':'high';
     label.setAttribute('aria-label',count+' companies in this area');
     return L.divIcon({html:label,className:'companyCluster',iconSize:[32,32],iconAnchor:[16,16]});
   }
@@ -85,24 +137,43 @@ const markers=L.markerClusterGroup({
 const panelToggle=$('discoveryToggle');
 function setDiscovery(open){
   panelToggle.setAttribute('aria-expanded',String(open));
-  panelToggle.querySelector('span').textContent=open?'Close search':'Find companies';
-  if(open)$('search').focus();
+  panelToggle.querySelector('span').textContent=open?'Close search':view==='hackathons'?'Find hackathons':'Find companies';
+  if(open)$(view==='hackathons'?'eventQuery':'search').focus();
 }
 panelToggle.onclick=()=>setDiscovery(panelToggle.getAttribute('aria-expanded')!=='true');
 document.addEventListener('keydown',event=>{
-  if(view!=='map')return;
+  if(view!=='map'&&view!=='hackathons')return;
   if(event.key==='Escape'&&document.activeElement.closest('#mapDiscovery')){
     setDiscovery(false);panelToggle.focus();
   }
 
 });
+const events=eventAtlas(map,{collapse:()=>setDiscovery(false),positionPreview:positionCompanyPreview});
+let jobPanelState;
 function changeView(next){
+  const eventView=next==='hackathons';
+  if(eventView&&view!=='hackathons')jobPanelState=[panelToggle.getAttribute('aria-expanded'),$('resultsToggle').getAttribute('aria-expanded')];
+  if(!eventView&&view==='hackathons'){
+    events.leave();markers.addTo(map);cardResults=null;
+    $('resultsToggle').setAttribute('aria-expanded',jobPanelState?.[1]||'false');
+  }
+
   if(next!==view)clearSelection();
-  view=next;document.body.dataset.mode=view;
+  const previous=view;
+  view=next;document.body.dataset.mode=eventView?'map':view;
+  $('filters').hidden=eventView;$('eventSearchPanel').hidden=!eventView;$('mapStage').hidden=eventView;
+  $('catalogChecked').style.display=eventView?'none':'';
+  $('resultsToggle').querySelector('span').textContent=eventView?'Hackathons':'Companies';
+  $('mapDiscovery').setAttribute('aria-label',eventView?'Find hackathons':'Find companies and jobs');
+  if(eventView&&previous!==view){
+    markers.remove();$('resultsToggle').setAttribute('aria-expanded','true');setDiscovery(true);
+  }else if(previous==='hackathons')setDiscovery(jobPanelState?.[0]==='true');
+
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
   $('explore').hidden=view==='news';$('news').hidden=view!=='news';
   $('explore').classList.toggle('list',view==='list');
   $('jobFilters').hidden=view==='news'||!$('hiring').checked;
+  if(eventView){map.invalidateSize();events.enter();return;}
   if(view==='news')showNews();else{if(view==='map')map.invalidateSize();render()}
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{changeView(b.dataset.view);writeFilters()});
@@ -112,7 +183,11 @@ async function showNews(){
   try{newsRequest??=get('/discover/news');stories=await newsRequest;if(newsLoaded)return;
     for(const name of [...new Set(stories.map(s=>s.publisher).filter(Boolean))].sort())$('publisher').add(new Option(name,name));
     newsLoaded=true;renderNews();
-  }catch{newsRequest=null;box.textContent='News is temporarily unavailable. ';element('button','Retry',box).onclick=showNews}
+    const links=$('dispatchLinks');links.replaceChildren();
+    for(const story of stories.slice(0,2))link(story.title,story.url,links);
+    if(!links.childElementCount)links.textContent='No current headlines.';
+
+  }catch{newsRequest=null;$('dispatchLinks').textContent='Headlines are temporarily unavailable.';box.textContent='News is temporarily unavailable. ';element('button','Retry',box).onclick=showNews}
 }
 function renderNews(){
   const box=$('stories');box.replaceChildren();
@@ -129,11 +204,11 @@ function renderNews(){
 $('topic').onchange=renderNews;$('publisher').onchange=renderNews;$('newsSearch').oninput=renderNews;
 function filteredCompanies(){
   const q=$('search').value.trim().toLowerCase();
-  const hiring=$('hiring').checked,city=$('city').value,sector=$('sector').value;
+  const hiring=$('hiring').checked,city=$('city').value,sector=$('sector').value,stage=$('stage').value;
   const type=hiring?$('employment').value:'',days=hiring?Number($('posted').value):0;
   const department=hiring?$('department').value:'',specialty=hiring?$('specialty').value:'';
   const experience=hiring?$('experience').value:'',paid=hiring&&$('pay').value==='published';
-  const key=JSON.stringify([q,hiring,city,sector,type,days,department,specialty,experience,paid]);
+  const key=JSON.stringify([q,hiring,city,sector,stage,type,days,department,specialty,experience,paid]);
   if(key===lastFilter)return results;
   const oldest=Date.now()-days*86400000;
   const years=experience.startsWith('years:')?experience.slice(6).split('-').map(Number):null;
@@ -144,7 +219,7 @@ function filteredCompanies(){
   };
   const found=[];
   for(const company of catalog){
-    if((city&&company.city!==city)||(sector&&company.sector!==sector))continue;
+    if((stage&&company.stage!==stage)||(city&&company.city!==city)||(sector&&company.sector!==sector))continue;
     const companyFields=[company.name,company.founder,company.city,company.sector,company.summary,company.precision,...(company.tags||[])];
     const matchCompany=matches(companyFields);
     const jobs=company.jobs.filter(job=>{
@@ -174,10 +249,10 @@ function renderCard(c,parent){
   const head=element('div','',content);head.className='cardHead';
   element('strong',c.name,head);
   element('i','›',head).setAttribute('aria-hidden','true');
-  element('span',c.city+' · '+c.sector,content).className='companyMeta';
+  element('span',[c.city,c.sector,c.stage].filter(Boolean).join(' · '),content).className='companyMeta';
   if(userPoint&&c.coordinates&&!c.precision.includes('city reference'))element('span','≈ '+(map.distance(userPoint,c.coordinates)/1000).toFixed(1)+' km straight-line',content);
   if(view==='list')element('p',c.summary,content);
-  if(c.jobs.length)element('span','Hiring',content).className='hiringCount';
+  if(c.jobs.length)element('span',c.jobs.length+(c.jobs.length===1?' open role':' open roles'),content).className='hiringCount';
   if(c.jobs.some(job=>job.compensation))element('span','Published pay',content).className='companyPay';
   card.onclick=()=>selectsPin?selectCompany(c,card):openCompany(c);
 }
@@ -232,6 +307,8 @@ const CompanyIcon=L.DivIcon.extend({
       const scene=element('span');
       scene.className='pinScene';
 
+      buildingImage(c,scene,'pinTownHouse');
+      if(Object.hasOwn(buildingByCompany,c.id)&&hasBuilding(c))scene.classList.add('featuredHouse');
       const badge=element('span','',scene);
       badge.className='pinLabel';
       if(!hasBuilding(c))badge.classList.add('cityPin');
@@ -326,9 +403,9 @@ document.addEventListener('keydown',event=>{
   if(event.key==='/'&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&view!=='news'&&
     !document.querySelector('dialog[open]')&&!event.target.closest?.('input, textarea, select, [contenteditable]')){
     event.preventDefault();
-    if(view==='map')setDiscovery(true);else $('search').focus();
+    if(view==='map'||view==='hackathons')setDiscovery(true);else $('search').focus();
   }
-  if(event.key==='Escape'&&selectedCompany&&!document.querySelector('dialog[open]')){
+  if(event.key==='Escape'&&(selectedCompany||view==='hackathons')&&!document.querySelector('dialog[open]')){
     clearSelection({restoreFocus:true});
   }
 });
@@ -340,11 +417,13 @@ function updateSelectedCards(){
 }
 
 function clearSelection({restoreFocus=false}={}){
+  if(view==='hackathons')events.clear(restoreFocus);
   if(!selectedCompany)return;
   activePins.get(selectedCompany.id)?.getElement()?.classList.remove('has-landmark');
   landmark?.remove();
   landmark=undefined;
   selectedCompany=undefined;
+  $('toolsTab').href='/account#tailor';
   preview.hidden=true;
   preview.classList.remove('preview-anchored','preview-beside');
   updateSelectedCards();
@@ -374,11 +453,9 @@ function selectCompany(company,trigger){
   if(view==='map')setDiscovery(false);
   selectedCompany=company;
   selectionTrigger=trigger;
-  if(hasBuilding(company)){
-    showLandmark(company);
-    activePins.get(company.id)?.getElement()?.classList.add('has-landmark');
-  }
-  centerCompany(company,Boolean(landmark));
+  showLandmark(company);
+  activePins.get(company.id)?.getElement()?.classList.add('has-landmark');
+  centerCompany(company,true);
   if(smallScreen.matches){
     $('resultsToggle').setAttribute('aria-expanded','false');
     $('filterPanel').open=false;
@@ -394,24 +471,25 @@ function showLandmark(company){
   buildingImage(company,art,'landmarkBuilding');
   companyMark(company,'landmarkSign',art);
   landmark=L.marker(company.coordinates,{
-    keyboard:false,zIndexOffset:2000,
-    icon:L.divIcon({className:'companyLandmark',html:art,iconSize:[204,223],iconAnchor:[102,187]})
+    keyboard:false,zIndexOffset:2000,title:company.name+' · '+company.precision,
+    icon:L.divIcon({className:'companyLandmark',html:art,iconSize:[102,112],iconAnchor:[51,94]})
   }).on('click',()=>selectCompany(company,selectionTrigger)).addTo(map);
 }
 
 function positionCompanyPreview(){
-  if(preview.hidden||!landmark||!desktopPreview.matches){
+  const coords=view==='hackathons'?events.coordinates:landmark&&selectedCompany?.coordinates;
+  if(preview.hidden||!coords||!desktopPreview.matches){
     preview.classList.remove('preview-anchored','preview-beside');
     return;
   }
   const bounds=map.getContainer().getBoundingClientRect();
-  const point=map.latLngToContainerPoint(selectedCompany.coordinates);
+  const point=map.latLngToContainerPoint(coords);
   const leftEdge=bounds.left+discoveryInset();
   const width=preview.offsetWidth;
   const height=preview.offsetHeight;
   const markerX=bounds.left+point.x,markerY=bounds.top+point.y;
-  const above=markerY-200-height;
-  const right=markerX+116,leftOfMarker=markerX-116-width;
+  const above=markerY-104-height;
+  const right=markerX+61,leftOfMarker=markerX-61-width;
   const beside=above<bounds.top+10;
   const side=right+width<=bounds.right-12?right:leftOfMarker>=leftEdge+12?leftOfMarker:null;
   const visible=markerX>=leftEdge&&point.x<=bounds.width-28&&point.y>=0&&point.y<=bounds.height&&(!beside||side!==null);
@@ -427,6 +505,8 @@ function positionCompanyPreview(){
 
 function renderCompanyPreview(company){
   const mark=$('previewCompanyMark');
+  preview.querySelector('.previewProfile').textContent='Company profile';
+  $('closeCompanyPreview').setAttribute('aria-label','Close company preview');
   if(mark.dataset.company!==company.id){
     mark.replaceChildren();
     mark.dataset.company=company.id;
@@ -441,6 +521,7 @@ function renderCompanyPreview(company){
   const role=$('previewRole');
   role.replaceChildren();
   role.hidden=!company.jobs.length;
+  $('toolsTab').href='/account#tailor';
   if(company.jobs.length){
     const query=$('search').value.trim().toLowerCase();
     const first=Math.max(0,company.jobs.findIndex(job=>job.title.toLowerCase().includes(query)));
@@ -454,7 +535,9 @@ function renderCompanyPreview(company){
       const actions=element('div','',spotlight);
       actions.className='previewActions';
       link('Employer posting',job.url,actions);
-      link('Tailor résumé','/account?company='+encodeURIComponent(company.id)+'&role='+encodeURIComponent(job.url)+'#tailor',actions);
+      const toolsUrl='/account?company='+encodeURIComponent(company.id)+'&role='+encodeURIComponent(job.url)+'#tailor';
+      $('toolsTab').href=toolsUrl;
+      link('Tailor résumé',toolsUrl,actions);
       positionCompanyPreview();
     };
     if(company.jobs.length>1){
@@ -512,6 +595,7 @@ function centerCompany(company,featured=false){
   map.panTo(center,{animate:!reduceMotion.matches,duration:.38});
 }
 function render(){
+  if(view==='hackathons')return;
   const found=filteredCompanies();
   $('jobFilters').hidden=view==='news'||!$('hiring').checked;
   syncFilterControls();
@@ -547,12 +631,13 @@ $('filterPanel').addEventListener('toggle',()=>{
   }
 });
 if(smallScreen.matches)$('resultsToggle').setAttribute('aria-expanded','false');
-const filterIds=['search','sector','city','hiring','employment','posted','department','specialty','experience','pay'];
+const filterIds=['search','sector','stage','city','hiring','employment','posted','department','specialty','experience','pay'];
 const detailFilters=filterIds.filter(id=>!['search','city','hiring'].includes(id));
 const quickFilters=[...document.querySelectorAll('.quickFilters button')];
 function syncFilterControls(){
+  $('mapStage').value=$('stage').value;
   const hiring=$('hiring').checked;
-  const active=detailFilters.some(id=>$(id).value&&(id==='sector'||hiring));
+  const active=detailFilters.some(id=>$(id).value&&(['sector','stage'].includes(id)||hiring));
   $('filterPanel').classList.toggle('has-active-filters',active);
   $('resetFilters').hidden=!detailFilters.some(id=>$(id).value)&&hiring;
   for(const chip of quickFilters){
@@ -594,6 +679,10 @@ function writeFilters(){
   if(view==='map')url.searchParams.delete('view');else url.searchParams.set('view',view);
   history.replaceState(null,'',url);
 }
+$('mapStage').onchange=()=>{
+  $('stage').value=$('mapStage').value;
+  $('stage').dispatchEvent(new Event('input'));
+};
 let searchTimer;
 for(const id of filterIds)$(id).oninput=()=>{
   clearTimeout(searchTimer);
@@ -618,8 +707,14 @@ window.addEventListener('popstate',()=>{
 });
 async function initialise(){
   const params=new URLSearchParams(location.search);
-  catalog=(await get('/discover/catalog')).filter(c=>c.coordinates?inRegion(c.coordinates):c.city==='Bengaluru');
+  if(params.get('view')==='hackathons')changeView('hackathons');
+  const [records,legacyStages]=await Promise.all([get('/discover/catalog'),get('/maps/directory-stages.json').catch(()=>({}))]);
+  for(const c of records)if(c.stage===undefined)c.stage=legacyStages[c.id]||null;
+  catalog=records.filter(c=>c.coordinates?inRegion(c.coordinates):c.city==='Bengaluru');
   lastFilter=null;
+  for(const stage of new Set(catalog.map(c=>c.stage).filter(Boolean))){
+    for(const id of ['stage','mapStage'])$(id).add(new Option(stage,stage));
+  }
   for(const id of ['city','sector']){
     const values=[...new Set(catalog.map(c=>c[id]).filter(Boolean))].sort();
     for(const v of values)$(id).add(new Option(v,v));
@@ -643,12 +738,19 @@ async function initialise(){
   }
   $('city').value='';
   document.querySelector('.quickFilters').hidden=false;
-  changeView(['list','news'].includes(params.get('view'))?params.get('view'):'map');
+  if(view==='map'){
+    const requestedView=new URLSearchParams(location.search).get('view');
+    changeView(['list','news'].includes(requestedView)?requestedView:'map');
+  }
   const deep=catalog.find(c=>c.id===params.get('company'));
-  if(deep)showProfile(deep);
+  if(deep)showProfile(deep,params.get('tab'));
 }
 initialise().catch(()=>{
+  if(view==='hackathons')return;
   $('count').textContent='Could not load companies';
   element('p','Could not load companies.',$('rows'));
   element('button','Reload',$('rows')).onclick=()=>location.reload();
 });
+
+$('allHeadlines').onclick=()=>{changeView('news');writeFilters()};
+showNews();

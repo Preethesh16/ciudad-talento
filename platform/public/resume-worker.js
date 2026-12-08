@@ -21,6 +21,7 @@ self.onmessage=async({data})=>{
         ranked.push({...fact,score});
       }
     }
-    self.postMessage({rows:ranked.filter(row=>row.score>.2).sort((a,b)=>b.score-a.score).slice(0,4)});
+    const ordered=ranked.sort((a,b)=>b.score-a.score);
+    self.postMessage({rows:data.mode==='shortlist'?ordered:ordered.filter(row=>row.score>.2).slice(0,4)});
   }catch{self.postMessage({error:'The on-device model could not run. Check the connection and try again in an up-to-date browser.'});}
 };

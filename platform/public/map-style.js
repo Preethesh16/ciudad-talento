@@ -35,7 +35,7 @@ function tileWorker(coords) {
       const task = pending.get(data.id);
       if (!task) { data.bitmap?.close(); return; }
       pending.delete(data.id);
-      if (data.bitmap) task.resolve(data.bitmap);
+      if (data.bitmap) task.resolve(data);
       else task.reject(new Error('Vector tile unavailable'));
     };
     worker.onerror = () => {
@@ -59,14 +59,14 @@ async function paintDetail(ctx, coords, size, signal) {
       pending.delete(id);
     };
     try {
-      const bitmap = await new Promise((resolve, reject) => {
+      const {bitmap,overviewFallback} = await new Promise((resolve, reject) => {
         pending.set(id, {resolve, reject});
         signal.addEventListener('abort', abort, {once:true});
         renderer.postMessage({id, x:coords.x, y:coords.y, z:coords.z, size});
       });
       try { if (!signal.aborted) ctx.drawImage(bitmap, 0, 0, 256, 256); }
       finally { bitmap.close(); }
-      return;
+      return overviewFallback;
     } catch (error) {
       if (!workerDisabled || signal.aborted) throw error;
     } finally {
@@ -74,15 +74,60 @@ async function paintDetail(ctx, coords, size, signal) {
     }
   }
   const {drawDetail} = await import('./pixel-detail.bundle.js');
-  if (!signal.aborted) await drawDetail(ctx, coords, () => signal.aborted);
+  if (!signal.aborted) return await drawDetail(ctx, coords, () => signal.aborted);
 }
 
-function loadImage(url){
-  return new Promise((resolve,reject)=>{
-    const image=new Image();image.crossOrigin='anonymous';
-    image.onload=()=>resolve(image);image.onerror=()=>reject(Error('Map image unavailable'));image.src=url;
-  });
+
+// Draw the original atlas in geographic coordinates, including partial tiles at its edges.
+const atlasBounds = [[13.074, 77.473], [12.875, 77.835]];
+const edgeFraction = 0.055;
+let cityAtlas;
+function loadCityAtlas() {
+  if (!cityAtlas) {
+    cityAtlas = (async () => {
+      const image = new Image();
+      image.src = '/maps/bengaluru-pixel.png';
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      context.globalCompositeOperation = 'destination-in';
+      for (const [x, y] of [[canvas.width, 0], [0, canvas.height]]) {
+        const fade = context.createLinearGradient(0, 0, x, y);
+        fade.addColorStop(0, 'transparent');
+        fade.addColorStop(edgeFraction, 'black');
+        fade.addColorStop(1 - edgeFraction, 'black');
+        fade.addColorStop(1, 'transparent');
+        context.fillStyle = fade;
+        context.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      return canvas;
+    })().catch(error => { cityAtlas = undefined; throw error; });
+  }
+  return cityAtlas;
 }
+
+async function paintMapTile(ctx, coords, size, signal) {
+  if (coords.z < 10 || coords.z >= 15) return paintDetail(ctx, coords, size, signal);
+  const [nw, se] = atlasBounds.map(point => L.CRS.EPSG3857.latLngToPoint(L.latLng(point), coords.z));
+  const x = nw.x - coords.x * 256, y = nw.y - coords.y * 256;
+  const width = se.x - nw.x, height = se.y - nw.y;
+  if (x >= 256 || y >= 256 || x + width <= 0 || y + height <= 0) return paintDetail(ctx, coords, size, signal);
+
+  const atlas = await loadCityAtlas().catch(() => null);
+  if (!atlas) return paintDetail(ctx, coords, size, signal);
+  const interior = x + width * edgeFraction <= 0 && y + height * edgeFraction <= 0 &&
+    x + width * (1 - edgeFraction) >= 256 && y + height * (1 - edgeFraction) >= 256;
+  const fallback = interior ? false : await paintDetail(ctx, coords, size, signal);
+  if (!signal.aborted) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(atlas, x, y, width, height);
+  }
+  return fallback;
+}
+
 // Reuse fully rendered pixels when the user pans back across a tile.
 const rendered = new Map();
 let renderedBytes = 0;
@@ -96,8 +141,6 @@ function remember(key,tile) {
     renderedBytes -= old.width * old.height * 4;
   }
 }
-let overview;
-const artworkBounds=[[13.074,77.473],[12.875,77.835]];
 const RegionTiles=L.GridLayer.extend({
   createTile(coords,done){
     const tile=document.createElement('canvas'),dpr=Math.min(2,window.devicePixelRatio||1);
@@ -107,7 +150,7 @@ const RegionTiles=L.GridLayer.extend({
     const cancel=new AbortController();
     tile.cancelRender=()=>cancel.abort();
     const key=[coords.z,coords.x,coords.y,tile.width].join('/');
-    const cached=this.options.theme==='pixel' && rendered.get(key);
+    const cached=rendered.get(key);
     if(cached){
       rendered.delete(key);rendered.set(key,cached);
       ctx.drawImage(cached,0,0,256,256);tile.dataset.source=cached.dataset.source;
@@ -115,72 +158,22 @@ const RegionTiles=L.GridLayer.extend({
       return tile;
     }
     clipToRegion(ctx,coords.z,left,top);
-    const draw=async()=>{
-      const street=async()=>{
-        const image=await loadImage('https://tile.openstreetmap.org/'+[coords.z,coords.x,coords.y].join('/')+'.png');
-        if(this.options.theme==='pixel')ctx.filter='saturate(.72) brightness(.9)';
-        ctx.drawImage(image,0,0,256,256);
-        ctx.filter='none';
-      };
-      if(this.options.theme==='street'){await street();return;}
-      const [a,b]=artworkBounds.map(p=>L.CRS.EPSG3857.latLngToPoint(L.latLng(p),coords.z));
-      const overlaps=coords.z<=14&&a.x<left+256&&b.x>left&&a.y<top+256&&b.y>top;
-      const covered=overlaps&&a.x<=left&&b.x>=left+256&&a.y<=top&&b.y>=top+256;
-      if(!covered){
-        try{
-          await paintDetail(ctx,coords,tile.width,cancel.signal);
-          tile.dataset.source='vector';
-        }catch{
-          if(cancel.signal.aborted)return;
-          try{
-            await street();
-            tile.dataset.source='street-fallback';
-          }catch(error){
-            // The bundled artwork is available even if both live tile sources fail.
-            if(!overlaps)throw error;
-          }
-        }
-      }
-      if(overlaps){
-        overview??=loadImage('/maps/bengaluru-city.webp').catch(e=>{overview=null;throw e});
-        const img=await overview;
-        ctx.imageSmoothingEnabled=false;ctx.drawImage(img,a.x-left,a.y-top,b.x-a.x,b.y-a.y);
-        if(covered)tile.dataset.source='illustration';
-      }
-    };
-    draw().then(()=>{
+    paintMapTile(ctx,coords,tile.width,cancel.signal).then(overviewFallback=>{
       if(cancel.signal.aborted)return;
-      if(tile.dataset.source==='vector'||tile.dataset.source==='illustration')remember(key,tile);
+      tile.dataset.source='vector';
+      if(!overviewFallback)remember(key,tile);
       done(null,tile);
     },err=>{if(!cancel.signal.aborted)done(err,tile)});
     return tile;
   }
 });
 export function setupMapStyle(map){
-  const select=document.getElementById('mapStyle');
-  const requested=new URL(location.href).searchParams.get('theme');
-  let saved,layer;
-  try{saved=localStorage.getItem('ciudad-map-style')}catch{}
-  select.value=(requested||saved)==='street'?'street':'pixel';
-  function update(){
-    layer?.remove();
-    const theme=select.value;
-    document.body.dataset.theme=theme;
-    const credit='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://github.com/samashti/KGIS">KGIS boundary</a>';
-    layer=new RegionTiles({theme,bounds,noWrap:true,minZoom:8,maxZoom:19,keepBuffer:2,updateWhenZooming:false,updateWhenIdle:true,
-      attribution:theme==='pixel'?'<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · '+credit:credit}).on('tileunload',({tile})=>tile.cancelRender?.()).addTo(map);
-  }
+  const layer=new RegionTiles({bounds,noWrap:true,minZoom:8,maxZoom:19,keepBuffer:2,updateWhenZooming:false,updateWhenIdle:true,
+    attribution:'<a href="https://openfreemap.org/">OpenFreeMap</a> · OpenMapTiles · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://github.com/samashti/KGIS">KGIS boundary</a>'
+  }).on('tileunload',({tile})=>tile.cancelRender?.()).addTo(map);
   map.on('zoomend',()=>{
     for(const [key,entry] of Object.entries(layer?._tiles||{})){
       if(entry.coords.z!==map.getZoom()&&!entry.loaded)layer._removeTile(key);
     }
   });
-  select.onchange=()=>{
-    update();
-    const url=new URL(location.href);
-    url.searchParams.set('theme',select.value);
-    history.replaceState(null,'',url);
-    try{localStorage.setItem('ciudad-map-style',select.value)}catch{}
-  };
-  update();
 }

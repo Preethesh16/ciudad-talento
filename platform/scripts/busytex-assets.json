@@ -1,0 +1,45 @@
+{
+  "release": "build_wasm_4499aa69fd3cf77ad86a47287d9a5193cf5ad993_7936974349_1",
+  "assets": [
+    {
+      "name": "busytex.js",
+      "sha256": "f381d9ba816d9a4389d429f54fe85f13396aa2f822973d9b66e1f527ced3434b"
+    },
+    {
+      "name": "busytex.wasm",
+      "sha256": "a7785b59bfddb8667e7738443f111430e3ee2bd3ec0c1c26629267849e091415"
+    },
+    {
+      "name": "busytex_pipeline.js",
+      "sha256": "f8741cfd1fb0ac3c11daeee8386bc024f59d8b14c3000ad64b9c00dce7d61265"
+    },
+    {
+      "name": "busytex_worker.js",
+      "sha256": "623136034d61d52be43df97bbe320612f0cca139b955431fb168c529531d21c4"
+    },
+    {
+      "name": "texlive-basic.data",
+      "sha256": "c955651ca293f09b2e57d6360fa2cb61ad710b4ae51e9fbc04b049477a8aeb71"
+    },
+    {
+      "name": "texlive-basic.js",
+      "sha256": "23cc4ce427d27d555fe2a050b97ff8c95bb331425018e9159130e74b62373ff1"
+    },
+    {
+      "name": "ubuntu-texlive-latex-base.data",
+      "sha256": "0dd2dfaaa2e6a9674090cbf8cf3a01419ce37063080f762aee0d82ad7263ead8"
+    },
+    {
+      "name": "ubuntu-texlive-latex-base.js",
+      "sha256": "807f0bfbe66ff919c1799737acd751dfba6c1ca2afd8d71db2bb30c3c5c62144"
+    },
+    {
+      "name": "ubuntu-texlive-latex-recommended.data",
+      "sha256": "fa9a03f928a0af0e9c5a24e2ce2956e64db9d580dd2c3a7517176aac16dc9006"
+    },
+    {
+      "name": "ubuntu-texlive-latex-recommended.js",
+      "sha256": "bbd975921a74adae9119988ae8a740ca9f4837db772061d313c67729fba1d9ee"
+    }
+  ]
+}

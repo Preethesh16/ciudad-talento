@@ -68,11 +68,9 @@ p { overflow-wrap: anywhere; }
   letter-spacing: -.035em;
 }
 .brand img {
-  width: 34px;
-  height: 34px;
-  padding: 6px;
-  border-radius: 10px;
-  background: #c3ddb7;
+  width: 36px;
+  height: 36px;
+  flex: none;
 }
 .tabs {
   display: flex;
@@ -776,12 +774,14 @@ body[data-mode="map"] #detail {
   :root { --masthead: 50px; --nav-bottom: calc(54px + env(safe-area-inset-bottom,0px)); }
   .masthead { display: flex; padding: 0 13px; }
   .brand { font-size: 17px; }
-  .brand img { width: 29px; height: 29px; padding: 5px; border-radius: 7px; }
+  .brand img { width: 30px; height: 30px; }
   .tabs {
     position: fixed;
     inset: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(5,minmax(0,1fr));
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(0,1fr);
+    grid-template-columns:none;
     gap: 3px;
     min-height: var(--nav-bottom);
     padding: 4px 7px calc(4px + env(safe-area-inset-bottom,0px));
@@ -878,3 +878,128 @@ body[data-mode="map"] #detail {
 .compactPin:is(:hover,:focus-visible,.row-hovered) .pinLabel strong{display:block;position:absolute;left:31px;top:0;background:#fff9ec;border-radius:5px;padding:5px 8px;box-shadow:0 1px 4px #1c302c55}
 .compactPin:is(:hover,:focus-visible,.row-hovered){z-index:9000!important}
 @media(max-width:760px){#discoveryToggle{top:9px;left:9px;padding:6px 10px;min-height:36px;font-size:13px}#explore:not(.list) #discoveryToggle[aria-expanded=true]+.discovery{top:51px;left:9px;max-height:calc(100% - 82px)}}
+
+.companyLandmark .landmarkArt { width:102px; height:112px; scale:1; }
+.companyLandmark .landmarkBuilding { width:102px; height:95px; bottom:18px; filter:drop-shadow(0 2px 3px #213b4366); }
+.companyLandmark .landmarkSign { width:24px; height:15px; }
+#explore.list #rows { grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:10px; padding:12px; }
+#explore.list .card { padding:16px; border-radius:9px; }
+#explore.list .companyCardContent p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+#explore.list .hiringCount { margin-top:5px; font-weight:650; }
+@media(max-width:760px){
+  .mapTools { right:52px; bottom:24px; }
+  #geo { right:52px; bottom:74px; }
+}
+
+body[data-theme=light] #map{background:#e9efe8}
+body[data-theme=light] .mapframe::after{box-shadow:none}
+body[data-theme=light] :is(.districtMarker,.metroScene,.companyLandmark){visibility:hidden}
+.clusterCount[data-density]{background:#d2e8d8;color:#15382a;border:3px solid #70a68b;box-shadow:0 1px 5px #243c3933}
+.clusterCount[data-density=medium]{background:#ffe3a3;border-color:#d5a54d;color:#493514}
+.clusterCount[data-density=high]{background:#f8bc99;border-color:#cb7956;color:#4a2619}
+#mapStage{position:absolute;top:18px;left:185px;z-index:580;background:#faf9ef;color:#23433a;border:1px solid #96aa9f;border-radius:10px;padding:7px 9px;min-height:42px;font:650 14px Geist,system-ui}
+#explore.list #mapStage{display:none}
+@media(max-width:760px){#mapStage{top:9px;left:165px;min-height:36px;font-size:13px}}
+
+/* Quiet paper outside the administrative outline distinguishes unmapped land. */
+#map { background-color:#e2e4d6; background-image:radial-gradient(#cbd0c0 .8px,transparent .8px); background-size:6px 6px; }
+.pinTownHouse{display:none}
+.city-neighborhood .compactPin:not(.has-landmark) .pinTownHouse{display:block;position:absolute;width:59px;height:58px;object-fit:contain;bottom:23px;left:50%;transform:translateX(-50%);image-rendering:pixelated;filter:drop-shadow(0 2px 1px #34473c55)}
+.city-neighborhood .featuredHouse .pinLabel strong{display:block;position:absolute;left:26px;top:1px;background:#fff9ec;border-radius:4px;padding:4px 6px;white-space:nowrap}
+.metroScene span{width:29px;height:13px;offset-rotate:auto;offset-anchor:center;border:1px solid #293939;border-bottom:3px solid var(--train-color,#8738a6);background:#fff7da;box-shadow:0 0 0 1px #fffcdf,0 2px 3px #233a3980}
+.metroScene span[hidden]{display:none}
+.townCompanyPair{display:grid;gap:2px;min-width:94px;max-width:124px;padding:4px 7px;background:#fff9ec;border:1px solid #abbba6;border-radius:7px;box-shadow:0 2px 5px #29403940;color:#24443d}
+.townCompanyPair>span{display:flex;align-items:center;gap:5px}
+.townCompanyPair strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.pairLogo{width:17px;height:17px;display:grid;place-items:center;font-size:9px;flex:none}
+.pairLogo img{max-width:100%;max-height:100%;object-fit:contain}
+.city-neighborhood .compactPin:not(.has-landmark) .pinTownHouse{width:72px;height:72px}
+.townCompanyPair .pairLogo{grid-template:17px / 17px;overflow:hidden}
+.townCompanyPair .pairLogo img{width:17px;height:17px;min-width:0;min-height:0}
+/* Company buildings are location markers, separate from the street footprints. */
+.street-detail .compactPin:not(.has-landmark) .pinTownHouse {
+  position:absolute; display:block; left:50%; bottom:23px;
+  width:40px; height:40px; transform:translateX(-50%);
+  object-fit:contain; image-rendering:pixelated;
+}
+
+#detail {padding:0;background:#fafaf4}
+body[data-mode=map] #detail{bottom:auto;max-height:calc(100dvh - 24px)}
+#detail form[method=dialog]{position:sticky;top:12px;height:0;margin-right:12px;z-index:3}
+#detail form[method=dialog] button{font-size:12px;background:#fffefa;border-radius:16px;padding:5px 10px}
+.companyHeader{padding:24px 22px 18px;background:#edf2e8}
+.companyHeader .profileIdentity{margin:0;padding-right:64px}
+.companyHeader .companyBadge{width:48px;height:48px;background:#fffdf4}
+.companyHeader small{display:block;font-size:12px;color:#50675d;margin-bottom:4px}
+.companySummary{font-size:14px;line-height:1.55;margin:15px 0 12px;color:#324b43}
+.companyLinks{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:#51675e}
+.companyLinks a{margin-left:auto;font-weight:650}
+#detail .profileJump{position:sticky;top:0;z-index:1;margin:0;padding:0 16px;display:flex;flex-wrap:nowrap;background:#fafaf4;border-bottom:1px solid #ced8cd}
+.profileJump [role=tab]{flex:auto;justify-content:center;border:none;border-radius:0;border-bottom:3px solid transparent;padding:12px 4px;background:transparent;font-weight:600}
+.profileJump [aria-selected=true]{color:#205c46;border-bottom-color:#307557}
+#detail .profileSection{border:0;margin:0;padding:20px 22px 16px;font-size:14px;line-height:1.5}
+#detail .profileSection .meta{font-size:12px;margin-bottom:0}
+#detail .careersLink{display:inline-block;background:#e3ede3;color:#245740;padding:6px 10px;border-radius:6px;text-decoration:none;font-weight:650}
+#profile>details{padding:12px 22px;margin:0;border-top:1px solid #d8dfd5;font-size:12px;color:#50675d}
+@media(max-width:760px){body[data-mode=map] #detail{top:auto;bottom:0;max-height:84dvh}.companyHeader{padding:18px 16px 14px}#detail .profileSection{padding:16px}.profileJump [role=tab]{font-size:12px}}
+
+#cityDispatch{position:absolute;z-index:470;right:54px;bottom:25px;width:min(290px,45%);background:#fcfaf1;color:#253f49;border:1px solid #a9b99f;border-radius:3px;box-shadow:0 2px 5px #283e3440;font-size:13px}
+#cityDispatch summary{display:flex;align-items:center;gap:7px;cursor:pointer;font-weight:700;padding:10px}
+#cityDispatch summary img{width:16px}
+#cityDispatch summary::after{content:'⌄';margin-left:auto}
+#dispatchLinks{display:grid;padding:0 10px}
+#dispatchLinks a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:6px;line-height:1.4;text-decoration:none;color:inherit;border-top:1px solid #d6d9ca}
+#cityDispatch button{margin:5px 10px 8px;padding:0;border:0;background:transparent;color:#704927}
+@media(max-width:760px){#cityDispatch{bottom:70px;width:min(240px,60%)}}
+.eventFacts{display:grid;grid-template-columns:minmax(80px,auto) minmax(0,1fr);gap:8px 16px}.eventFacts dt{color:var(--muted)}.eventFacts dd{margin:0;overflow-wrap:anywhere}.eventAtlasPin .pinLabel>img{width:17px;height:17px}#eventSearchPanel select{width:100%}#eventChecks p{font-size:12px;margin:4px 0}
+#eventSearchPanel .field{margin:8px 0}#eventSearchPanel details{font-size:13px}#eventChecks{padding:6px 0}.eventAtlasPin .pinLabel{display:grid;place-items:center}.eventAtlasPin .pinLabel strong{pointer-events:none}
+.tabs [data-view="hackathons"] img,
+.tabs [data-view="hackathons"][aria-pressed="true"] img,
+.eventAtlasPin .pinLabel > img { filter: none; }
+.leaflet-marker-pane .eventAtlasPin .pinLabel {
+  width: 28px;
+  background: #fffbef;
+  border: 2px solid #65527f;
+  padding: 2px;
+}
+.eventAtlasPin .pinLabel > img { width: 20px; height: 20px; }
+.companyBadge.eventBadge { background: #f2edf6; border-color: #d3c7df; }
+.companyBadge.eventBadge img { width: 78%; height: 78%; }
+.outreachComposer { display: grid; gap: 12px; margin-top: 16px; }
+.profileSection .outreachComposer > label { display: grid; gap: 4px; font-weight: 650; color: #344a41; }
+.outreachComposer > label :is(input, select, textarea) { width: 100%; min-width: 0; padding: 9px; margin: 0; font: inherit; font-weight: 400; color: #263d36; background: #fffefa; border: 1px solid #abbcaf; border-radius: 6px; }
+.outreachComposer > label textarea { min-height: 150px; resize: vertical; }
+.outreachTools { display: flex; flex-wrap: wrap; gap: 6px; }
+.outreachComposer .outreachPrimary { background: #285c48; color: #fff; }
+.outreachComposer output { color: #40594e; font-size: .84rem; }
+.outreachComposer output:empty { display: none; }
+.outreachComposer > details { border-top: 1px solid #d6ded4; padding-top: 10px; }
+.outreachComposer .draftActions { margin-top: 10px; }
+
+/* Opt-in localhost preview of the desktop navigation dock. */
+@media (min-width: 761px) {
+  .bottom-nav-preview .tabs {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    padding: 5px;
+    border-radius: 16px;
+    box-shadow: 0 3px 18px #13352d30;
+  }
+  .bottom-nav-preview .tabs :is(button, a) {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    min-width: 62px;
+    min-height: 49px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .bottom-nav-preview .tabs img { width: 18px; height: 18px; }
+  .bottom-nav-preview #explore.list,
+  .bottom-nav-preview #news { padding-bottom: 90px; }
+}
+@media (min-width: 761px) and (max-width: 1360px) {
+  .bottom-nav-preview #cityDispatch { bottom: 88px; }
+}

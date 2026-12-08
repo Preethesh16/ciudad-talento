@@ -67,3 +67,30 @@ A founder could publish a role, invite candidates to opt in and shortlist applic
 ## Build and walkthrough credits
 
 Preethesh Carvalho directed the product, specified the assessment workflow and iterated on the prototype. Codex assisted with research, implementation, testing and walkthrough production. The assessment video uses AI-generated narration.
+
+### Browser LaTeX studio
+
+Run `npm run setup:tex` from the platform directory before serving Tools. This installs the checksum-pinned [BusyTeX browser runtime](https://github.com/busytex/busytex) and TeX Live basic, LaTeX base and recommended package data into the local static asset directory. Include those assets when packaging the site. The runtime and its TeX distributions retain their upstream licenses. The browser requests them when the user compiles. Tools can generate editable LaTeX from a role-specific résumé, preview the compiled PDF, and download it.
+
+The résumé design assistant uses a separate generative model to translate free-text layout requests into a constrained LaTeX style. For local use run `npm run start:designer` (llama.cpp required, about 1.12 GB model download), and `npm run start:local` in another terminal. It receives the prompt, section headings and prior style settings. The generated layout is applied to the editable source and compiled in the browser. A shared deployment requires a hosted OpenAI-compatible model endpoint supporting JSON schema outputs, configured server-side through `LATEX_MODEL_URL`, `LATEX_MODEL_NAME` and optionally `LATEX_MODEL_KEY`.
+
+### Gmail outreach drafts
+
+Enable the Gmail API for your Google Cloud project and register the exact callback `http://localhost:4191/auth/gmail/callback` for local development, or `APP_ORIGIN/auth/gmail/callback` for hosting. Configure `GMAIL_CLIENT_ID` and `GMAIL_CLIENT_SECRET` on the server. For an OAuth app in testing, add each tester in Google Auth Platform. Public use may require Google verification for the Gmail compose scope.
+
+Connect Gmail in Outreach to create a draft with the selected private résumé attached. Google consent is separate from signing in to Ciudad Talento. The connection lasts up to one hour. Review the recipient and click Send in Gmail. Without the Gmail connection, the compose link fills in the email text and you can attach your résumé in Gmail. [Google Gmail drafts guide](https://developers.google.com/workspace/gmail/api/guides/drafts)
+
+### Rebuild the production release
+
+The employer refresh workflow checks out the `bengaluru-atlas` branch. To reproduce the hosted application, check out that branch and run the following commands in `platform/` with Node 22 and the Vercel CLI installed.
+
+```sh
+npm ci
+npm run build:pixel
+npm run setup:tex
+npm test
+vercel link
+vercel deploy --prod
+```
+
+Select the existing Ciudad Talento project when linking. Vercel uses that project's production environment variables. The compiler setup verifies upstream asset checksums before deployment. Public map illustrations, the embedding model and browser inference runtime are included in the repository.

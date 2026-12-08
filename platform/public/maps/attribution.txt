@@ -6,3 +6,5 @@ https://opendatacommons.org/licenses/odbl/1-0/
 
 Greater Bengaluru exploration boundary: union of Bengaluru Urban, Bengaluru Rural (North), and Ramanagara (South) in the Karnataka GIS district boundary dataset, simplified for screen display. Source: https://github.com/samashti/KGIS
 Detail tiles: OpenFreeMap, OpenMapTiles, © OpenStreetMap contributors.
+The bundled regional overview contains OpenFreeMap vector tiles at zooms 8–10 from its 22 November 2026 planet build; the same pixel renderer draws both overview and street detail.
+Namma Metro alignments and stops: © OpenStreetMap contributors (ODbL), relations 1798771, 1798772, 19421927 and 6119472. Service extent checked against https://english.bmrc.co.in/about-us/ . Pink Line is limited to the S.G. Palya–Kalena Agrahara operating section. Moving cars illustrate the routes.

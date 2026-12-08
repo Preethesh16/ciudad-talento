@@ -39,7 +39,7 @@ export function parseCompanies(html){
       return rows.map(r=>{
         const area=text(r.area),website=httpsUrl(r.website),sector=text(r.sector)||(r.kind==='vc'?'Venture capital':'Startup');
         const valid=Number.isFinite(r.lat)&&Number.isFinite(r.lng)&&r.lat>=12.2&&r.lat<=13.51&&r.lng>=77.05&&r.lng<=78;
-        return {id:r.slug,companyId:null,name:r.name,kind:r.kind,city:'Bengaluru',sector,founder:text(r.founders)||'Founder unconfirmed',founderVerified:Boolean(text(r.founders)),role:text(r.founders)?'Founder(s)':'',background:'',
+        return {id:r.slug,companyId:null,name:r.name,kind:r.kind,city:'Bengaluru',sector,stage:text(r.stage)||null,founder:text(r.founders)||'Founder unconfirmed',founderVerified:Boolean(text(r.founders)),role:text(r.founders)?'Founder(s)':'',background:'',
           summary:[sector,area||'Bengaluru',r.founded_year&&Number.isInteger(r.founded_year)?'Founded '+r.founded_year:''].filter(Boolean).join(' · '),
           website,careers:null,email:null,emailLabel:null,tags:Array.isArray(r.tags)?r.tags.map(text).filter(Boolean).slice(0,15):[],
           coordinates:valid?[r.lat,r.lng]:null,precision:valid?'Approximate directory point'+(area?' · '+area:''):'Office coordinates unavailable',

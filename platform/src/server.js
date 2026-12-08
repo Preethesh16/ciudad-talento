@@ -1,3 +1,7 @@
+import {registerOutreachWriter} from './outreach-writer.js';
+import {registerGmail} from './gmail-drafts.js';
+import {designLatex} from './latex-designer.js';
+import {rankFounders} from './founder-ranking.js';
 import { registerApplications } from './application-tracking.js';
 import { directory, news } from './explorer.js';
 import express from 'express';
@@ -12,6 +16,7 @@ import { suggestEdits } from './model.js';
 
 const env = process.env;
 const origin = new URL(env.APP_ORIGIN || (env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://'+env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:4190')).origin;
+const localMode=env.CT_LOCAL_WORKSPACE==='1'&&!env.VERCEL&&env.NODE_ENV!=='production'&&['127.0.0.1','::1'].includes(env.HOST||'127.0.0.1')&&['localhost','127.0.0.1','[::1]'].includes(new URL(origin).hostname);
 const ready = Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY);
 const app = express();
 app.disable('x-powered-by');
@@ -50,6 +55,14 @@ app.get('/health',(_req,res)=>res.json({ok:true,authConfigured:ready}));
 app.use('/icons',express.static(fileURLToPath(new URL('../node_modules/lucide-static/icons',import.meta.url))));
 app.use('/map-clusters',express.static(fileURLToPath(new URL('../node_modules/leaflet.markercluster/dist',import.meta.url))));
 app.use('/map-assets',express.static(fileURLToPath(new URL('../node_modules/leaflet/dist',import.meta.url))));
+if(localMode){
+  const {localWorkspace}=await import('./local-workspace.js');
+  app.use((req,res,next)=>{
+    if(req.path==='/'||req.path==='/account'||req.path==='/account.html'||req.path==='/auth/gmail'||req.path==='/auth/gmail/callback'||req.path.startsWith('/api/'))return localWorkspace(req,res,next);
+    next();
+  });
+  app.get('/auth/google',(_req,res)=>res.redirect('/account'));
+}
 app.use(express.static(fileURLToPath(new URL('../public',import.meta.url))));
 app.get('/discover/catalog',async(_req,res)=>res.json(await directory()));
 app.get('/discover/news',async(_req,res)=>res.json(await news()));
@@ -64,6 +77,7 @@ app.get('/api/cron/discover',async(req,res)=>{
 });
 
 app.use(['/auth','/api'],(req,res,next)=>{
+  if(localMode&&req.user)return next();
   if(!ready)return res.status(503).json({error:'Google sign-in is not configured'});
   req.db=clientFor(req,res);
   next();
@@ -103,13 +117,20 @@ app.get('/auth/callback',async(req,res)=>{
 });
 
 async function authenticated(req,res,next) {
+  if(localMode&&req.user)return next();
   const {data,error}=await req.db.auth.getUser();
   if(error || data?.user?.app_metadata?.provider!=='google') return res.status(401).json({error:'Sign in with Google'});
   req.user=data.user;
   next();
 }
 app.use('/api',authenticated);
+registerGmail(app,{origin,env,authenticated});
+app.post('/api/tools/latex-design',async(req,res)=>{
+  try{res.json(await designLatex(req.body||{},{LATEX_MODEL_URL:env.LATEX_MODEL_URL||(localMode?'http://127.0.0.1:4198/v1/chat/completions':''),LATEX_MODEL_KEY:env.LATEX_MODEL_KEY,LATEX_MODEL_NAME:env.LATEX_MODEL_NAME}));}
+  catch(error){res.status(error.message==='Invalid design request'?400:503).json({error:error.message==='Invalid design request'?error.message:'The résumé design model could not complete this request. You can retry or edit the source.'});}
+});
 registerApplications(app,{directory,news});
+registerOutreachWriter(app,{directory,env,localMode});
 app.get('/account',(_req,res)=>res.sendFile(fileURLToPath(new URL('../public/account.html',import.meta.url))));
 app.get('/account.js',(_req,res)=>res.sendFile(fileURLToPath(new URL('../public/account.js',import.meta.url))));
 app.post('/api/logout',async(req,res)=>{
@@ -118,7 +139,7 @@ app.post('/api/logout',async(req,res)=>{
   res.sendStatus(204);
 });
 
-const backgroundKeys=['education','past_companies','skills'];
+const backgroundKeys=['education','past_companies','skills','course','course_other','graduation_year','experience_years'];
 function profileBackground(user){
   const raw=user.user_metadata?.ciudad_profile||{};
   return Object.fromEntries(backgroundKeys.map(key=>[key,typeof raw[key]==='string'?raw[key].slice(0,350):'']));
@@ -143,6 +164,12 @@ app.put('/api/profile', async(req,res)=>{
     if(typeof req.body[key]!=='string'||req.body[key].length>350)return res.status(400).json({error:'Each background field must be 350 characters or fewer.'});
     const value=req.body[key].trim();
     changed ||= value!==background[key];background[key]=value;
+  }
+  if(background.course&&!['B.Tech','B.E.','B.C.A.','B.Sc.','M.Tech','M.C.A.','MBA','Other'].includes(background.course)
+    ||background.course==='Other'&&!background.course_other
+    ||background.graduation_year&&!/^(19|20)\d{2}$/.test(background.graduation_year)
+    ||background.experience_years&&!['0','<1','1','2','3','4','5','6','7','8','9','10+'].includes(background.experience_years)){
+    return res.status(400).json({error:'Check your course, graduation year and experience.'});
   }
   if(changed){
     const {error}=await req.db.auth.updateUser({data:{ciudad_profile:background}});
@@ -188,9 +215,23 @@ async function privateResume(req,res,next){
   const {data,error}=await req.db.from('resumes').select('id,filename,created_at,extracted_text').eq('id',req.params.id).maybeSingle();
   if(error)throw error;
   if(!data)return res.status(404).json({error:'Résumé not found'});
-  req.resume=data;
+  req.resumeRecord=data;
   next();
 }
+
+app.delete('/api/resumes/:id',async(req,res)=>{
+  const id=req.params.id;
+  if(!validId(id))return res.sendStatus(404);
+  const owned=()=>req.db.from('resumes');
+  const {data,error}=await owned().select('object_path').eq('id',id).eq('user_id',req.user.id).maybeSingle();
+  if(error)throw error;
+  if(!data)return res.sendStatus(204);
+  const file=await req.db.storage.from(bucket).remove([data.object_path]);
+  if(file.error)throw file.error;
+  const deletion=await owned().delete().eq('user_id',req.user.id).eq('id',id);
+  if(deletion.error)throw deletion.error;
+  res.sendStatus(204);
+});
 
 app.get('/api/outreach',async(req,res)=>{
   const {data,error}=await req.db.from('outreach').select('id,subject,body,status,updated_at')
@@ -226,21 +267,7 @@ app.put('/api/outreach/:id',async(req,res)=>{
 async function founderMatches(req,res){
   const {data,error}=await req.db.from('profiles').select('target_role,interests').eq('user_id',req.user.id).maybeSingle();
   if(error)throw error;
-  const companies=(await directory()).filter(c=>c.city==='Bengaluru'&&c.kind!=='vc'&&c.founder&&c.founderVerified!==false);
-  const candidates=companies.flatMap(c=>{
-    const focus=[c.sector,c.summary,c.background,...(c.tags||[])].join(' ');
-    const info={company:c.name,founder:c.founder,founderRole:c.role,slug:c.id};
-    return [{...info,title:c.sector,description:focus,kind:'Company focus'},
-      ...c.jobs.map(j=>({...info,title:j.title,description:j.description,kind:'Open role'}))];
-  });
-  const seen=new Set(),rows=[];
-  for(const {job,score,evidence,profileFacts,preferences} of rankRoles(req.resume?.extracted_text||'',candidates,{...data,...profileBackground(req.user)})){
-    if(!score||seen.has(job.slug))continue;
-    seen.add(job.slug);
-    rows.push({...job,description:undefined,evidence,profileFacts,preferences});
-    if(rows.length===12)break;
-  }
-  res.json(rows);
+  res.json(rankFounders(await directory(),req.resumeRecord?.extracted_text||'',{...data,...profileBackground(req.user)}));
 }
 app.get('/api/founder-matches',founderMatches);
 app.get('/api/resumes/:id/founder-matches',privateResume,founderMatches);
@@ -248,10 +275,10 @@ app.get('/api/resumes/:id/explorer-match/:company',privateResume,async(req,res)=
   const company=(await directory()).find(row=>row.id===req.params.company);
   if(!company)return res.sendStatus(404);
   const profile={title:company.sector,description:[company.summary,...(company.tags||[])].join(' ')};
-  const matches=rankRoles(req.resume.extracted_text,company.jobs.length?company.jobs:[profile]);
-  res.json({kind:company.jobs.length?'role':'company',matches:matches.map(({job,evidence})=>({title:job.title,evidence,excerpt:matchingExcerpt(req.resume.extracted_text,evidence)}))});
+  const matches=rankRoles(req.resumeRecord.extracted_text,company.jobs.length?company.jobs:[profile]);
+  res.json({kind:company.jobs.length?'role':'company',matches:matches.map(({job,evidence})=>({title:job.title,evidence,excerpt:matchingExcerpt(req.resumeRecord.extracted_text,evidence)}))});
 });
-app.get('/api/resumes/:id',privateResume,(req,res)=>res.json(req.resume));
+app.get('/api/resumes/:id',privateResume,(req,res)=>res.json(req.resumeRecord));
 
 const publicJobFields='id,title,location,description,employment_type,url,company_id,companies!inner(id,name,country_code,website)';
 app.get('/api/jobs',async(req,res)=>{
@@ -284,7 +311,7 @@ app.get('/api/resumes/:id/matches',privateResume,async(req,res)=>{
   if(!req.query.country||req.query.country==='IN'){
     for(const job of discoveredJobs(await directory()))if(!jobs.has(job.url))jobs.set(job.url,job);
   }
-  const ranked=rankRoles(req.resume.extracted_text,[...jobs.values()],{...preferences,...profileBackground(req.user)});
+  const ranked=rankRoles(req.resumeRecord.extracted_text,[...jobs.values()],{...preferences,...profileBackground(req.user)});
   res.json(ranked.map(({job,score,evidence,profileFacts,preferences})=>({
     job:{id:job.id,url:job.url,title:job.title,description:(job.description||'').slice(0,1200),companies:job.companies},
     score,evidence,profileFacts,preferences
@@ -307,7 +334,7 @@ app.post('/api/resumes/:id/versions',privateResume,async(req,res)=>{
   const version={name:document.name,sections:document.sections,template:document.template||'classic'};
   if(selected)version.target={id:selected.id,title:selected.title,company:selected.companies.name,url:selected.url};
   const {data,error}=await req.db.from('resume_versions').insert({
-    user_id:req.user.id,resume_id:req.resume.id,job_id:validId(jobId)?jobId:null,document:version
+    user_id:req.user.id,resume_id:req.resumeRecord.id,job_id:validId(jobId)?jobId:null,document:version
   }).select('id,resume_id,job_id,document,created_at').single();
   if(error)throw error;
   res.status(201).json(data);
@@ -315,7 +342,7 @@ app.post('/api/resumes/:id/versions',privateResume,async(req,res)=>{
 
 app.get('/api/resumes/:id/versions',privateResume,async(req,res)=>{
   const {data,error}=await req.db.from('resume_versions').select('id,resume_id,job_id,document,created_at')
-    .eq('resume_id',req.resume.id).order('created_at',{ascending:false}).limit(100);
+    .eq('resume_id',req.resumeRecord.id).order('created_at',{ascending:false}).limit(100);
   if(error)throw error;
   res.json(data);
 });
@@ -334,7 +361,7 @@ app.post('/api/resumes/:id/suggestions',privateResume,async(req,res)=>{
   const {data:job,error}=await req.db.from('jobs').select(publicJobFields).eq('active',true).eq('id',jobId).maybeSingle();
   if(error)throw error;
   if(!job)return res.status(404).json({error:'Open role not found'});
-  const [result]=rankRoles(req.resume.extracted_text,[job]);
+  const [result]=rankRoles(req.resumeRecord.extracted_text,[job]);
   if(allowModel!==true)return res.json({evidence:result.evidence,suggestions:[]});
   if(!env.MODEL_BASE_URL||!env.MODEL_NAME)return res.status(503).json({error:'The local résumé model is not configured',evidence:result.evidence});
   const suggestions=await suggestEdits(document,job,{url:env.MODEL_BASE_URL,name:env.MODEL_NAME});

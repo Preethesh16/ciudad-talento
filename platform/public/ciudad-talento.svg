@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Ciudad Talento</title>
+  <path fill="#153e39" d="m16 1 12 6v13l-5 4-7 7-7-7-5-4V7z"/>
+  <path fill="#f4c270" d="m8 13 5-2.5 4 2v7.5l-4 2-5-2.5z"/>
+  <path fill="#ffe5a1" d="m8 13 5-2.5 4 2-5 2.5z"/>
+  <path fill="#367867" d="m12 15 5-2.5v7.5l-5 2.5z"/>
+  <path fill="#86cfaa" d="m14 9 6-3 5 2.5v11L19 23l-5-2.5z"/>
+  <path fill="#d3f3cf" d="m14 9 6-3 5 2.5-6 3z"/>
+  <path fill="#49a590" d="m19 11.5 6-3v11L19 23z"/>
+</svg>

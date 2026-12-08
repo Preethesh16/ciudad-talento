@@ -3,36 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/ciudad-talento.svg" type="image/svg+xml">
   <title>Ciudad Talento · Account</title>
   <style>
     [hidden]{display:none!important}:root{font:16px system-ui,sans-serif;color:#172c2c;background:#f3f7f4}body{max-width:980px;margin:auto;padding:24px}h1,h2{margin:0 0 14px}h1{font-size:36px;letter-spacing:-1.6px}h2{font-size:19px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}main{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}.card{display:grid;align-content:start;gap:9px;background:white;border:1px solid #bed0c5;padding:16px;border-radius:9px;min-width:0}.wide{grid-column:1/-1}label{display:grid;gap:6px;font-weight:650}input,textarea,select,button{font:inherit}input,textarea,select{border:1px solid #8faea1;border-radius:5px;background:#f9fbfa;padding:8px;min-width:0}textarea{resize:vertical}button,a.download{display:inline-block;width:max-content;max-width:100%;border:1px solid #367760;background:#e2f0e9;color:#193c31;padding:8px 12px;border-radius:5px;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:8px}.evidence,.hint{color:#465d55;line-height:1.5;font-size:14px}#message{margin:0 0 14px;color:#245e48;min-height:23px}#suggestions article{padding:8px 0;border-top:1px solid #cadbd3}#suggestions p{margin:4px 0}#suggestions del{color:#694943}#suggestions ins{color:#1f5d41}@media(max-width:680px){body{padding:12px}main{grid-template-columns:1fr}}
     #applicationLog article{display:grid;gap:6px;padding:14px 0;border-top:1px solid #c9c2a9}#applicationLog h3,#applicationLog p{margin:0}#applicationLog h3 a{color:inherit}#applicationLog label{max-width:19rem}#applicationLog output:empty{display:none}
   </style>
 <link rel="stylesheet" href="/workspace.css"></head>
-<body><nav><a href="/">← Explore companies</a></nav>
-  <header><h1>Your profile</h1><button type="button" id="logout">Sign out</button></header>
+<body><nav class="accountTop"><strong><img src="/ciudad-talento.svg" alt="">Ciudad Talento</strong><a href="/">Explore companies ↗</a></nav>
+  <header><div><h1>Your profile</h1><p id="profileContext" hidden></p></div><button type="button" id="logout">Sign out</button></header>
   <p id="message" role="status"></p>
-  <nav class="sectionNav" aria-label="Profile sections"><a href="#profile">Profile</a><a href="#upload">Résumés</a><a href="#founders">Founder matches</a><a href="#tailor">Role editor</a><a href="#applications">Applications</a><a href="#tracker">Outreach</a></nav><main>
+  <nav class="sectionNav" aria-label="Profile sections"><a href="#profile"><img alt="" src="/pixel-icons/user-round.svg">Profile</a><a href="#upload"><img alt="" src="/pixel-icons/file-text.svg">Résumés</a><a href="#founders"><img alt="" src="/pixel-icons/compass.svg">Founder matches</a><a href="#tailor"><img alt="" src="/pixel-icons/scan-text.svg">Résumé studio</a><a href="#applications"><img alt="" src="/pixel-icons/briefcase-business.svg">Applications</a><a href="#tracker"><img alt="" src="/pixel-icons/send.svg">Outreach</a></nav><main>
     <form class="card" id="profile">
       <h2><img alt="" src="/pixel-icons/user-round.svg">Profile</h2>
       <label>Name<input name="display_name" required maxlength="120" autocomplete="name"></label>
       <label>Target role<input name="target_role" maxlength="180"></label>
-      <label>Education<input name="education" maxlength="350" placeholder="Degree and institution"></label>
-      <label>Previous companies<input name="past_companies" maxlength="350" placeholder="Where you have worked"></label>
+      <div class="profileFields"><label>Education<input name="education" maxlength="350" placeholder="Degree and institution"></label>
+      <label>Course<select name="course"><option value="">Choose a course</option><option>B.Tech</option><option>B.E.</option><option>B.C.A.</option><option>B.Sc.</option><option>M.Tech</option><option>M.C.A.</option><option>MBA</option><option>Other</option></select></label>
+      <label id="otherCourse" hidden>Specify your course<input name="course_other" maxlength="160"></label>
+      <label>Graduation year<input name="graduation_year" type="number" min="1900" max="2099" placeholder="e.g. 2027"></label>
+      <label>Work experience<select name="experience_years"><option value="">Choose experience</option><option value="0">Fresher · 0 years</option><option value="&lt;1">Less than 1 year</option><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6">6 years</option><option value="7">7 years</option><option value="8">8 years</option><option value="9">9 years</option><option value="10+">10+ years</option></select></label>
+      <label>Previous companies<textarea name="past_companies" maxlength="350" rows="2" placeholder="One company per line"></textarea></label>
       <label>Skills<input name="skills" maxlength="350" placeholder="Skills you use"></label>
       <label>Interests<input name="interests" placeholder="Separate interests with commas"></label>
-      <div id="factPreview" hidden></div>
+      </div><div id="factPreview" hidden></div>
       <button>Save profile</button>
     </form>
-    <form class="card" id="upload">
-      <h2><img alt="" src="/pixel-icons/file-text.svg">Private résumés</h2>
-      <label>Upload a PDF or TXT file (up to 4 MB)<input name="file" type="file" accept=".pdf,.txt" required></label>
-      <button>Upload</button>
-      <label>Résumé to edit<select id="resume"><option value="">Choose a résumé</option></select></label>
-    </form>
-    <section id="founders" class="card wide"><h2><img src="/pixel-icons/compass.svg" alt="">Founder matches</h2><div id="founderMatches" aria-live="polite">Choose a résumé or save your role and interests to see matches.</div></section><section id="tailor" class="card wide">
-      <h2><img alt="" src="/pixel-icons/scan-text.svg">Match and tailor</h2>
-      <label>Ranked roles<select id="role"><option value="">Choose a role</option></select></label>
+    <section class="card" id="upload">
+      <h2>Résumé library</h2>
+      <div class="libraryGrid">
+        <fieldset class="resumeLibrary"><legend>Use for matching</legend><div id="resumeList"></div></fieldset>
+        <form id="uploadForm" class="uploadBar">
+          <div class="paperStack" aria-hidden="true"><i></i></div>
+          <h3>Add a résumé</h3>
+          <label class="filePicker"><span id="pickText">Choose file</span><input name="file" type="file" aria-label="Choose résumé file" accept=".pdf,.txt" required></label>
+          <small>PDF or TXT · 4 MB max</small>
+          <button disabled>Upload résumé</button>
+        </form>
+      </div>
+      <select id="resume" hidden aria-label="Selected résumé"></select>
+    </section>
+    <section id="founders" class="card wide"><h2><img src="/pixel-icons/compass.svg" alt="">Founder matches</h2><button type="button" id="semanticFounders" disabled>Compare shortlist with on-device AI</button><small>First use downloads the matching model (about 34 MB). Your résumé stays in this browser during comparison.</small><output id="semanticStatus" role="status"></output><div id="founderMatches" aria-live="polite">Choose a résumé or save your role and interests to see matches.</div></section><section id="tailor" class="card wide">
+      <div class="studioTop"><div><h2>Résumé studio</h2><p>Design in LaTeX</p></div><a href="#upload">My résumés ↗</a></div>
+      <section class="texStudio">
+        <div class="studioPrompt"><label for="stylePrompt">Ask the résumé designer</label>
+        <div class="promptLine"><textarea id="stylePrompt" rows="2" maxlength="1600" placeholder="Make it compact, use navy section headings, and put Projects first."></textarea><button type="button" id="designTex">Apply style ↗</button></div>
+        <div class="studioActions"><button type="button" id="undoTex" disabled>Undo style</button><output id="designStatus" role="status"></output></div></div>
+        <div class="studioPanes"><section class="studioPane"><div class="paneBar"><h3>résumé.tex</h3><button type="button" id="generateTex">Use résumé draft</button></div>
+        <div class="texBuffer"><pre id="texHighlight" aria-hidden="true"></pre><textarea id="texSource" wrap="off" aria-label="LaTeX source" spellcheck="false"></textarea></div></section>
+        <section class="studioPane proof"><div class="paneBar"><h3>PDF proof</h3><button type="button" id="compileTex">Compile ▸</button><button type="button" id="cancelTex" hidden>Cancel</button></div>
+        <div class="proofEmpty"><strong>Your PDF preview</strong><span>Compile the source or apply a style.</span></div><div id="texPreview" aria-label="Compiled résumé PDF" hidden><canvas aria-label="Résumé preview page"></canvas><div class="pageTurn"><button type="button" id="proofPrev" aria-label="Previous page">‹</button><output id="proofPage"></output><button type="button" id="proofNext" aria-label="Next page">›</button></div></div></section></div>
+        <div class="studioFooter"><output id="compileStatus" role="status">First compile loads about 150 MB of TeX packages on this device.</output><a class="download" id="compiledDownload" download="tailored-resume.pdf" hidden>Download PDF ↓</a></div>
+      </section>
+            <label>Ranked roles<select id="role"><option value="">Choose a role</option></select></label>
+      <details id="draftSettings"><summary>Résumé content, AI highlights and saved versions</summary><div>
       <div id="roleCoverage" class="roleCoverage" hidden><strong id="coverageLabel"></strong><meter id="coverageMeter" min="0" max="100" aria-label="Role keyword coverage"></meter><p id="coverageDetail"></p></div>
       <p class="evidence" id="evidence"></p>
       <details id="skillsChart" hidden><summary>Where my résumé overlaps with open roles</summary><div id="skillBars"></div></details>
@@ -43,6 +67,7 @@
       <label><span><input id="consent" type="checkbox"> Download the on-device AI (about 34 MB on first use) model and compare this draft with the selected role. The comparison runs in this browser.</span></label>
       <div class="actions"><button type="button" id="suggest">Find relevant experience</button><button type="button" id="save">Save a version</button><button type="button" id="downloadPdf" disabled>Download PDF</button><a class="download" id="latex" hidden>Download LaTeX</a></div>
       <div id="suggestions"></div>
+</div></details>
     </section>
     <section id="applications" class="card wide"><h2><img alt="" src="/pixel-icons/briefcase-business.svg">Applications</h2><div id="applicationLog" aria-live="polite">Loading applications…</div></section>
     <section id="tracker" class="card wide"><h2><img alt="" src="/pixel-icons/send.svg">Outreach tracker</h2><div id="outreachLog" aria-live="polite">Loading outreach…</div></section>

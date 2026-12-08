@@ -12,10 +12,10 @@ self.onmessage = async ({data}) => {
     const canvas = new OffscreenCanvas(size, size);
     const ctx = canvas.getContext('2d', {willReadFrequently:true});
     ctx.scale(size / 256, size / 256);
-    await drawDetail(ctx, {x, y, z}, () => !active.has(id));
+    const overviewFallback=await drawDetail(ctx, {x, y, z}, () => !active.has(id));
     if (!active.has(id)) return;
     const bitmap = canvas.transferToImageBitmap();
-    self.postMessage({id, bitmap}, [bitmap]);
+    self.postMessage({id, bitmap, overviewFallback}, [bitmap]);
   } catch {
     if (active.has(id)) self.postMessage({id, error:true});
   } finally {

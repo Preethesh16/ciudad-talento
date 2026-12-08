@@ -5,19 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#10191d">
+  <link rel="icon" href="/ciudad-talento.svg" type="image/svg+xml">
+  <script>
+    if (location.hostname === "localhost" && new URLSearchParams(location.search).get("nav") === "bottom") {
+      document.documentElement.classList.add("bottom-nav-preview");
+    }
+  </script>
   <title>Bengaluru Jobs Atlas · Ciudad Talento</title>
   <link rel="stylesheet" href="/map-assets/leaflet.css">
   <link rel="stylesheet" href="/map-clusters/MarkerCluster.css">
   <link rel="stylesheet" href="/atlas-experience.css">
 </head>
-<body data-mode="map">
+<body data-mode="map" data-theme="pixel">
   <header class="masthead">
-    <strong class="brand"><img src="/pixel-icons/compass.svg" alt=""> Ciudad Talento</strong>
+    <strong class="brand"><img src="/ciudad-talento.svg" width="36" height="36" alt="">Ciudad Talento</strong>
     <nav class="tabs" aria-label="Explore">
       <button data-view="map" type="button"><img src="/pixel-icons/map.svg" alt="">Map</button>
       <button data-view="list" type="button"><img src="/pixel-icons/layout-grid.svg" alt="">Listings</button>
+      <button type="button" data-view="hackathons"><img src="/pixel-icons/hackathon.svg" alt="">Hackathons</button>
       <button data-view="news" type="button"><img src="/pixel-icons/newspaper.svg" alt="">News</button>
       <button id="openChat" type="button" aria-haspopup="dialog"><img src="/pixel-icons/chat.svg" alt="">Ask</button>
+      <a id="toolsTab" class="profileTab" href="/account#tailor"><img src="/pixel-icons/scan-text.svg" alt="">Tools</a>
       <a class="profileTab" href="/account#profile"><img src="/pixel-icons/user-round.svg" alt="">Profile</a>
     </nav>
   </header>
@@ -28,11 +36,12 @@
         <div class="mapTools" aria-label="Map controls" role="group">
           <button id="extent" type="button" title="Center the map" aria-label="Center the map"><img src="/pixel-icons/building-2.svg" alt=""><span>Center map</span></button>
           <button id="locate" type="button"><img src="/pixel-icons/locate-fixed.svg" alt=""><span>Near me</span></button>
-          <label class="styleControl"><img src="/pixel-icons/layers.svg" alt=""><select id="mapStyle" aria-label="Map style"><option value="street">Street map</option><option value="pixel">Pixel city</option></select></label>
         </div>
+        <details id="cityDispatch" open><summary><img src="/pixel-icons/radio.svg" alt="">City dispatch</summary><div id="dispatchLinks">Loading headlines…</div><button type="button" id="allHeadlines">All headlines ↗</button></details>
         <output id="geo" aria-live="polite"></output>
       </section>
 
+      <select id="mapStage" aria-label="Company stage"><option value="">All stages</option></select>
       <button type="button" id="discoveryToggle" aria-expanded="false" aria-controls="mapDiscovery"><img src="/pixel-icons/search.svg" alt=""><span>Find companies</span></button>
       <aside id="mapDiscovery" class="discovery" aria-label="Find companies and jobs">
         <section id="filters" class="discoveryIntro">
@@ -56,6 +65,7 @@
             </summary>
             <div class="filterContent">
               <select id="city" hidden aria-label="City"><option value="">Greater Bengaluru</option></select>
+              <label class="field">Company stage<select id="stage"><option value="">All stages</option></select></label>
               <label class="field">Sector
                 <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
               </label>
@@ -99,6 +109,12 @@
           </details>
         </section>
 
+        <section id="eventSearchPanel" class="discoveryIntro" hidden>
+          <div class="placeHeading"><h1>Bengaluru<span> Hackathons</span></h1></div>
+          <div class="atlasSearch"><img src="/pixel-icons/search.svg" alt=""><input id="eventQuery" type="search" aria-label="Search hackathons" placeholder="Event, venue or organizer"></div>
+          <label class="field">Platform<select id="eventPlatform"><option value="">All platforms</option></select></label>
+          <details><summary>Source checks</summary><div id="eventChecks"></div></details>
+        </section>
         <section class="resultsPane" aria-label="Matching companies">
           <button id="resultsToggle" type="button" aria-expanded="false" aria-controls="rows">
             <span>Companies</span>

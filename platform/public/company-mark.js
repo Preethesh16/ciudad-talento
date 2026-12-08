@@ -1,9 +1,13 @@
 import {element} from './ui.js';
 
 const bundledMarks=new Set([
-  'databricks','groww','inmobi','mongodb','netradyne',
-  'nvidia-india','okta','razorpay','rubrik','stripe',
-  'composio','cred','ema','instawork','reo-dev','sarvam-ai','zeta'
+  '3one4-capital', '5c-network', '73-strings', 'aarum', 'accel-india', 'acceldata',
+  'accenture-india', 'acviss', 'adobe-systems-india', 'adopt-ai', 'adsocial-ai', 'aeos',
+  'aetos-innovation-labs', 'aforro', 'aindra-systems', 'airbound', 'airbus-india',
+  'airtribe', 'akshayakalpa-organic', 'algen-ai', 'composio', 'cred', 'databricks',
+  'elastic', 'ema', 'gitlab', 'groww', 'inmobi', 'instawork', 'mongodb', 'netradyne',
+  'new-relic', 'nvidia-india', 'okta', 'outcom', 'razorpay', 'reo-dev', 'rubrik', 'samsara',
+  'sarvam-ai', 'stripe', 'twilio', 'zeta'
 ]);
 
 function initials(name){
