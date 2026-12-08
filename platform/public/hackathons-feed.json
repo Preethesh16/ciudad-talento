@@ -1,23 +1,23 @@
 {
-  "updatedAt": "2026-12-08T16:44:41.701Z",
+  "updatedAt": "2026-12-08T16:52:47.425Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-08T16:44:41.701Z",
-      "lastSuccess": "2026-12-08T16:44:41.701Z",
+      "checkedAt": "2026-12-08T16:52:47.425Z",
+      "lastSuccess": "2026-12-08T16:52:47.425Z",
       "eligible": 8,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 11,
+      "deferredDetails": 35,
       "detailRequests": 24,
       "candidates": 59
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-08T16:44:41.701Z",
-      "lastSuccess": "2026-12-08T16:44:41.701Z",
+      "checkedAt": "2026-12-08T16:52:47.425Z",
+      "lastSuccess": "2026-12-08T16:52:47.425Z",
       "eligible": 7,
       "pages": 11,
       "scanned": 478
@@ -25,8 +25,8 @@
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-08T16:44:41.701Z",
-      "lastSuccess": "2026-12-08T16:44:41.701Z",
+      "checkedAt": "2026-12-08T16:52:47.425Z",
+      "lastSuccess": "2026-12-08T16:52:47.425Z",
       "eligible": 0,
       "pages": 4,
       "scanned": 30
@@ -34,8 +34,8 @@
     {
       "source": "Devpost",
       "ok": true,
-      "checkedAt": "2026-12-08T16:44:41.701Z",
-      "lastSuccess": "2026-12-08T16:44:41.701Z",
+      "checkedAt": "2026-12-08T16:52:47.425Z",
+      "lastSuccess": "2026-12-08T16:52:47.425Z",
       "eligible": 1,
       "pages": 2,
       "scanned": 2
@@ -43,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-08T16:44:41.701Z",
-      "lastSuccess": "2026-12-08T16:44:41.701Z",
+      "checkedAt": "2026-12-08T16:52:47.425Z",
+      "lastSuccess": "2026-12-08T16:52:47.425Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 61
@@ -52,7 +52,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-08T16:44:41.701Z",
+      "checkedAt": "2026-12-08T16:52:47.425Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
