@@ -1,23 +1,22 @@
 {
-  "updatedAt": "2026-12-08T16:54:20.000Z",
+  "updatedAt": "2026-12-08T16:54:25.045Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
-      "lastSuccess": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "lastSuccess": "2026-12-08T16:54:25.045Z",
       "eligible": 8,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 35,
-      "detailRequests": 24,
+      "detailRequests": 0,
       "candidates": 59
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
-      "lastSuccess": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "lastSuccess": "2026-12-08T16:54:25.045Z",
       "eligible": 7,
       "pages": 11,
       "scanned": 478
@@ -25,8 +24,8 @@
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
-      "lastSuccess": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "lastSuccess": "2026-12-08T16:54:25.045Z",
       "eligible": 0,
       "pages": 4,
       "scanned": 30
@@ -34,8 +33,8 @@
     {
       "source": "Devpost",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
-      "lastSuccess": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "lastSuccess": "2026-12-08T16:54:25.045Z",
       "eligible": 1,
       "pages": 2,
       "scanned": 2
@@ -43,8 +42,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
-      "lastSuccess": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "lastSuccess": "2026-12-08T16:54:25.045Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 61
@@ -52,8 +51,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
-      "lastSuccess": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "lastSuccess": "2026-12-08T16:54:25.045Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,8 +60,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
-      "lastSuccess": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "lastSuccess": "2026-12-08T16:54:25.045Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1408
@@ -70,7 +69,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-08T16:54:20.000Z",
+      "checkedAt": "2026-12-08T16:54:25.045Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -119,24 +118,6 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Luma",
-      "alsoListed": []
-    },
-    {
-      "title": "HackerRank Orchestrate December 2026",
-      "url": "https://eventopia.in/event/hackerrank-orchestrate-december-2026-2026-12-12-ch8",
-      "start": "2026-12-11T18:30:00.000Z",
-      "end": "2026-12-13T18:29:59.000Z",
-      "coordinates": null,
-      "precision": null,
-      "venue": "HackerRank Bangalore office",
-      "organizer": null,
-      "fee": "0 INR",
-      "partners": null,
-      "description": "A 24-hour hackathon to design, build, and ship an AI agent. Participants will receive a real-world problem via email, build a solution using their preferred tools, and then face a 30-minute AI judge interview to defend their architecture and decisions. The event offers cash prizes, opportunities with leading tech companies, and HackerRank exclusive merchandise.",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Eventopia",
       "alsoListed": []
     },
     {
@@ -209,7 +190,12 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Luma",
-      "alsoListed": []
+      "alsoListed": [
+        {
+          "source": "Eventopia",
+          "url": "https://eventopia.in/event/hackerrank-orchestrate-december-2026-2026-12-12-ch8"
+        }
+      ]
     },
     {
       "title": "StarForge : 24-Hour National Level Hackathon",
@@ -365,7 +351,7 @@
       "coordinates": null,
       "precision": null,
       "organizer": "Faculty of Engineering and Technology, Jain Deemed to be University",
-      "fee": "₹1000",
+      "fee": "Round 1 idea and prototype submission is 100% free of charge for all teams. For the top 120 shortlisted teams selected for the on-ground 24-hour final round at Bengaluru, a nominal confirmed seat registration fee of ₹1,000 per team applies (payable between January 11 and January 20, 2027).",
       "team": "4–5",
       "registration": "STARTED",
       "description": "INCEPTRIX 3.0 – Innovations Begin for a Better Nation 19th–20th February 2027 | JAIN (Deemed-to-be-University), Bengaluru INCEPTRIX 3.0 is the flagship innovation and technology hackathon organised by the Tech Council, Faculty of Engineering & Technology, JAIN (Deemed-to-be-University), Bengaluru. Building upon the success of its previous editions, INCEPTRIX returns with a vision to bring together aspiring innovators, developers, designers, and problem-solvers to transform creative ideas into impactful technological solutions. With a total priz",

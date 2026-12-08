@@ -169,7 +169,7 @@ function schemaEvent(e,entry={}){
   const coord=point(loc.geo?.latitude,loc.geo?.longitude);
   return base({title:e.name,url:e.url||entry.url,start:date(e.startDate),end:date(e.endDate||e.startDate),coordinates:coord,precision:coord?'Published venue':null,
     venue:[entry.displayed_location?.location,addressText].filter(Boolean).join(' · '),organizer:[].concat(e.organizer||[]).map(o=>o.name).filter(Boolean).join(', ')||entry.organization_name,
-    fee:e.isAccessibleForFree===true||e.offers?.price===0?'Free':e.offers?.price?e.offers.price+' '+(e.offers.priceCurrency||''):null,
+    fee:e.isAccessibleForFree===true||[0,'0'].includes(e.offers?.price)?'Free':e.offers?.price?e.offers.price+' '+(e.offers.priceCurrency||''):null,
     registration:entry.invite_only?'Invite only':entry.open_state,partners:[].concat(e.sponsor||[]).map(s=>s.name).filter(Boolean).join(', ')},e.description);
 }
 async function devpostDetail(url,entry){
@@ -304,6 +304,7 @@ export const sources={Luma:luma,Unstop:unstop,Devfolio:devfolio,Devpost:devpost,
 export function uniqueEvents(events,now=Date.now()){
   const retained=[];
   const normalized=e=>e.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const editionName=name=>name.replace(/\b(?:edition|20\d\d)\b/g,'').replace(/\s+/g,' ').trim();
   const localDay=e=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date(e.start||e.end));
   for(const event of events.filter(e=>e.url&&e.title&&notEnded(e.end,now)&&!onlineOnly(e)).sort((a,b)=>Number(Boolean(b.coordinates))-Number(Boolean(a.coordinates)))){
 
@@ -313,6 +314,7 @@ export function uniqueEvents(events,now=Date.now()){
       if(name===normalized(e)&&localDay({end:e.end})===localDay({end:event.end}))return true;
       if(localDay(e)!==localDay(event))return false;
       const other=normalized(e);if(name===other)return true;
+      if(e.source!==event.source&&editionName(name).split(' ').length>=3&&editionName(name)===editionName(other))return true;
       const short=name.length<other.length?name:other,long=name.length<other.length?other:name;
       return e.source!==event.source&&short.split(' ').length>=3&&long.startsWith(short+' ');
     });
@@ -321,6 +323,7 @@ export function uniqueEvents(events,now=Date.now()){
         if(a.url!==duplicate.url&&!duplicate.alsoListed.some(b=>b.url===a.url))duplicate.alsoListed.push(a);
       }
       for(const field of ['start','fee','team','partners','hiring','organizer','deadline'])duplicate[field]??=event[field];
+      if(event.fee&&/free/i.test(event.fee)&&/₹[\d,]+/.test(event.fee))duplicate.fee=event.fee;
       duplicate.jobLinks=[...new Set([...(duplicate.jobLinks||[]),...(event.jobLinks||[])])];
     }else retained.push({...event,alsoListed:[...new Map((event.alsoListed||[]).map(a=>[a.url,a])).values()]});
   }

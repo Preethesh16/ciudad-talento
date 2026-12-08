@@ -60,3 +60,9 @@ test('college events listed by final day and full date range merge across provid
   const [event,...duplicates]=uniqueEvents([original,listed]);assert.equal(duplicates.length,0);
   assert.equal(event.start,listed.start);assert.equal(event.alsoListed[0].url,listed.url);
 });
+test('month/year and edition labels merge on the same local date across sources',()=>{
+  const published={title:'Example College Hack March 2099',start:'2099-03-12T04:00:00Z',end:'2099-03-12T10:00:00Z',source:'Eventopia',url:'https://example.org/campus'};
+  const alternate={...published,title:'Example College Hack: March Edition',source:'Luma',url:'https://example.net/college'};
+  assert.equal(uniqueEvents([published,alternate]).length,1);
+  assert.equal(uniqueEvents([published,{...alternate,start:'2099-03-13T04:00:00Z',end:'2099-03-13T10:00:00Z'}]).length,2);
+});
