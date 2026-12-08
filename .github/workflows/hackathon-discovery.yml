@@ -1,0 +1,31 @@
+name: Refresh Bengaluru hackathons
+on:
+  schedule:
+    - cron: '47 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hackathon-discovery
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: platform/package-lock.json
+      - run: npm ci --prefix platform --omit=dev
+      - run: node platform/scripts/refresh-hackathons.js
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+      - run: |
+          git add platform/public/hackathons-feed.json
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Refresh Bengaluru hackathon catalogue'
+            git push
+          fi
