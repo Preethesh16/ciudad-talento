@@ -81,3 +81,11 @@ meter { width: 100%; accent-color: var(--accent); }
   main { grid-template-columns: 1fr; }
   .card { padding: 14px; }
 }
+
+body{max-width:880px}
+main{display:block}
+main>.card{padding:clamp(16px,3vw,30px);box-shadow:none;border:1px solid var(--edge);border-radius:12px}
+.sectionNav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding-bottom:8px}
+.sectionNav a{border:0;background:transparent;color:var(--muted);box-shadow:none}
+.sectionNav a[aria-current]{background:#e3eee5;color:#214e3e}
+#message:empty{display:none}

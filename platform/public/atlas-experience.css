@@ -845,7 +845,7 @@ body[data-mode="map"] #detail {
   #previewCompanyName { font-size: 21px; }
   .landmarkArt { scale: .68; }
   body:has(#companyPreview:not([hidden])) :is(.resultsPane,.mapTools) { visibility: hidden; }
-  #explore:not(.list):has(#resultsToggle[aria-expanded="true"]) :is(.mapTools,#geo) { visibility: hidden; }
+  #explore:not(.list):has(#discoveryToggle[aria-expanded=true]):has(#resultsToggle[aria-expanded="true"]) :is(.mapTools,#geo) { visibility: hidden; }
   body[data-mode="map"] #detail { inset: auto 0 0; width: 100%; max-height: 84dvh; border-radius: 13px 13px 0 0; }
   #explore.list .discovery { grid-template-columns: 1fr; gap: 11px; margin: 10px auto var(--nav-bottom); padding: 0 9px; }
   #news { margin: 14px auto var(--nav-bottom); padding: 0 9px; }
@@ -858,3 +858,23 @@ body[data-mode="map"] #detail {
   .discoveryIntro { max-height: 62%; overflow: auto; }
   #companyPreview { max-height: calc(100dvh - 100px); overflow: auto; }
 }
+
+/* Keep browsing controls within reach while leaving the city visible. */
+#discoveryToggle{position:absolute;z-index:585;top:18px;left:18px;display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 15px;background:#faf9ef;border:1px solid #96aa9f;border-radius:10px;color:#23433a;font:650 14px Geist,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 7px #223e3026}
+#discoveryToggle img{width:17px;height:17px}
+#explore.list #discoveryToggle,#explore:not(.list) #discoveryToggle[aria-expanded=false]+.discovery{display:none}
+#explore:not(.list) #discoveryToggle[aria-expanded=true]+.discovery{inset:66px auto auto 18px;width:min(302px,calc(100% - 36px));max-height:calc(100% - 86px);overflow:auto;display:block;background:var(--panel);border:1px solid var(--stroke);border-radius:12px;pointer-events:auto;box-shadow:0 4px 14px #183b3024}
+#explore:not(.list) #mapDiscovery :is(.discoveryIntro,.resultsPane){position:static;max-height:none;border:0;box-shadow:none;border-radius:0}
+#explore:not(.list) #mapDiscovery .discoveryIntro{padding:12px}
+#explore:not(.list) .placeHeading h1{font-size:20px;letter-spacing:-.04em}
+#explore:not(.list) .placeHeading h1 span{display:inline}
+#explore:not(.list) #rows{max-height:28vh;overflow:auto}
+#explore:not(.list) #resultsToggle[aria-expanded=false]~.jobFreshness{display:none}
+.leaflet-marker-pane .companyCluster{border:0;background:transparent;box-shadow:none;padding:0}
+.clusterCount{display:grid;place-items:center;min-width:29px;height:29px;padding:0 3px;box-sizing:border-box;border:2px solid #fff9ec;border-radius:50%;background:#31594e;color:#fff;font:700 12px/1 system-ui;box-shadow:0 1px 4px #1c302c66}
+.leaflet-marker-pane .compactPin .pinLabel{box-sizing:border-box;min-height:28px;height:28px;border-radius:50%;padding:3px;background:#fff9ec;box-shadow:0 1px 4px #1c302c55}
+.compactPin .pinInitials{border-radius:50%}
+.compactPin .pinLabel:after,.compactPin .pinLabel strong{display:none}
+.compactPin:is(:hover,:focus-visible,.row-hovered) .pinLabel strong{display:block;position:absolute;left:31px;top:0;background:#fff9ec;border-radius:5px;padding:5px 8px;box-shadow:0 1px 4px #1c302c55}
+.compactPin:is(:hover,:focus-visible,.row-hovered){z-index:9000!important}
+@media(max-width:760px){#discoveryToggle{top:9px;left:9px;padding:6px 10px;min-height:36px;font-size:13px}#explore:not(.list) #discoveryToggle[aria-expanded=true]+.discovery{top:51px;left:9px;max-height:calc(100% - 82px)}}

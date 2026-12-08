@@ -75,20 +75,27 @@ const markers=L.markerClusterGroup({
   animate:!reduceMotion.matches,
   maxClusterRadius:51,
   iconCreateFunction:cluster=>{
-    const label=element('span');
-    label.className='clusterLabel';
-    const brands=element('span','',label);
-    brands.className='clusterBrands';
-    for(const company of companiesInCluster(cluster).slice(0,2)){
-      const row=element('span','',brands);
-      companyMark(company,'pinInitials',row);
-      element('strong',company.name,row);
-    }
-    element('span','›',label).setAttribute('aria-hidden','true');
-    label.title='Choose a company in this area';
-    return L.divIcon({html:label,className:'companyCluster',iconSize:null,iconAnchor:[12,48]});
+    const count=cluster.getChildCount();
+    const label=element('span',String(count));
+    label.className='clusterCount';
+    label.setAttribute('aria-label',count+' companies in this area');
+    return L.divIcon({html:label,className:'companyCluster',iconSize:[32,32],iconAnchor:[16,16]});
   }
 }).addTo(map);
+const panelToggle=$('discoveryToggle');
+function setDiscovery(open){
+  panelToggle.setAttribute('aria-expanded',String(open));
+  panelToggle.querySelector('span').textContent=open?'Close search':'Find companies';
+  if(open)$('search').focus();
+}
+panelToggle.onclick=()=>setDiscovery(panelToggle.getAttribute('aria-expanded')!=='true');
+document.addEventListener('keydown',event=>{
+  if(view!=='map')return;
+  if(event.key==='Escape'&&document.activeElement.closest('#mapDiscovery')){
+    setDiscovery(false);panelToggle.focus();
+  }
+
+});
 function changeView(next){
   if(next!==view)clearSelection();
   view=next;document.body.dataset.mode=view;
@@ -224,7 +231,7 @@ const CompanyIcon=L.DivIcon.extend({
     if(!this.options.html){
       const scene=element('span');
       scene.className='pinScene';
-      if(hasBuilding(c))buildingImage(c,scene,'pinBuilding');
+
       const badge=element('span','',scene);
       badge.className='pinLabel';
       if(!hasBuilding(c))badge.classList.add('cityPin');
@@ -237,9 +244,7 @@ const CompanyIcon=L.DivIcon.extend({
     return icon;
   }
 });
-const companyIcon=c=>new CompanyIcon(hasBuilding(c)
-  ?{className:'atlasPin buildingPin',company:c,iconSize:[104,114],iconAnchor:[52,82]}
-  :{className:'atlasPin',company:c,iconSize:null,iconAnchor:[12,29]});
+const companyIcon=c=>new CompanyIcon({className:'atlasPin compactPin',company:c,iconSize:[28,28],iconAnchor:[14,14]});
 const activePins=new Map();
 let mapResults;
 
@@ -321,7 +326,7 @@ document.addEventListener('keydown',event=>{
   if(event.key==='/'&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&view!=='news'&&
     !document.querySelector('dialog[open]')&&!event.target.closest?.('input, textarea, select, [contenteditable]')){
     event.preventDefault();
-    $('search').focus();
+    if(view==='map')setDiscovery(true);else $('search').focus();
   }
   if(event.key==='Escape'&&selectedCompany&&!document.querySelector('dialog[open]')){
     clearSelection({restoreFocus:true});
@@ -366,6 +371,7 @@ function selectCompany(company,trigger){
   if(selectedCompany)activePins.get(selectedCompany.id)?.getElement()?.classList.remove('has-landmark');
   landmark?.remove();
   landmark=undefined;
+  if(view==='map')setDiscovery(false);
   selectedCompany=company;
   selectionTrigger=trigger;
   if(hasBuilding(company)){
@@ -495,7 +501,7 @@ function renderMap(found){
   if(!selected&&found.length===1&&found[0].coordinates&&$('search').value.trim())centerCompany(found[0]);
 }
 function discoveryInset(){
-  if(smallScreen.matches)return 0;
+  if(smallScreen.matches||panelToggle.getAttribute('aria-expanded')==='false')return 0;
   return document.querySelector('.discovery').getBoundingClientRect().right-map.getContainer().getBoundingClientRect().left;
 }
 function centerCompany(company,featured=false){

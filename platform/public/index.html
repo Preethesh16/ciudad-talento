@@ -33,7 +33,8 @@
         <output id="geo" aria-live="polite"></output>
       </section>
 
-      <aside class="discovery" aria-label="Find companies and jobs">
+      <button type="button" id="discoveryToggle" aria-expanded="false" aria-controls="mapDiscovery"><img src="/pixel-icons/search.svg" alt=""><span>Find companies</span></button>
+      <aside id="mapDiscovery" class="discovery" aria-label="Find companies and jobs">
         <section id="filters" class="discoveryIntro">
           <div class="placeHeading">
             <h1>Bengaluru<span> Jobs</span></h1>
@@ -99,7 +100,7 @@
         </section>
 
         <section class="resultsPane" aria-label="Matching companies">
-          <button id="resultsToggle" type="button" aria-expanded="true" aria-controls="rows">
+          <button id="resultsToggle" type="button" aria-expanded="false" aria-controls="rows">
             <span>Companies</span>
             <span class="resultsChevron" aria-hidden="true"></span>
           </button>
