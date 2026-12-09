@@ -1,31 +1,32 @@
 {
-  "updatedAt": "2026-12-08T16:54:25.045Z",
+  "updatedAt": "2026-12-09T12:01:04.854Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
-      "lastSuccess": "2026-12-08T16:54:25.045Z",
+      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "lastSuccess": "2026-12-09T12:01:04.854Z",
       "eligible": 8,
       "pages": 2,
       "scanned": 75,
-      "detailRequests": 0,
-      "candidates": 59
+      "deferredDetails": 25,
+      "detailRequests": 24,
+      "candidates": 64
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
-      "lastSuccess": "2026-12-08T16:54:25.045Z",
+      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "lastSuccess": "2026-12-09T12:01:04.854Z",
       "eligible": 7,
       "pages": 11,
-      "scanned": 478
+      "scanned": 483
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
-      "lastSuccess": "2026-12-08T16:54:25.045Z",
+      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "lastSuccess": "2026-12-09T12:01:04.854Z",
       "eligible": 0,
       "pages": 4,
       "scanned": 30
@@ -33,17 +34,17 @@
     {
       "source": "Devpost",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
-      "lastSuccess": "2026-12-08T16:54:25.045Z",
-      "eligible": 1,
+      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "lastSuccess": "2026-12-09T12:01:04.854Z",
+      "eligible": 0,
       "pages": 2,
-      "scanned": 2
+      "scanned": 1
     },
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
-      "lastSuccess": "2026-12-08T16:54:25.045Z",
+      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "lastSuccess": "2026-12-09T12:01:04.854Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 61
@@ -51,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
-      "lastSuccess": "2026-12-08T16:54:25.045Z",
+      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "lastSuccess": "2026-12-09T12:01:04.854Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -60,16 +61,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
-      "lastSuccess": "2026-12-08T16:54:25.045Z",
+      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "lastSuccess": "2026-12-09T12:01:04.854Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1408
+      "scanned": 1410
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-08T16:54:25.045Z",
+      "checkedAt": "2026-12-09T12:01:04.854Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -79,25 +80,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Circuitbreak 2026: Software Hackathon",
-      "url": "https://circuitbreak-2026.devpost.com/",
-      "start": "2026-12-08T05:00:00.000Z",
-      "end": "2026-12-09T00:00:00.000Z",
-      "coordinates": null,
-      "precision": null,
-      "venue": "Gear Innovative International School · Bengaluru, Outer Ring Rd, Bengaluru, Karnataka, India",
-      "organizer": "GEAR Club",
-      "fee": "Free",
-      "registration": "Invite only",
-      "partners": null,
-      "description": "Circuitbreak 2026 Software Hackathon is GEAR's intra-school coding challenge for Grades 5-8. Over Monday and Tuesday, teams of two or three choose one purposeful theme and build a working project in a dedicated classroom, then submit it on Devpost for judging by five computer mentors. Themes Game...",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Devpost",
-      "alsoListed": []
-    },
     {
       "title": "Bangalore Hackathon: Beyond tool calling with MCP",
       "url": "https://luma.com/bangalore-hackathon",
@@ -111,7 +93,7 @@
       "precision": "Published venue",
       "organizer": "Mohd Kafeel Khan, Abdullah Shahid, QUAD AI, KNOTiC",
       "fee": "Free",
-      "registration": "sold-out",
+      "registration": "open",
       "partners": null,
       "description": "Bangalore Hackathon: Beyond tool calling with MCP Most agents can talk. The ones worth building can act. Come build one that does things. MCP Bangalore is a free, in-person, one-day hackathon in Bangalore for web developers and builders working with AI agents. Build something in a day and spend it with people who like building as much as you do. 📣 Thu 10 Dec 2026, 09:00 to 20:00, in person 🍕 Lunch, dinner, and drinks on us (no alcohol served) 💻 Bring your laptop, charger, and your own sample or demo data 🎟️ Limited seats, approval required.",
       "team": null,
@@ -147,17 +129,17 @@
       "url": "https://luma.com/t1bhjc0d",
       "start": "2026-12-12T04:30:00.000Z",
       "end": "2026-12-12T12:30:00.000Z",
-      "venue": "Zo House Bangalore (Koramangala), S-1, P-2, Anaa Infra's Signature Towers Nirguna Mandir Layout, Cauvery Colony, S.T. Bed, 1st Block Koramangala, Koramangala, Bengaluru, Karnataka 560047, India",
+      "venue": "OJone Building, 72, Service Rd, LRDE Layout, Doddanekundi, Marathahalli, Bengaluru, Karnataka 560037, India",
       "coordinates": [
-        12.932863,
-        77.634281
+        12.9699531,
+        77.7008379
       ],
       "precision": "Published venue",
-      "organizer": "NERDCONF, Nebius Developer Community",
+      "organizer": "NERDCONF, Nebius Developer Community, Fetch.ai Innovation Lab, Deepak Chawla",
       "fee": "Free",
       "registration": "open",
-      "partners": "Fetch.ai, OpenAI, Lovable, Nebius, Linq, Shelled AI, Luxor",
-      "description": "MERRY SHIPMAS 🎄 The nerdiest Christmas hackathon. This is the Bengaluru edition. Saturday 12 December, 10:00 to 18:00, at Zo House. Santa's evil twin hung something on your tree. It's a laptop. 🎁 ...what will you ship before Christmas? Find your first users in 7 days. Meet other builders, build something with AI, and get real people using it before the year ends. PRIZES 🏆 $1,500 in prizes 🥇 1st place: $1,000 in Nebius Token Factory credits 🥈 2nd place: $500 in Nebius Token Factory credits ⚡ Every builder who joins gets $100 in OpenAI API c",
+      "partners": "Fetch.ai****, OpenAI, Lovable, Nebius, Linq****, Shelled AI****",
+      "description": "MERRY SHIPMAS 🎄 The nerdiest Christmas hackathon. This is the Bengaluru edition. Saturday 12 December, 10:00 to 18:00, at AI House. Santa's evil twin hung something on your tree. It's a laptop. 🎁 ...what will you ship before Christmas? Find your first users in 7 days. Meet other builders, build something with AI, and get real people using it before the year ends. PRIZES 🏆 $1,500 in prizes 🥇 1st place: $1,000 in Nebius Token Factory credits 🥈 2nd place: $500 in Nebius Token Factory credits ⚡ Partner builder perks and starter credits (includ",
       "team": "1–4",
       "hiring": null,
       "jobLinks": [],
@@ -169,6 +151,28 @@
         }
       ],
       "deadline": "2026-12-11T18:30:00.000Z"
+    },
+    {
+      "title": "Unimpactful Hackathon",
+      "url": "https://luma.com/m5rbtyjn",
+      "start": "2026-12-12T05:30:00.000Z",
+      "end": "2026-12-12T13:30:00.000Z",
+      "venue": "HSR Layout, Bengaluru, Karnataka, India",
+      "coordinates": [
+        12.912118099999999,
+        77.6445548
+      ],
+      "precision": "Published venue",
+      "organizer": "LocalHost, Hardeep Gambhir",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "We are hosting the Unimpactful Hackathon at the LocalHost Bangalore office. Agents got good enough that making silly, fun ideas is easier than it has ever been. Intelligence and building are basically solved. The only thing left is ideas, and we want yours. Bring something funny, cool, or visually ridiculous. No world-saving required. Bonus points if it makes us laugh out loud. Snacks, chaos, and a room full of agents doing your bidding. See you there.",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
     },
     {
       "title": "HackerRank Orchestrate: December Edition",
@@ -244,7 +248,7 @@
       "url": "https://unstop.com/hackathons/comminent-presents-hacker-town-bmsce-ieee-student-branch-1844747",
       "start": null,
       "end": "2026-12-13T10:30:00.000Z",
-      "deadline": "2026-12-09T18:29:00.000Z",
+      "deadline": "2026-12-10T18:29:00.000Z",
       "venue": "B.M.S. College of Engineering, Bull Temple Road, Basavanagudi, Bengaluru 560019, Bangalore",
       "coordinates": null,
       "precision": null,
@@ -382,28 +386,6 @@
       "registration": "open",
       "partners": null,
       "description": "Your Idea. Your Innovation. India's Future. What happens when curious minds, ambitious builders, creative thinkers and passionate problem solvers from across India come together with one common purpose — innovation? Welcome to Innovashtra 2027, a national-level, multi-domain hackathon designed to bring together students, working professionals, developers, designers, researchers, entrepreneurs and independent innovators to solve real-world challenges and build meaningful solutions. Innovashtra is more than a hackathon. It is a national innovatio",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": []
-    },
-    {
-      "title": "Paytm x AI House: 21-Day GenAI Internship Hackathon",
-      "url": "https://luma.com/HiringMela2026",
-      "start": "2027-02-20T06:30:00.000Z",
-      "end": "2027-02-20T14:30:00.000Z",
-      "venue": "LRDE Layout",
-      "coordinates": [
-        12.969717860054859,
-        77.69942711732087
-      ],
-      "precision": "Approximate area · address shared by organizer",
-      "organizer": "Deepak Chawla, Rakesh Kumar, AI House",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "Resumes are dead. Your Technical Signal is the only currency that matters. AI House and Paytm are bringing together India’s sharpest college builders, campus clubs, and developer communities for a 21-Day GenAI Internship Hackathon. This isn’t a standard career fair or passive webinar series it’s a proof-of-work sprint where internships and ecosystem rewards are earned by shipping real AI agents. How It Works: The 3-Step Protocol What Builders Unlock College Clubs & Communities Partner Track Are you running a college tech club, campus developer ",
       "team": null,
       "hiring": null,
       "jobLinks": [],
