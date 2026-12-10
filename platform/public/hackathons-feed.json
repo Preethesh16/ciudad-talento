@@ -1,41 +1,41 @@
 {
-  "updatedAt": "2026-12-09T12:01:04.854Z",
+  "updatedAt": "2026-12-10T14:52:19.563Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
-      "lastSuccess": "2026-12-09T12:01:04.854Z",
-      "eligible": 8,
+      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "lastSuccess": "2026-12-10T14:52:19.563Z",
+      "eligible": 7,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 25,
+      "deferredDetails": 14,
       "detailRequests": 24,
-      "candidates": 64
+      "candidates": 62
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
-      "lastSuccess": "2026-12-09T12:01:04.854Z",
+      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "lastSuccess": "2026-12-10T14:52:19.563Z",
       "eligible": 7,
       "pages": 11,
-      "scanned": 483
+      "scanned": 488
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
-      "lastSuccess": "2026-12-09T12:01:04.854Z",
+      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "lastSuccess": "2026-12-10T14:52:19.563Z",
       "eligible": 0,
       "pages": 4,
-      "scanned": 30
+      "scanned": 28
     },
     {
       "source": "Devpost",
       "ok": true,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
-      "lastSuccess": "2026-12-09T12:01:04.854Z",
+      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "lastSuccess": "2026-12-10T14:52:19.563Z",
       "eligible": 0,
       "pages": 2,
       "scanned": 1
@@ -43,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
-      "lastSuccess": "2026-12-09T12:01:04.854Z",
+      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "lastSuccess": "2026-12-10T14:52:19.563Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 61
@@ -52,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
-      "lastSuccess": "2026-12-09T12:01:04.854Z",
+      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "lastSuccess": "2026-12-10T14:52:19.563Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,16 +61,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
-      "lastSuccess": "2026-12-09T12:01:04.854Z",
+      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "lastSuccess": "2026-12-10T14:52:19.563Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1410
+      "scanned": 1409
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-09T12:01:04.854Z",
+      "checkedAt": "2026-12-10T14:52:19.563Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -80,28 +80,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Bangalore Hackathon: Beyond tool calling with MCP",
-      "url": "https://luma.com/bangalore-hackathon",
-      "start": "2026-12-10T04:30:00.000Z",
-      "end": "2026-12-10T14:30:00.000Z",
-      "venue": "Quad AI School of Technology and Business | Bengaluru, 27th Main Rd, beside RBIH, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
-      "coordinates": [
-        12.920202699999999,
-        77.65105270000001
-      ],
-      "precision": "Published venue",
-      "organizer": "Mohd Kafeel Khan, Abdullah Shahid, QUAD AI, KNOTiC",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "Bangalore Hackathon: Beyond tool calling with MCP Most agents can talk. The ones worth building can act. Come build one that does things. MCP Bangalore is a free, in-person, one-day hackathon in Bangalore for web developers and builders working with AI agents. Build something in a day and spend it with people who like building as much as you do. 📣 Thu 10 Dec 2026, 09:00 to 20:00, in person 🍕 Lunch, dinner, and drinks on us (no alcohol served) 💻 Bring your laptop, charger, and your own sample or demo data 🎟️ Limited seats, approval required.",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": []
-    },
     {
       "title": "AI Buildathon for Economic Growth | Growth Teams x SAFL",
       "url": "https://luma.com/uj0v0pm4",
@@ -135,7 +113,7 @@
         77.7008379
       ],
       "precision": "Published venue",
-      "organizer": "NERDCONF, Nebius Developer Community, Fetch.ai Innovation Lab, Deepak Chawla",
+      "organizer": "NERDCONF, Nebius Developer Community, Fetch.ai Innovation Lab, Deepak Chawla, AI House",
       "fee": "Free",
       "registration": "open",
       "partners": "Fetch.ai****, OpenAI, Lovable, Nebius, Linq****, Shelled AI****",
@@ -151,28 +129,6 @@
         }
       ],
       "deadline": "2026-12-11T18:30:00.000Z"
-    },
-    {
-      "title": "Unimpactful Hackathon",
-      "url": "https://luma.com/m5rbtyjn",
-      "start": "2026-12-12T05:30:00.000Z",
-      "end": "2026-12-12T13:30:00.000Z",
-      "venue": "HSR Layout, Bengaluru, Karnataka, India",
-      "coordinates": [
-        12.912118099999999,
-        77.6445548
-      ],
-      "precision": "Published venue",
-      "organizer": "LocalHost, Hardeep Gambhir",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "We are hosting the Unimpactful Hackathon at the LocalHost Bangalore office. Agents got good enough that making silly, fun ideas is easier than it has ever been. Intelligence and building are basically solved. The only thing left is ideas, and we want yours. Bring something funny, cool, or visually ridiculous. No world-saving required. Bonus points if it makes us laugh out loud. Snacks, chaos, and a room full of agents doing your bidding. See you there.",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": []
     },
     {
       "title": "HackerRank Orchestrate: December Edition",
@@ -219,6 +175,28 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Unstop",
+      "alsoListed": []
+    },
+    {
+      "title": "100x Ambition Hackathon",
+      "url": "https://luma.com/m5rbtyjn",
+      "start": "2026-12-13T05:30:00.000Z",
+      "end": "2026-12-13T15:30:00.000Z",
+      "venue": "4th Block",
+      "coordinates": [
+        12.936790765713393,
+        77.62892253143994
+      ],
+      "precision": "Approximate area · address shared by organizer",
+      "organizer": "LocalHost, Hardeep Gambhir",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "We are hosting the 100x Ambition Hackathon at the LocalHost Bangalore office. Agents got good enough that making silly, fun ideas is easier than it has ever been. And so are extremely ambitious ideas. Intelligence and building are basically solved. The only thing left is ideas, and we want to see how creative you can be. Criteria: We are working in two categories for this hackathon. Examples are given below for each category: Schedule: 11 AM on Sunday: Networking / Gathering time.12:00 PM: Hardeep gives a presentation on \"How to Come Up with th",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
       "alsoListed": []
     },
     {
