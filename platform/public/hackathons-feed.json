@@ -1,50 +1,50 @@
 {
-  "updatedAt": "2026-12-10T14:52:19.563Z",
+  "updatedAt": "2026-12-11T15:51:31.743Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
-      "lastSuccess": "2026-12-10T14:52:19.563Z",
-      "eligible": 7,
+      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "eligible": 6,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 14,
+      "deferredDetails": 2,
       "detailRequests": 24,
-      "candidates": 62
+      "candidates": 58
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
-      "lastSuccess": "2026-12-10T14:52:19.563Z",
-      "eligible": 7,
+      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "eligible": 6,
       "pages": 11,
-      "scanned": 488
+      "scanned": 485
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
-      "lastSuccess": "2026-12-10T14:52:19.563Z",
+      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "lastSuccess": "2026-12-11T15:51:31.743Z",
       "eligible": 0,
       "pages": 4,
-      "scanned": 28
+      "scanned": 29
     },
     {
       "source": "Devpost",
       "ok": true,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
-      "lastSuccess": "2026-12-10T14:52:19.563Z",
-      "eligible": 0,
+      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "eligible": 1,
       "pages": 2,
-      "scanned": 1
+      "scanned": 3
     },
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
-      "lastSuccess": "2026-12-10T14:52:19.563Z",
+      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "lastSuccess": "2026-12-11T15:51:31.743Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 61
@@ -52,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
-      "lastSuccess": "2026-12-10T14:52:19.563Z",
+      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "lastSuccess": "2026-12-11T15:51:31.743Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,16 +61,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
-      "lastSuccess": "2026-12-10T14:52:19.563Z",
+      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "lastSuccess": "2026-12-11T15:51:31.743Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1409
+      "scanned": 1410
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-10T14:52:19.563Z",
+      "checkedAt": "2026-12-11T15:51:31.743Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -80,6 +80,26 @@
     }
   ],
   "events": [
+    {
+      "title": "Merry Shipmas Bengaluru: Christmas AI Hackathon ",
+      "url": "https://unstop.com/hackathons/merry-shipmas-bengaluru-christmas-ai-hackathon-nerdconf-1820028",
+      "start": null,
+      "end": "2026-12-11T18:30:00.000Z",
+      "deadline": "2026-12-11T18:30:00.000Z",
+      "venue": "Bengaluru, Karnataka, India (venue to be confirmed), Bangalore",
+      "coordinates": null,
+      "precision": null,
+      "organizer": "NERDCONF",
+      "fee": "Free",
+      "team": "1–4",
+      "registration": "STARTED",
+      "description": "Merry Shipmas: The nerdiest Christmas AI hackathon, by NERDCONF. This is the Bengaluru edition: Saturday 12 December 2026, 10:00 to 18:00 IST, in person in Bengaluru (venue to be confirmed). The hackathon opens online on Friday 11 December, and you keep shipping online until Sunday 20 December. The challenge: build something with AI and get real people using it before Christmas. Find your first users in 7 days. Format * Fri 11 Dec: kickoff online, from anywhere. * Sat 12 Dec: in-person build day in Bengaluru. Meet other builders, mentors and pa",
+      "partners": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Unstop",
+      "alsoListed": []
+    },
     {
       "title": "AI Buildathon for Economic Growth | Growth Teams x SAFL",
       "url": "https://luma.com/uj0v0pm4",
@@ -93,7 +113,7 @@
       "precision": "Approximate area · address shared by organizer",
       "organizer": "Team SAFL",
       "fee": "Free",
-      "registration": "open",
+      "registration": "sold-out",
       "partners": null,
       "description": "Growth strategy research for a region can take practitioners months. What could you build in a week? A builder hackathon by Secure AI Futures Lab and Growth Teams. Pick a track:1. Track 1: Tools for economic development work, like a sector prioritisation tool for an Indian state.2. Track 2: Knowledge products, like an interactive explainer of India's labour market. The day (briefly):A short framing talk by Growth Teams, then building, and lunch together. We wrap up by 2 PM. Who should apply:Engineers curious about economic development, people i",
       "team": "1–4",
@@ -101,34 +121,6 @@
       "jobLinks": [],
       "source": "Luma",
       "alsoListed": []
-    },
-    {
-      "title": "Merry Shipmas · Bengaluru",
-      "url": "https://luma.com/t1bhjc0d",
-      "start": "2026-12-12T04:30:00.000Z",
-      "end": "2026-12-12T12:30:00.000Z",
-      "venue": "OJone Building, 72, Service Rd, LRDE Layout, Doddanekundi, Marathahalli, Bengaluru, Karnataka 560037, India",
-      "coordinates": [
-        12.9699531,
-        77.7008379
-      ],
-      "precision": "Published venue",
-      "organizer": "NERDCONF, Nebius Developer Community, Fetch.ai Innovation Lab, Deepak Chawla, AI House",
-      "fee": "Free",
-      "registration": "open",
-      "partners": "Fetch.ai****, OpenAI, Lovable, Nebius, Linq****, Shelled AI****",
-      "description": "MERRY SHIPMAS 🎄 The nerdiest Christmas hackathon. This is the Bengaluru edition. Saturday 12 December, 10:00 to 18:00, at AI House. Santa's evil twin hung something on your tree. It's a laptop. 🎁 ...what will you ship before Christmas? Find your first users in 7 days. Meet other builders, build something with AI, and get real people using it before the year ends. PRIZES 🏆 $1,500 in prizes 🥇 1st place: $1,000 in Nebius Token Factory credits 🥈 2nd place: $500 in Nebius Token Factory credits ⚡ Partner builder perks and starter credits (includ",
-      "team": "1–4",
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": [
-        {
-          "source": "Unstop",
-          "url": "https://unstop.com/hackathons/merry-shipmas-bengaluru-christmas-ai-hackathon-nerdconf-1820028"
-        }
-      ],
-      "deadline": "2026-12-11T18:30:00.000Z"
     },
     {
       "title": "HackerRank Orchestrate: December Edition",
@@ -141,7 +133,7 @@
         77.646216
       ],
       "precision": "Published venue",
-      "organizer": "Sanskruti Joshi",
+      "organizer": "Sanskruti Joshi, Shloka S, Pawan K",
       "fee": "Free",
       "registration": "open",
       "partners": null,
@@ -222,31 +214,11 @@
       "alsoListed": []
     },
     {
-      "title": "Comminent presents Hacker Town",
-      "url": "https://unstop.com/hackathons/comminent-presents-hacker-town-bmsce-ieee-student-branch-1844747",
-      "start": null,
-      "end": "2026-12-13T10:30:00.000Z",
-      "deadline": "2026-12-10T18:29:00.000Z",
-      "venue": "B.M.S. College of Engineering, Bull Temple Road, Basavanagudi, Bengaluru 560019, Bangalore",
-      "coordinates": null,
-      "precision": null,
-      "organizer": "BMSCE IEEE Student Branch",
-      "fee": "Free",
-      "team": "2–4",
-      "registration": "STARTED",
-      "description": "Comminent presents Hacker Town is a two-round hackathon at IEEE Week 2026, organised by the BMSCE IEEE Student Branch. Teams take on real problems from the world of smart-city devices: how they talk to each other, survive failures, protect data and act on it. Round 1 is an online idea submission. Shortlisted teams then build for 24 hours at BMS College of Engineering, Bengaluru, on 12–13 December 2026. Why participate * Real problems, not textbook ones. The problem statements are set by our industry partner, Comminent, and are built around how ",
-      "partners": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Unstop",
-      "alsoListed": []
-    },
-    {
       "title": "Build & Hired Sprint",
       "url": "https://unstop.com/hackathons/build-hired-sprint-workelate-1844651",
       "start": null,
       "end": "2026-12-18T18:30:00.000Z",
-      "deadline": "2026-12-18T18:30:00.000Z",
+      "deadline": "2026-12-11T18:30:00.000Z",
       "venue": "The Hub, Sy No 8 & 8/2, Ambalipura Village, Varthur Hobli, Sarjapur Main Road, Bengaluru, Karnataka 560103, Bangalore",
       "coordinates": null,
       "precision": null,
@@ -321,6 +293,25 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Unstop",
+      "alsoListed": []
+    },
+    {
+      "title": "Moss Inference Hackathon (Bengaluru Edition)",
+      "url": "https://moss-inference-hackathon-blb.devpost.com/",
+      "start": "2027-01-13T05:00:00.000Z",
+      "end": "2027-01-19T11:30:00.000Z",
+      "coordinates": null,
+      "precision": null,
+      "venue": "OJone Building, Bengaluru.  · Bengaluru, 72, Service Rd, LRDE Layout, Doddanekundi, Doddanekkundi, Bengaluru, Karnataka 560037, India",
+      "organizer": "Moss",
+      "fee": "Free",
+      "registration": "upcoming",
+      "partners": null,
+      "description": "About the challenge Agent Heist: Moss Inference Hackathon is a multi-city builder sprint across Indore, Pune and Bengaluru. Kickoff is 24 December 2026, online, and each city closes with its own offline finale. Bengaluru's finale is at AI House on 24 January 2027, 11:00 AM to 5:00 PM. The problem...",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Devpost",
       "alsoListed": []
     },
     {
