@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-11T15:51:31.743Z",
+  "updatedAt": "2026-12-12T15:07:01.004Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
-      "lastSuccess": "2026-12-11T15:51:31.743Z",
-      "eligible": 6,
+      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "lastSuccess": "2026-12-12T15:07:01.004Z",
+      "eligible": 5,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 2,
+      "deferredDetails": 18,
       "detailRequests": 24,
-      "candidates": 58
+      "candidates": 57
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
-      "lastSuccess": "2026-12-11T15:51:31.743Z",
-      "eligible": 6,
+      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "lastSuccess": "2026-12-12T15:07:01.004Z",
+      "eligible": 4,
       "pages": 11,
-      "scanned": 485
+      "scanned": 481
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
-      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "lastSuccess": "2026-12-12T15:07:01.004Z",
       "eligible": 0,
       "pages": 4,
       "scanned": 29
@@ -34,8 +34,8 @@
     {
       "source": "Devpost",
       "ok": true,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
-      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "lastSuccess": "2026-12-12T15:07:01.004Z",
       "eligible": 1,
       "pages": 2,
       "scanned": 3
@@ -43,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
-      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "lastSuccess": "2026-12-12T15:07:01.004Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 61
@@ -52,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
-      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "lastSuccess": "2026-12-12T15:07:01.004Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,8 +61,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
-      "lastSuccess": "2026-12-11T15:51:31.743Z",
+      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "lastSuccess": "2026-12-12T15:07:01.004Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1410
@@ -70,7 +70,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-11T15:51:31.743Z",
+      "checkedAt": "2026-12-12T15:07:01.004Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -80,48 +80,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Merry Shipmas Bengaluru: Christmas AI Hackathon ",
-      "url": "https://unstop.com/hackathons/merry-shipmas-bengaluru-christmas-ai-hackathon-nerdconf-1820028",
-      "start": null,
-      "end": "2026-12-11T18:30:00.000Z",
-      "deadline": "2026-12-11T18:30:00.000Z",
-      "venue": "Bengaluru, Karnataka, India (venue to be confirmed), Bangalore",
-      "coordinates": null,
-      "precision": null,
-      "organizer": "NERDCONF",
-      "fee": "Free",
-      "team": "1–4",
-      "registration": "STARTED",
-      "description": "Merry Shipmas: The nerdiest Christmas AI hackathon, by NERDCONF. This is the Bengaluru edition: Saturday 12 December 2026, 10:00 to 18:00 IST, in person in Bengaluru (venue to be confirmed). The hackathon opens online on Friday 11 December, and you keep shipping online until Sunday 20 December. The challenge: build something with AI and get real people using it before Christmas. Find your first users in 7 days. Format * Fri 11 Dec: kickoff online, from anywhere. * Sat 12 Dec: in-person build day in Bengaluru. Meet other builders, mentors and pa",
-      "partners": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Unstop",
-      "alsoListed": []
-    },
-    {
-      "title": "AI Buildathon for Economic Growth | Growth Teams x SAFL",
-      "url": "https://luma.com/uj0v0pm4",
-      "start": "2026-12-12T04:30:00.000Z",
-      "end": "2026-12-12T07:30:00.000Z",
-      "venue": "KHB Games Village",
-      "coordinates": [
-        12.945142359186915,
-        77.61816024296114
-      ],
-      "precision": "Approximate area · address shared by organizer",
-      "organizer": "Team SAFL",
-      "fee": "Free",
-      "registration": "sold-out",
-      "partners": null,
-      "description": "Growth strategy research for a region can take practitioners months. What could you build in a week? A builder hackathon by Secure AI Futures Lab and Growth Teams. Pick a track:1. Track 1: Tools for economic development work, like a sector prioritisation tool for an Indian state.2. Track 2: Knowledge products, like an interactive explainer of India's labour market. The day (briefly):A short framing talk by Growth Teams, then building, and lunch together. We wrap up by 2 PM. Who should apply:Engineers curious about economic development, people i",
-      "team": "1–4",
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": []
-    },
     {
       "title": "HackerRank Orchestrate: December Edition",
       "url": "https://luma.com/et79hqx3",
@@ -133,7 +91,7 @@
         77.646216
       ],
       "precision": "Published venue",
-      "organizer": "Sanskruti Joshi, Shloka S, Pawan K",
+      "organizer": "Sanskruti Joshi, Shloka S, Pawan K, Arvind Venugopal Nair",
       "fee": "Free",
       "registration": "open",
       "partners": null,
@@ -170,28 +128,6 @@
       "alsoListed": []
     },
     {
-      "title": "100x Ambition Hackathon",
-      "url": "https://luma.com/m5rbtyjn",
-      "start": "2026-12-13T05:30:00.000Z",
-      "end": "2026-12-13T15:30:00.000Z",
-      "venue": "4th Block",
-      "coordinates": [
-        12.936790765713393,
-        77.62892253143994
-      ],
-      "precision": "Approximate area · address shared by organizer",
-      "organizer": "LocalHost, Hardeep Gambhir",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "We are hosting the 100x Ambition Hackathon at the LocalHost Bangalore office. Agents got good enough that making silly, fun ideas is easier than it has ever been. And so are extremely ambitious ideas. Intelligence and building are basically solved. The only thing left is ideas, and we want to see how creative you can be. Criteria: We are working in two categories for this hackathon. Examples are given below for each category: Schedule: 11 AM on Sunday: Networking / Gathering time.12:00 PM: Hardeep gives a presentation on \"How to Come Up with th",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": []
-    },
-    {
       "title": "Design with AI by Pre6",
       "url": "https://luma.com/lfhfy9u8",
       "start": "2026-12-13T05:30:00.000Z",
@@ -214,26 +150,6 @@
       "alsoListed": []
     },
     {
-      "title": "Build & Hired Sprint",
-      "url": "https://unstop.com/hackathons/build-hired-sprint-workelate-1844651",
-      "start": null,
-      "end": "2026-12-18T18:30:00.000Z",
-      "deadline": "2026-12-11T18:30:00.000Z",
-      "venue": "The Hub, Sy No 8 & 8/2, Ambalipura Village, Varthur Hobli, Sarjapur Main Road, Bengaluru, Karnataka 560103, Bangalore",
-      "coordinates": null,
-      "precision": null,
-      "organizer": "Workelate",
-      "fee": "Free",
-      "team": "1",
-      "registration": "STARTED",
-      "description": "About the Event WorkElate, in collaboration with Paytm as the venue partner, presents Build & Hired Sprint 2.0, a one-day, in-person developer hiring hackathon designed for experienced software professionals. The event brings together 30–40 selected developers with 1–5 years of professional experience for an intensive 10-hour building sprint. Participants will work on a fresh problem statement, develop practical solutions, demonstrate their implementations and interact with an evaluation jury. Hosted at the Paytm office in Bengaluru, this event",
-      "partners": "WorkElate, in collaboration with Paytm as the venue partner, presents Build & Hired Sprint 2.0, a one-day, in-person developer hiring hackathon designed for experienced software professionals.",
-      "hiring": "WorkElate, in collaboration with Paytm as the venue partner, presents Build & Hired Sprint 2.0, a one-day, in-person developer hiring hackathon designed for experienced software professionals.",
-      "jobLinks": [],
-      "source": "Unstop",
-      "alsoListed": []
-    },
-    {
       "title": "Gemini 4 Build Day",
       "url": "https://luma.com/78lctti2",
       "start": "2026-12-19T05:30:00.000Z",
@@ -246,7 +162,7 @@
       "precision": "Published venue",
       "organizer": "Abhishek, Khyati Mehra, QUAD AI",
       "fee": "Free",
-      "registration": "open",
+      "registration": "sold-out",
       "partners": null,
       "description": "Go from an AI idea to a live, deployed AI agent in just 3.5 hours! Most developers have explored AI tools. But how many have actually built an AI agent and deployed it live? Join OSCode × Google for Developers at Quad AI, Bengaluru, for Gemini 4 Build Day - a hands-on buildathon bringing together developers, AI builders, and tech enthusiasts to explore Google's latest AI capabilities and build real-world AI agents using Gemini 4, Agent Development Kit (ADK) and Google Cloud. Learn from Google Developer Experts, build alongside fellow developers",
       "team": null,
@@ -273,6 +189,28 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Unstop",
+      "alsoListed": []
+    },
+    {
+      "title": "100x Ambition Hackathon",
+      "url": "https://luma.com/m5rbtyjn",
+      "start": "2026-12-20T05:30:00.000Z",
+      "end": "2026-12-20T15:30:00.000Z",
+      "venue": "4th Block",
+      "coordinates": [
+        12.936790765713393,
+        77.62892253143994
+      ],
+      "precision": "Approximate area · address shared by organizer",
+      "organizer": "LocalHost, Hardeep Gambhir",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "We are hosting the 100x Ambition Hackathon at the LocalHost Bangalore office. Agents got good enough that making silly, fun ideas is easier than it has ever been. And so are extremely ambitious ideas. Intelligence and building are basically solved. The only thing left is ideas, and we want to see how creative you can be. Criteria: We are working in two categories for this hackathon. Examples are given below for each category: Schedule: 11 AM on Sunday: Networking / Gathering time.12:00 PM: Hardeep gives a presentation on \"How to Come Up with th",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
       "alsoListed": []
     },
     {
