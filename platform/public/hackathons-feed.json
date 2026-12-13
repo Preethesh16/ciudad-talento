@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-12T15:07:01.004Z",
+  "updatedAt": "2026-12-13T13:55:51.978Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
-      "lastSuccess": "2026-12-12T15:07:01.004Z",
-      "eligible": 5,
+      "checkedAt": "2026-12-13T13:55:51.978Z",
+      "lastSuccess": "2026-12-13T13:55:51.978Z",
+      "eligible": 3,
       "pages": 2,
-      "scanned": 75,
-      "deferredDetails": 18,
+      "scanned": 72,
+      "deferredDetails": 7,
       "detailRequests": 24,
       "candidates": 57
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
-      "lastSuccess": "2026-12-12T15:07:01.004Z",
-      "eligible": 4,
+      "checkedAt": "2026-12-13T13:55:51.978Z",
+      "lastSuccess": "2026-12-13T13:55:51.978Z",
+      "eligible": 3,
       "pages": 11,
-      "scanned": 481
+      "scanned": 479
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
-      "lastSuccess": "2026-12-12T15:07:01.004Z",
+      "checkedAt": "2026-12-13T13:55:51.978Z",
+      "lastSuccess": "2026-12-13T13:55:51.978Z",
       "eligible": 0,
       "pages": 4,
       "scanned": 29
@@ -34,8 +34,8 @@
     {
       "source": "Devpost",
       "ok": true,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
-      "lastSuccess": "2026-12-12T15:07:01.004Z",
+      "checkedAt": "2026-12-13T13:55:51.978Z",
+      "lastSuccess": "2026-12-13T13:55:51.978Z",
       "eligible": 1,
       "pages": 2,
       "scanned": 3
@@ -43,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
-      "lastSuccess": "2026-12-12T15:07:01.004Z",
+      "checkedAt": "2026-12-13T13:55:51.978Z",
+      "lastSuccess": "2026-12-13T13:55:51.978Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 61
@@ -52,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
-      "lastSuccess": "2026-12-12T15:07:01.004Z",
+      "checkedAt": "2026-12-13T13:55:51.978Z",
+      "lastSuccess": "2026-12-13T13:55:51.978Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,16 +61,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
-      "lastSuccess": "2026-12-12T15:07:01.004Z",
+      "checkedAt": "2026-12-13T13:55:51.978Z",
+      "lastSuccess": "2026-12-13T13:55:51.978Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1410
+      "scanned": 1412
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-12T15:07:01.004Z",
+      "checkedAt": "2026-12-13T13:55:51.978Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -81,72 +81,21 @@
   ],
   "events": [
     {
-      "title": "HackerRank Orchestrate: December Edition",
-      "url": "https://luma.com/et79hqx3",
-      "start": "2026-12-12T12:00:00.000Z",
-      "end": "2026-12-13T12:30:00.000Z",
-      "venue": "Aveda Meta Building, 6th Floor, No.82, 185 PID, 105/8/1, Old Madras Rd, Binna Mangala, New Thippasandra, Bengaluru, Karnataka 560038, India",
-      "coordinates": [
-        12.986013199999999,
-        77.646216
-      ],
-      "precision": "Published venue",
-      "organizer": "Sanskruti Joshi, Shloka S, Pawan K, Arvind Venugopal Nair",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "Join us at HackerRank Orchestrate, a hackathon where developers from around the world build AI agents to solve an open-ended engineering problem. For the December edition, we're also opening up a few seats at the HackerRank office in Bangalore. If you're based in Bangalore, come spend the evening building alongside fellow developers and the team behind Orchestrate. Joining us in person is simply another way to experience it, and attending will not affect your score or evaluation in any way.Register for Orchestrate here:https://www.hackerrank.co",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": [
-        {
-          "source": "Eventopia",
-          "url": "https://eventopia.in/event/hackerrank-orchestrate-december-2026-2026-12-12-ch8"
-        }
-      ]
-    },
-    {
-      "title": "StarForge : 24-Hour National Level Hackathon",
-      "url": "https://unstop.com/hackathons/starforge-24-hour-hackathon-bms-institute-of-technology-and-management-bmsitm-bangalore-1773675",
-      "start": null,
-      "end": "2026-12-13T04:30:00.000Z",
-      "deadline": "2026-11-27T18:29:00.000Z",
-      "venue": "BMS Institute of Technology and Management, Bangalore",
+      "title": "HackerRank Orchestrate December 2026",
+      "url": "https://eventopia.in/event/hackerrank-orchestrate-december-2026-2026-12-12-ch8",
+      "start": "2026-12-11T18:30:00.000Z",
+      "end": "2026-12-13T18:29:59.000Z",
       "coordinates": null,
       "precision": null,
-      "organizer": "BMS Institute of Technology and Management (BMSITM), Bangalore",
+      "venue": "HackerRank Bangalore office",
+      "organizer": null,
       "fee": "Free",
-      "team": "3–4",
-      "registration": "Closed",
-      "description": "About STARFORGE: 24-Hour National Level Hackathon Welcome to STARFORGE, an intensive, high-octane 24-hour space related hackathon designed to push the boundaries of technical innovation, engineering, and problem-solving. Whether you are a software architect or a hardware enthusiast, STARFORGE provides the ultimate launchpad to forge your ideas into reality. The hackathon features challenges split across two tracks: * Software Track * Hardware Track PROBLEM STATEMENTS Explore the official problem statements for STARFORGE here: [Click Here to Vie",
       "partners": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Unstop",
-      "alsoListed": []
-    },
-    {
-      "title": "Design with AI by Pre6",
-      "url": "https://luma.com/lfhfy9u8",
-      "start": "2026-12-13T05:30:00.000Z",
-      "end": "2026-12-13T12:30:00.000Z",
-      "venue": "Pre6 (India HQ), UrbanVault 65, GF 316, 11th Main Rd, Sector 6, HSR Layout, Bengaluru, Karnataka 560102, India",
-      "coordinates": [
-        12.913160099999999,
-        77.63633
-      ],
-      "precision": "Published venue",
-      "organizer": "Sankalp Chauhan",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "Bring your design instincts and a little competitive energy to Design with AI by Pre6! Join Sankalp Chauhan on November 29 at Pre6’s India HQ in HSR Layout, Bengaluru, for an AI-design hackathon that puts your creativity to work. You’ll get a hands-on challenge on the spot, then use AI to explore ideas, make design decisions, and come up with a solution. It’s your chance to show what you can do when a fresh brief meets your design skills, with AI in the mix. Ready to give it a shot? Come curious and up for a challenge. More details are on the w",
+      "description": "A 24-hour hackathon to design, build, and ship an AI agent. Participants will receive a real-world problem via email, build a solution using their preferred tools, and then face a 30-minute AI judge interview to defend their architecture and decisions. The event offers cash prizes, opportunities with leading tech companies, and HackerRank exclusive merchandise.",
       "team": null,
       "hiring": null,
       "jobLinks": [],
-      "source": "Luma",
+      "source": "Eventopia",
       "alsoListed": []
     },
     {
