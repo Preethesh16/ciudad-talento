@@ -1,58 +1,60 @@
 {
-  "updatedAt": "2026-12-14T14:56:58.723Z",
+  "updatedAt": "2026-12-15T19:51:53.107Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
-      "lastSuccess": "2026-12-14T14:56:58.723Z",
-      "eligible": 4,
+      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "lastSuccess": "2026-12-15T19:51:53.107Z",
+      "eligible": 3,
       "pages": 2,
-      "scanned": 72,
-      "detailRequests": 18,
-      "candidates": 57
+      "scanned": 73,
+      "deferredDetails": 5,
+      "detailRequests": 24,
+      "candidates": 56
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
-      "lastSuccess": "2026-12-14T14:56:58.723Z",
+      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "lastSuccess": "2026-12-15T19:51:53.107Z",
       "eligible": 3,
       "pages": 11,
-      "scanned": 480
+      "scanned": 500
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
-      "lastSuccess": "2026-12-14T14:56:58.723Z",
+      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "lastSuccess": "2026-12-15T19:51:53.107Z",
       "eligible": 0,
       "pages": 4,
-      "scanned": 29
+      "scanned": 30
     },
     {
       "source": "Devpost",
-      "ok": true,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
+      "ok": false,
+      "checkedAt": "2026-12-15T19:51:53.107Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
-      "scanned": 3
+      "scanned": 3,
+      "detail": "moss-inference-hackathon-blb.devpost.com HTTP 403"
     },
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
-      "lastSuccess": "2026-12-14T14:56:58.723Z",
+      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "lastSuccess": "2026-12-15T19:51:53.107Z",
       "eligible": 0,
       "pages": 1,
-      "scanned": 61
+      "scanned": 63
     },
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
-      "lastSuccess": "2026-12-14T14:56:58.723Z",
+      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "lastSuccess": "2026-12-15T19:51:53.107Z",
       "eligible": 1,
       "pages": 11,
       "scanned": 10
@@ -60,16 +62,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
-      "lastSuccess": "2026-12-14T14:56:58.723Z",
+      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "lastSuccess": "2026-12-15T19:51:53.107Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1413
+      "scanned": 1416
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-14T14:56:58.723Z",
+      "checkedAt": "2026-12-15T19:51:53.107Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -141,28 +143,6 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Unstop",
-      "alsoListed": []
-    },
-    {
-      "title": "100x Ambition Hackathon",
-      "url": "https://luma.com/m5rbtyjn",
-      "start": "2026-12-20T05:30:00.000Z",
-      "end": "2026-12-20T15:30:00.000Z",
-      "venue": "4th Block",
-      "coordinates": [
-        12.936790765713393,
-        77.62892253143994
-      ],
-      "precision": "Approximate area · address shared by organizer",
-      "organizer": "LocalHost, Hardeep Gambhir",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "We are hosting the 100x Ambition Hackathon at the LocalHost Bangalore office. Agents got good enough that making silly, fun ideas is easier than it has ever been. And so are extremely ambitious ideas. Intelligence and building are basically solved. The only thing left is ideas, and we want to see how creative you can be. Criteria: We are working in two categories for this hackathon. Examples are given below for each category: Schedule: 11 AM on Sunday: Networking / Gathering time.12:00 PM: Hardeep gives a presentation on \"How to Come Up with th",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
       "alsoListed": []
     },
     {
