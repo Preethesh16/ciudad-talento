@@ -1,40 +1,39 @@
 {
-  "updatedAt": "2026-12-15T19:51:53.107Z",
+  "updatedAt": "2026-12-16T11:56:41.965Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
-      "lastSuccess": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "lastSuccess": "2026-12-16T11:56:41.965Z",
       "eligible": 3,
       "pages": 2,
-      "scanned": 73,
-      "deferredDetails": 5,
-      "detailRequests": 24,
-      "candidates": 56
+      "scanned": 74,
+      "detailRequests": 10,
+      "candidates": 57
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
-      "lastSuccess": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "lastSuccess": "2026-12-16T11:56:41.965Z",
       "eligible": 3,
       "pages": 11,
-      "scanned": 500
+      "scanned": 510
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
-      "lastSuccess": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "lastSuccess": "2026-12-16T11:56:41.965Z",
       "eligible": 0,
       "pages": 4,
-      "scanned": 30
+      "scanned": 31
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -44,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
-      "lastSuccess": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "lastSuccess": "2026-12-16T11:56:41.965Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
-      "lastSuccess": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "lastSuccess": "2026-12-16T11:56:41.965Z",
       "eligible": 1,
       "pages": 11,
       "scanned": 10
@@ -62,8 +61,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
-      "lastSuccess": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "lastSuccess": "2026-12-16T11:56:41.965Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1416
@@ -71,7 +70,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-15T19:51:53.107Z",
+      "checkedAt": "2026-12-16T11:56:41.965Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
