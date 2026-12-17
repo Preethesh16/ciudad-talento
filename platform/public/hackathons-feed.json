@@ -1,31 +1,31 @@
 {
-  "updatedAt": "2026-12-16T11:56:41.965Z",
+  "updatedAt": "2026-12-17T06:40:05.085Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
-      "lastSuccess": "2026-12-16T11:56:41.965Z",
-      "eligible": 3,
+      "checkedAt": "2026-12-17T06:40:05.085Z",
+      "lastSuccess": "2026-12-17T06:40:05.085Z",
+      "eligible": 5,
       "pages": 2,
-      "scanned": 74,
-      "detailRequests": 10,
-      "candidates": 57
+      "scanned": 75,
+      "detailRequests": 22,
+      "candidates": 56
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
-      "lastSuccess": "2026-12-16T11:56:41.965Z",
+      "checkedAt": "2026-12-17T06:40:05.085Z",
+      "lastSuccess": "2026-12-17T06:40:05.085Z",
       "eligible": 3,
       "pages": 11,
-      "scanned": 510
+      "scanned": 517
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
-      "lastSuccess": "2026-12-16T11:56:41.965Z",
+      "checkedAt": "2026-12-17T06:40:05.085Z",
+      "lastSuccess": "2026-12-17T06:40:05.085Z",
       "eligible": 0,
       "pages": 4,
       "scanned": 31
@@ -33,7 +33,7 @@
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "checkedAt": "2026-12-17T06:40:05.085Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -43,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
-      "lastSuccess": "2026-12-16T11:56:41.965Z",
+      "checkedAt": "2026-12-17T06:40:05.085Z",
+      "lastSuccess": "2026-12-17T06:40:05.085Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -52,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
-      "lastSuccess": "2026-12-16T11:56:41.965Z",
+      "checkedAt": "2026-12-17T06:40:05.085Z",
+      "lastSuccess": "2026-12-17T06:40:05.085Z",
       "eligible": 1,
       "pages": 11,
       "scanned": 10
@@ -61,16 +61,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
-      "lastSuccess": "2026-12-16T11:56:41.965Z",
+      "checkedAt": "2026-12-17T06:40:05.085Z",
+      "lastSuccess": "2026-12-17T06:40:05.085Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1416
+      "scanned": 1418
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-16T11:56:41.965Z",
+      "checkedAt": "2026-12-17T06:40:05.085Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -80,6 +80,28 @@
     }
   ],
   "events": [
+    {
+      "title": "Voice Agent Hackathon",
+      "url": "https://luma.com/4kdbd79k",
+      "start": "2026-12-17T07:30:00.000Z",
+      "end": "2026-12-17T13:00:00.000Z",
+      "venue": "Roastea - Curated Coffee And Tea Artisans, 612/3, 80 Feet Rd, next to Akshaya Motors Mercedes Benz Showroom, 4th Block, Koramangala, Bengaluru, Karnataka 560034, India",
+      "coordinates": [
+        12.935825500000002,
+        77.62819259999999
+      ],
+      "precision": "Published venue",
+      "organizer": "Daksh, Rod Rivera, Rasa, Souvik Ghosh",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "Build a working voice agent from scratch in one evening, then put it on the phone with simulated callers who interrupt, ramble and get cross, and see if it holds up. Food and prizes provided. You don't need to write code. Who it's for You design your own conversational experiences: you're a conversation designer, CX product lead, or the person who knows how your agent should behave. No coding needed. What you'll do Bring your laptops so you start building straight away.",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
     {
       "title": "ContextCon Build: Bengaluru",
       "url": "https://luma.com/6va240ih",
@@ -142,6 +164,28 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Unstop",
+      "alsoListed": []
+    },
+    {
+      "title": "100x Ambition Hackathon",
+      "url": "https://luma.com/m5rbtyjn",
+      "start": "2026-12-20T05:30:00.000Z",
+      "end": "2026-12-20T15:30:00.000Z",
+      "venue": "4th Block",
+      "coordinates": [
+        12.936790765713393,
+        77.62892253143994
+      ],
+      "precision": "Approximate area · address shared by organizer",
+      "organizer": "LocalHost, Hardeep Gambhir",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "We are hosting the 100x Ambition Hackathon at the LocalHost Bangalore office.Organized by LocalHost x Dhandha School x ProjectX (YCP26) Agents got good enough that making silly, fun ideas is easier than it has ever been. And so are extremely ambitious ideas. Intelligence and building are basically solved. The only thing left is ideas, and we want to see how creative you can be. Criteria: We are working in two categories for this hackathon. Examples are given below for each category: Schedule: 11 AM on Sunday: Networking / Gathering time.12:00 P",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
       "alsoListed": []
     },
     {
