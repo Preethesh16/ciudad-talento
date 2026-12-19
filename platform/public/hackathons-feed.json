@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-18T05:56:33.938Z",
+  "updatedAt": "2026-12-19T05:45:30.014Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
-      "lastSuccess": "2026-12-18T05:56:33.938Z",
-      "eligible": 5,
+      "checkedAt": "2026-12-19T05:45:30.014Z",
+      "lastSuccess": "2026-12-19T05:45:30.014Z",
+      "eligible": 6,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 1,
+      "deferredDetails": 4,
       "detailRequests": 24,
-      "candidates": 57
+      "candidates": 58
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
-      "lastSuccess": "2026-12-18T05:56:33.938Z",
+      "checkedAt": "2026-12-19T05:45:30.014Z",
+      "lastSuccess": "2026-12-19T05:45:30.014Z",
       "eligible": 3,
-      "pages": 11,
-      "scanned": 519
+      "pages": 12,
+      "scanned": 526
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
-      "lastSuccess": "2026-12-18T05:56:33.938Z",
+      "checkedAt": "2026-12-19T05:45:30.014Z",
+      "lastSuccess": "2026-12-19T05:45:30.014Z",
       "eligible": 0,
       "pages": 4,
-      "scanned": 33
+      "scanned": 35
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
+      "checkedAt": "2026-12-19T05:45:30.014Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -44,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
-      "lastSuccess": "2026-12-18T05:56:33.938Z",
+      "checkedAt": "2026-12-19T05:45:30.014Z",
+      "lastSuccess": "2026-12-19T05:45:30.014Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
-      "lastSuccess": "2026-12-18T05:56:33.938Z",
+      "checkedAt": "2026-12-19T05:45:30.014Z",
+      "lastSuccess": "2026-12-19T05:45:30.014Z",
       "eligible": 1,
       "pages": 11,
       "scanned": 10
@@ -62,8 +62,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
-      "lastSuccess": "2026-12-18T05:56:33.938Z",
+      "checkedAt": "2026-12-19T05:45:30.014Z",
+      "lastSuccess": "2026-12-19T05:45:30.014Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1416
@@ -71,7 +71,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-18T05:56:33.938Z",
+      "checkedAt": "2026-12-19T05:45:30.014Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -185,6 +185,28 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Unstop",
+      "alsoListed": []
+    },
+    {
+      "title": "World Models Overnight Hackathon",
+      "url": "https://luma.com/2y5hhotz",
+      "start": "2027-01-09T06:30:00.000Z",
+      "end": "2027-01-10T09:30:00.000Z",
+      "venue": "Sherlock.sh India HQ, 2628, 27th Main Rd, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+      "coordinates": [
+        12.915126700000002,
+        77.65161909999999
+      ],
+      "precision": "Published venue",
+      "organizer": "Abhishek Kaushik",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "Most AI hackathons are about building applications on top of models. This one is about training the models themselves. We're bringing together AI researchers and ML engineers in Bangalore to train, fine-tune and experiment with V-JEPA - exploring how machines learn representations of the visual world. 🌙 This is an overnight hackathon! Food, snacks and refreshments will be served, with couches to crash on and dedicated nap rooms available. Feel free to stay overnight, experiment, collaborate and hack at your own pace. Research tracks: The goal ",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
       "alsoListed": []
     },
     {
