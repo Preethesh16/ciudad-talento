@@ -1,40 +1,39 @@
 {
-  "updatedAt": "2026-12-20T05:41:15.826Z",
+  "updatedAt": "2026-12-21T06:23:08.279Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
-      "lastSuccess": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "lastSuccess": "2026-12-21T06:23:08.279Z",
       "eligible": 4,
       "pages": 2,
-      "scanned": 72,
-      "deferredDetails": 1,
-      "detailRequests": 24,
-      "candidates": 53
+      "scanned": 69,
+      "detailRequests": 21,
+      "candidates": 50
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
-      "lastSuccess": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "lastSuccess": "2026-12-21T06:23:08.279Z",
       "eligible": 2,
       "pages": 11,
-      "scanned": 522
+      "scanned": 515
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
-      "lastSuccess": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "lastSuccess": "2026-12-21T06:23:08.279Z",
       "eligible": 0,
       "pages": 4,
-      "scanned": 34
+      "scanned": 35
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -44,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
-      "lastSuccess": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "lastSuccess": "2026-12-21T06:23:08.279Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
-      "lastSuccess": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "lastSuccess": "2026-12-21T06:23:08.279Z",
       "eligible": 1,
       "pages": 11,
       "scanned": 10
@@ -62,8 +61,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
-      "lastSuccess": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "lastSuccess": "2026-12-21T06:23:08.279Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1416
@@ -71,7 +70,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-20T05:41:15.826Z",
+      "checkedAt": "2026-12-21T06:23:08.279Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -82,21 +81,21 @@
   ],
   "events": [
     {
-      "title": "100x Ambition Hackathon",
-      "url": "https://luma.com/m5rbtyjn",
-      "start": "2026-12-20T05:30:00.000Z",
-      "end": "2026-12-20T15:30:00.000Z",
-      "venue": "4th Block",
+      "title": "Studio Session — Let's Build Together",
+      "url": "https://luma.com/rokhn9t0",
+      "start": "2026-12-22T11:30:00.000Z",
+      "end": "2026-12-22T12:00:00.000Z",
+      "venue": "REVA University, Rukmini Knowledge Park, Yelahanka Yelahanka, Kattigenahalli, Bengaluru, Karnataka 560064, India",
       "coordinates": [
-        12.936790765713393,
-        77.62892253143994
+        13.117272199999999,
+        77.6344984
       ],
-      "precision": "Approximate area · address shared by organizer",
-      "organizer": "LocalHost, Hardeep Gambhir, Khushal Davesar, Vibhanshu Golia, Saikrishna Devendiran",
+      "precision": "Published venue",
+      "organizer": "Somesh.S.Talligeri, Sanjay S",
       "fee": "Free",
-      "registration": "sold-out",
+      "registration": "open",
       "partners": null,
-      "description": "We are hosting the 100x Ambition Hackathon at the LocalHost Bangalore office.[due to excess demand, we'll be accepting people to come virtually as well]Organized by LocalHost x Dhandha School x ProjectX (YCP26) Agents got good enough that making silly, fun ideas is easier than it has ever been. And so are extremely ambitious ideas. Intelligence and building are basically solved. The only thing left is ideas, and we want to see how creative you can be. Criteria: We are working in two categories for this hackathon. Examples are given below for ea",
+      "description": "Bring an idea. Make progress. Meet fellow builders. Join us for our studio session hosted by the OpenAI Student Collective at REVA University! Whether you're building a startup, working on a personal project, preparing for a hackathon, or simply exploring AI, this is your space to experiment, collaborate and get unstuck using ChatGPT and Codex. What to expect: No lectures, no fixed assignments. Just 30 minutes of creativity, collaboration and building together. Who can join? All REVA University students. Beginners are welcome! Come curious. Lea",
       "team": null,
       "hiring": null,
       "jobLinks": [],
