@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-21T06:23:08.279Z",
+  "updatedAt": "2026-12-22T07:04:36.469Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
-      "lastSuccess": "2026-12-21T06:23:08.279Z",
-      "eligible": 4,
+      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "eligible": 5,
       "pages": 2,
-      "scanned": 69,
-      "detailRequests": 21,
-      "candidates": 50
+      "scanned": 72,
+      "detailRequests": 20,
+      "candidates": 51
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
-      "lastSuccess": "2026-12-21T06:23:08.279Z",
+      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "lastSuccess": "2026-12-22T07:04:36.469Z",
       "eligible": 2,
-      "pages": 11,
-      "scanned": 515
+      "pages": 12,
+      "scanned": 528
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
-      "lastSuccess": "2026-12-21T06:23:08.279Z",
+      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "lastSuccess": "2026-12-22T07:04:36.469Z",
       "eligible": 0,
       "pages": 4,
-      "scanned": 35
+      "scanned": 36
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "checkedAt": "2026-12-22T07:04:36.469Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -43,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
-      "lastSuccess": "2026-12-21T06:23:08.279Z",
+      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "lastSuccess": "2026-12-22T07:04:36.469Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -52,25 +52,25 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
-      "lastSuccess": "2026-12-21T06:23:08.279Z",
-      "eligible": 1,
+      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "eligible": 2,
       "pages": 11,
       "scanned": 10
     },
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
-      "lastSuccess": "2026-12-21T06:23:08.279Z",
+      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "lastSuccess": "2026-12-22T07:04:36.469Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1416
+      "scanned": 1417
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-21T06:23:08.279Z",
+      "checkedAt": "2026-12-22T07:04:36.469Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -164,6 +164,28 @@
       "alsoListed": []
     },
     {
+      "title": "Builders & Brews: Hack Edition Bangalore",
+      "url": "https://luma.com/builders-5jr3",
+      "start": "2027-01-30T04:30:00.000Z",
+      "end": "2027-01-30T09:30:00.000Z",
+      "venue": "HSR Layout, Bengaluru, Karnataka, India",
+      "coordinates": [
+        12.912118099999999,
+        77.6445548
+      ],
+      "precision": "Published venue",
+      "organizer": "Tavily Events, Abhishek Singh, Nandinee",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "Builders & Brews is coming to Bangalore! Join Nebius and Tavily for a hands-on build day with coffee, team matching, technical support, and time to work on an AI project. Bring an idea, a project in progress, or just your curiosity. All experience levels are welcome. This event is part of a global tour alongside the Nebius AI Builder Hackathon on Devpost. Builders worldwide can compete for $50,000 in cash prizes plus Best Use awards from NVIDIA, Tavily and Composio. The hackathon is online, and you can submit from anywhere by March 11, 2027. Jo",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
       "title": "Inceptrix 3.0",
       "url": "https://unstop.com/hackathons/inceptrix-30-faculty-of-engineering-and-technology-jain-deemed-to-be-university-1794479",
       "start": "2027-02-18T18:30:00.000Z",
@@ -230,6 +252,24 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Luma",
+      "alsoListed": []
+    },
+    {
+      "title": "STEP HackSprint 2027 | 24-hour Hackathon + Gameathon | Rs 1.5 Lakh Prizes",
+      "url": "https://eventopia.in/event/step-hacksprint-2027-24-hour-hackathon-gameathon-rs-1-5-lakh-prizes-2027-03-19-6ik",
+      "start": "2027-03-18T18:30:00.000Z",
+      "end": "2027-03-20T18:29:59.000Z",
+      "coordinates": null,
+      "precision": null,
+      "venue": "J S S Academy of Technical Education, BANGALORE",
+      "organizer": null,
+      "fee": "400 INR",
+      "partners": null,
+      "description": "STEP HackSprint 2027 is a Pragyan 2027 event at JSSATEB-STEP, Bengaluru. Build for 24 hours in the Hackathon (Rs 1 Lakh) or play in the Gameathon (Rs 50,000). Total prize pool: Rs 1.5 Lakh. Round 1 is online: your idea plus proof you can build it. The top 200 teams pitch in Round 2, online or on site. The top 80 finalists build for 24 hours at JSSATEB-STEP, Bengaluru on 19-20 March 2027. The Gameathon is played on site during these two days. Open to students and working professionals. Teams of 1 to 4, solo allowed. Fee: Rs 600 per Hackathon tea",
+      "team": "1–4",
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Eventopia",
       "alsoListed": []
     }
   ]
