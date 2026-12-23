@@ -1,39 +1,40 @@
 {
-  "updatedAt": "2026-12-22T07:04:36.469Z",
+  "updatedAt": "2026-12-23T06:35:09.962Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
-      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "lastSuccess": "2026-12-23T06:35:09.962Z",
       "eligible": 5,
       "pages": 2,
-      "scanned": 72,
-      "detailRequests": 20,
-      "candidates": 51
+      "scanned": 75,
+      "deferredDetails": 4,
+      "detailRequests": 24,
+      "candidates": 55
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
-      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "lastSuccess": "2026-12-23T06:35:09.962Z",
       "eligible": 2,
       "pages": 12,
-      "scanned": 528
+      "scanned": 531
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
-      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "lastSuccess": "2026-12-23T06:35:09.962Z",
       "eligible": 0,
-      "pages": 4,
-      "scanned": 36
+      "pages": 5,
+      "scanned": 39
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -43,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
-      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "lastSuccess": "2026-12-23T06:35:09.962Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -52,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
-      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "lastSuccess": "2026-12-23T06:35:09.962Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,16 +62,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
-      "lastSuccess": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "lastSuccess": "2026-12-23T06:35:09.962Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1417
+      "scanned": 1418
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-22T07:04:36.469Z",
+      "checkedAt": "2026-12-23T06:35:09.962Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -80,28 +81,6 @@
     }
   ],
   "events": [
-    {
-      "title": "Studio Session — Let's Build Together",
-      "url": "https://luma.com/rokhn9t0",
-      "start": "2026-12-22T11:30:00.000Z",
-      "end": "2026-12-22T12:00:00.000Z",
-      "venue": "REVA University, Rukmini Knowledge Park, Yelahanka Yelahanka, Kattigenahalli, Bengaluru, Karnataka 560064, India",
-      "coordinates": [
-        13.117272199999999,
-        77.6344984
-      ],
-      "precision": "Published venue",
-      "organizer": "Somesh.S.Talligeri, Sanjay S",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "Bring an idea. Make progress. Meet fellow builders. Join us for our studio session hosted by the OpenAI Student Collective at REVA University! Whether you're building a startup, working on a personal project, preparing for a hackathon, or simply exploring AI, this is your space to experiment, collaborate and get unstuck using ChatGPT and Codex. What to expect: No lectures, no fixed assignments. Just 30 minutes of creativity, collaboration and building together. Who can join? All REVA University students. Beginners are welcome! Come curious. Lea",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": []
-    },
     {
       "title": "BIOFORGE 2026 – Interdisciplinary Healthcare Innovation Hackathon",
       "url": "https://unstop.com/hackathons/bioforge-2026-interdisciplinary-healthcare-innovation-hackathon-dayananda-sagar-college-of-engineering-dsce-b-1819682",
@@ -123,6 +102,28 @@
       "alsoListed": []
     },
     {
+      "title": "Bruno Product Hackathon - 2027",
+      "url": "https://luma.com/6wjswjqu",
+      "start": "2027-01-09T04:30:00.000Z",
+      "end": "2027-01-09T14:30:00.000Z",
+      "venue": "Bruno office, 1st Floor, 453/17/4B, KAS Officers Colony, Roopena Agrahara, Begur Hobli, Bengaluru, Karnataka 560068, India",
+      "coordinates": [
+        12.914121999999999,
+        77.62412440000001
+      ],
+      "precision": "Published venue",
+      "organizer": "Ganesh Patil",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "Bruno Product Hackathon 2027 Think. Build. Innovate. Join us for a one-day hackathon at Bruno's Bengaluru office, where builders come together to solve product challenges around Bruno and build working prototypes using AI. What's in it for you? How does it work? Event details 📅 Saturday, 9 January 2027⏰ 10 AM – 8 PM IST📍 Bruno Office, Bengaluru This is an application-based event. Selected applicants will receive an invitation to participate. Bring your laptop, creativity, and passion for building. See you at Bruno!",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
       "title": "World Models Overnight Hackathon",
       "url": "https://luma.com/2y5hhotz",
       "start": "2027-01-09T06:30:00.000Z",
@@ -135,7 +136,7 @@
       "precision": "Published venue",
       "organizer": "Abhishek Kaushik",
       "fee": "Free",
-      "registration": "open",
+      "registration": "waitlist",
       "partners": null,
       "description": "Most AI hackathons are about building applications on top of models. This one is about training the models themselves. We're bringing together AI researchers and ML engineers in Bangalore to train, fine-tune and experiment with V-JEPA - exploring how machines learn representations of the visual world. 🌙 This is an overnight hackathon! Food, snacks and refreshments will be served, with couches to crash on and dedicated nap rooms available. Feel free to stay overnight, experiment, collaborate and hack at your own pace. Research tracks: The goal ",
       "team": null,
@@ -243,7 +244,7 @@
         77.57601606523637
       ],
       "precision": "Approximate area · address shared by organizer",
-      "organizer": "Patricia Dugan, Quinton Wall, tokens&, Aanchal Mishra",
+      "organizer": "Quinton Wall, tokens&, Aanchal Mishra",
       "fee": "Free",
       "registration": "open",
       "partners": "Sponsored by:",
