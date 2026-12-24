@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-23T06:35:09.962Z",
+  "updatedAt": "2026-12-24T06:46:22.064Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
-      "lastSuccess": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "lastSuccess": "2026-12-24T06:46:22.064Z",
       "eligible": 5,
       "pages": 2,
       "scanned": 75,
       "deferredDetails": 4,
       "detailRequests": 24,
-      "candidates": 55
+      "candidates": 53
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
-      "lastSuccess": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "lastSuccess": "2026-12-24T06:46:22.064Z",
       "eligible": 2,
       "pages": 12,
-      "scanned": 531
+      "scanned": 548
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
-      "lastSuccess": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "lastSuccess": "2026-12-24T06:46:22.064Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 39
+      "scanned": 38
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -44,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
-      "lastSuccess": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "lastSuccess": "2026-12-24T06:46:22.064Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
-      "lastSuccess": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "lastSuccess": "2026-12-24T06:46:22.064Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -62,16 +62,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
-      "lastSuccess": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "lastSuccess": "2026-12-24T06:46:22.064Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1418
+      "scanned": 1417
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-23T06:35:09.962Z",
+      "checkedAt": "2026-12-24T06:46:22.064Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -218,8 +218,8 @@
       "end": "2027-02-21T12:00:00.000Z",
       "venue": "Bengaluru",
       "coordinates": [
-        12.961176281534343,
-        77.57625041861867
+        12.96274831128342,
+        77.58133811843118
       ],
       "precision": "Approximate area · address shared by organizer",
       "organizer": "InnovAshtra",
@@ -240,8 +240,8 @@
       "end": "2027-03-13T13:30:00.000Z",
       "venue": "Bengaluru",
       "coordinates": [
-        12.96143048843873,
-        77.57601606523637
+        12.96274831128342,
+        77.58133811843118
       ],
       "precision": "Approximate area · address shared by organizer",
       "organizer": "Quinton Wall, tokens&, Aanchal Mishra",
