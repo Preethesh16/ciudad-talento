@@ -1,51 +1,50 @@
 {
-  "updatedAt": "2026-12-24T06:46:22.064Z",
+  "updatedAt": "2026-12-25T07:00:54.524Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
-      "lastSuccess": "2026-12-24T06:46:22.064Z",
-      "eligible": 5,
+      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "lastSuccess": "2026-12-25T07:00:54.524Z",
+      "eligible": 7,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 4,
-      "detailRequests": 24,
-      "candidates": 53
+      "detailRequests": 18,
+      "candidates": 56
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
-      "lastSuccess": "2026-12-24T06:46:22.064Z",
+      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "lastSuccess": "2026-12-25T07:00:54.524Z",
       "eligible": 2,
       "pages": 12,
-      "scanned": 548
+      "scanned": 556
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
-      "lastSuccess": "2026-12-24T06:46:22.064Z",
+      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "lastSuccess": "2026-12-25T07:00:54.524Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 38
+      "scanned": 39
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "checkedAt": "2026-12-25T07:00:54.524Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
-      "scanned": 3,
+      "scanned": 2,
       "detail": "moss-inference-hackathon-blb.devpost.com HTTP 403"
     },
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
-      "lastSuccess": "2026-12-24T06:46:22.064Z",
+      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "lastSuccess": "2026-12-25T07:00:54.524Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
-      "lastSuccess": "2026-12-24T06:46:22.064Z",
+      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "lastSuccess": "2026-12-25T07:00:54.524Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -62,16 +61,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
-      "lastSuccess": "2026-12-24T06:46:22.064Z",
+      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "lastSuccess": "2026-12-25T07:00:54.524Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1417
+      "scanned": 1418
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-24T06:46:22.064Z",
+      "checkedAt": "2026-12-25T07:00:54.524Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -165,6 +164,28 @@
       "alsoListed": []
     },
     {
+      "title": "Open Terminal Bengaluru: Pre-Hackathon Workshop | Quad AI x ELECCIO",
+      "url": "https://luma.com/g95x09fh",
+      "start": "2027-01-16T04:30:00.000Z",
+      "end": "2027-01-16T07:30:00.000Z",
+      "venue": "Quad AI School of Technology and Business | Bengaluru, 27th Main Rd, beside RBIH, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102, India",
+      "coordinates": [
+        12.920579199999999,
+        77.6507416
+      ],
+      "precision": "Published venue",
+      "organizer": "QUAD AI, Eleccio",
+      "fee": "Free",
+      "registration": "open",
+      "partners": "Hosted by Quad AI in partnership with ELECCIO.",
+      "description": "Open Terminal, India's hackathon tour, comes to Bengaluru on 5 March. This workshop is your first step. Quad AI and ELECCIO are hosting a hands-on workshop at our HSR campus to get you ready for Open Terminal Season 1. Learn what the hackathon is looking for, meet the ELECCIO team, and get a head start on the prototype you'll need to qualify. HOW IT WORKS Part 1: Workshop at Quad AI, HSR Layout (this event) on Saturday, 16 January Part 2: Open Terminal Bengaluru, an 8-hour offline hackathon at Microsoft's office, on Friday, 5 March WHAT TO EXPE",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
       "title": "Builders & Brews: Hack Edition Bangalore",
       "url": "https://luma.com/builders-5jr3",
       "start": "2027-01-30T04:30:00.000Z",
@@ -191,7 +212,7 @@
       "url": "https://unstop.com/hackathons/inceptrix-30-faculty-of-engineering-and-technology-jain-deemed-to-be-university-1794479",
       "start": "2027-02-18T18:30:00.000Z",
       "end": "2027-02-20T14:30:00.000Z",
-      "deadline": "2026-12-24T18:29:00.000Z",
+      "deadline": "2026-12-31T18:29:47.000Z",
       "venue": "5th km, NH - 209,Jakkasandra Post, Bengaluru - Kanakapura Rd, Bengaluru, Karnataka, 562112, Bangalore",
       "coordinates": null,
       "precision": null,
@@ -210,6 +231,28 @@
           "url": "https://eventopia.in/event/inceptrix-3-0-2027-02-19-20v"
         }
       ]
+    },
+    {
+      "title": "Frontier Stack Summit Hackathon 20 Feb 27 to 25 Feb 27",
+      "url": "https://luma.com/1sqi13gz",
+      "start": "2027-02-20T04:30:00.000Z",
+      "end": "2027-02-20T08:00:00.000Z",
+      "venue": "Bengaluru",
+      "coordinates": [
+        12.96274831128342,
+        77.58133811843118
+      ],
+      "precision": "Approximate area · address shared by organizer",
+      "organizer": "Arifa Khan",
+      "fee": "Paid · see organizer",
+      "registration": "open",
+      "partners": null,
+      "description": "✨ FRONTIER STACK SUMMIT HACKATHON 2027 Coming to India for the first time - An AI hackathon like never before!Whether you deploy sophisticated agent workflows, or orchestrating agents is your hobbyWhether you are addicted to agentic building, or just a curious AI explorerWhether you are a creative enamoured with AI exploits in video and audio, or recreating a big SAAS firm in one afternoon in an app, we have got you covered in 2027. We are bringing together Frontier AI labs, AI infrastructure providers, AI solution architects, FDEs and amazing ",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
     },
     {
       "title": "InnovAshtra 2027 – Bengaluru Edition",
