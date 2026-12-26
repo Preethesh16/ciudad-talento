@@ -1,39 +1,40 @@
 {
-  "updatedAt": "2026-12-25T07:00:54.524Z",
+  "updatedAt": "2026-12-26T06:43:28.396Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
-      "lastSuccess": "2026-12-25T07:00:54.524Z",
-      "eligible": 7,
+      "checkedAt": "2026-12-26T06:43:28.396Z",
+      "lastSuccess": "2026-12-26T06:43:28.396Z",
+      "eligible": 9,
       "pages": 2,
       "scanned": 75,
-      "detailRequests": 18,
-      "candidates": 56
+      "deferredDetails": 2,
+      "detailRequests": 24,
+      "candidates": 53
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
-      "lastSuccess": "2026-12-25T07:00:54.524Z",
+      "checkedAt": "2026-12-26T06:43:28.396Z",
+      "lastSuccess": "2026-12-26T06:43:28.396Z",
       "eligible": 2,
       "pages": 12,
-      "scanned": 556
+      "scanned": 547
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
-      "lastSuccess": "2026-12-25T07:00:54.524Z",
+      "checkedAt": "2026-12-26T06:43:28.396Z",
+      "lastSuccess": "2026-12-26T06:43:28.396Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 39
+      "scanned": 40
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "checkedAt": "2026-12-26T06:43:28.396Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -43,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
-      "lastSuccess": "2026-12-25T07:00:54.524Z",
+      "checkedAt": "2026-12-26T06:43:28.396Z",
+      "lastSuccess": "2026-12-26T06:43:28.396Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -52,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
-      "lastSuccess": "2026-12-25T07:00:54.524Z",
+      "checkedAt": "2026-12-26T06:43:28.396Z",
+      "lastSuccess": "2026-12-26T06:43:28.396Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,8 +62,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
-      "lastSuccess": "2026-12-25T07:00:54.524Z",
+      "checkedAt": "2026-12-26T06:43:28.396Z",
+      "lastSuccess": "2026-12-26T06:43:28.396Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1418
@@ -70,7 +71,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-25T07:00:54.524Z",
+      "checkedAt": "2026-12-26T06:43:28.396Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -101,6 +102,28 @@
       "alsoListed": []
     },
     {
+      "title": "Build With Voqalize",
+      "url": "https://luma.com/tfu3yl4j",
+      "start": "2027-01-02T04:30:00.000Z",
+      "end": "2027-01-02T10:30:00.000Z",
+      "venue": "Obeya Gusto ಒಬೆಯ ಗಸ್ಟೊ, No. L, 367, 5th Main Rd, Sector 6, HSR Layout, Bengaluru, Karnataka 560102, India",
+      "coordinates": [
+        12.915882199999999,
+        77.6325306
+      ],
+      "precision": "Published venue",
+      "organizer": "Abhishek, Voqalize Technologies",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "Build With Voqalize An In-Person, Hands-on Building Experience in Bangalore Voqalize Presents Developers Assemble | Powered by OSCode Build With Voqalize is a hands-on pre-event experience for the Developers Assemble Virtual Buildathon, designed to help developers, students and builders in Bangalore explore Voqalize's technology, understand its capabilities and get started with building real-world applications. Get ready for a day full of learning, building, mentorship and networking at the Voqalize office in HSR Layout, Bangalore! You'll get d",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
       "title": "Bruno Product Hackathon - 2027",
       "url": "https://luma.com/6wjswjqu",
       "start": "2027-01-09T04:30:00.000Z",
@@ -116,6 +139,28 @@
       "registration": "open",
       "partners": null,
       "description": "Bruno Product Hackathon 2027 Think. Build. Innovate. Join us for a one-day hackathon at Bruno's Bengaluru office, where builders come together to solve product challenges around Bruno and build working prototypes using AI. What's in it for you? How does it work? Event details 📅 Saturday, 9 January 2027⏰ 10 AM – 8 PM IST📍 Bruno Office, Bengaluru This is an application-based event. Selected applicants will receive an invitation to participate. Bring your laptop, creativity, and passion for building. See you at Bruno!",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
+      "title": "Face Off Automation: Create Youtube Channel Hackathon",
+      "url": "https://luma.com/my1u7via",
+      "start": "2027-01-09T05:30:00.000Z",
+      "end": "2027-01-09T14:30:00.000Z",
+      "venue": "Hal II",
+      "coordinates": [
+        12.96274831128342,
+        77.6403998974622
+      ],
+      "precision": "Approximate area · address shared by organizer",
+      "organizer": "Vaibhav Maheshwari, HIGHON AI",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "Some of the biggest youtube channels on the internet have never shown you a face. You don’t know who runs them. You watched anyway. ex. Bright Side (44.5M subscribers), Lofi Girl (15.8M), Mr. Nightmare (7.2M), Casually Explained (4.2M), Escaping Ordinary (1.8M subscribers from just 16 videos) are some Faceless channels on Youtube. We are targeting long form content, so the idea is you need to hold attention for atleast >11 minutes. **WHAT THIS IS NOT** This is not AI Video Hackathon, you can use AI, and we promote the use of AI but the ingredie",
       "team": null,
       "hiring": null,
       "jobLinks": [],
