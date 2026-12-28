@@ -1,39 +1,40 @@
 {
-  "updatedAt": "2026-12-27T06:37:34.689Z",
+  "updatedAt": "2026-12-28T07:27:58.168Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
-      "lastSuccess": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "lastSuccess": "2026-12-28T07:27:58.168Z",
       "eligible": 9,
       "pages": 2,
-      "scanned": 75,
-      "detailRequests": 19,
-      "candidates": 55
+      "scanned": 72,
+      "deferredDetails": 8,
+      "detailRequests": 24,
+      "candidates": 53
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
-      "lastSuccess": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "lastSuccess": "2026-12-28T07:27:58.168Z",
       "eligible": 2,
       "pages": 12,
-      "scanned": 556
+      "scanned": 562
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
-      "lastSuccess": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "lastSuccess": "2026-12-28T07:27:58.168Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 40
+      "scanned": 43
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -43,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
-      "lastSuccess": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "lastSuccess": "2026-12-28T07:27:58.168Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -52,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
-      "lastSuccess": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "lastSuccess": "2026-12-28T07:27:58.168Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,8 +62,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
-      "lastSuccess": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "lastSuccess": "2026-12-28T07:27:58.168Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1419
@@ -70,7 +71,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-27T06:37:34.689Z",
+      "checkedAt": "2026-12-28T07:27:58.168Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -222,7 +223,7 @@
       "fee": "Free",
       "registration": "open",
       "partners": "Hosted by Quad AI in partnership with ELECCIO.",
-      "description": "Open Terminal, India's hackathon tour, comes to Bengaluru on 5 March. This workshop is your first step. Quad AI and ELECCIO are hosting a hands-on workshop at our HSR campus to get you ready for Open Terminal Season 1. Learn what the hackathon is looking for, meet the ELECCIO team, and get a head start on the prototype you'll need to qualify. HOW IT WORKS Part 1: Workshop at Quad AI, HSR Layout (this event) on Saturday, 16 January Part 2: Open Terminal Bengaluru, an 8-hour offline hackathon at Microsoft's office, on Friday, 5 March WHAT TO EXPE",
+      "description": "Open Terminal, India's hackathon tour, comes to Bengaluru on 27 March. This workshop is your first step. Quad AI and ELECCIO are hosting a hands-on workshop at our HSR campus to get you ready for Open Terminal Season 1. Learn what the hackathon is looking for, meet the ELECCIO team, and get a head start on the prototype you'll need to qualify. HOW IT WORKS Part 1: Workshop at Quad AI, HSR Layout (this event) on Saturday, 16 January Part 2: Open Terminal Bengaluru, an 8-hour offline hackathon at Microsoft's office, on Saturday, 27 March WHAT TO ",
       "team": null,
       "hiring": null,
       "jobLinks": [],
@@ -277,7 +278,7 @@
       ]
     },
     {
-      "title": "Frontier Stack Summit Hackathon 20 Feb 27 to 25 Feb 27",
+      "title": "Frontier Stack Summit Hackathon 20 Feb 27 to 25 Feb 2027",
       "url": "https://luma.com/1sqi13gz",
       "start": "2027-02-20T04:30:00.000Z",
       "end": "2027-02-20T08:00:00.000Z",
