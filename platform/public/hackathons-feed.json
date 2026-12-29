@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-28T07:27:58.168Z",
+  "updatedAt": "2026-12-29T07:42:34.217Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
-      "lastSuccess": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "lastSuccess": "2026-12-29T07:42:34.217Z",
       "eligible": 9,
       "pages": 2,
-      "scanned": 72,
-      "deferredDetails": 8,
+      "scanned": 75,
+      "deferredDetails": 13,
       "detailRequests": 24,
-      "candidates": 53
+      "candidates": 58
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
-      "lastSuccess": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "lastSuccess": "2026-12-29T07:42:34.217Z",
       "eligible": 2,
       "pages": 12,
-      "scanned": 562
+      "scanned": 565
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
-      "lastSuccess": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "lastSuccess": "2026-12-29T07:42:34.217Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 43
@@ -34,7 +34,7 @@
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -44,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
-      "lastSuccess": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "lastSuccess": "2026-12-29T07:42:34.217Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
-      "lastSuccess": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "lastSuccess": "2026-12-29T07:42:34.217Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -62,8 +62,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
-      "lastSuccess": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "lastSuccess": "2026-12-29T07:42:34.217Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1419
@@ -71,7 +71,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-28T07:27:58.168Z",
+      "checkedAt": "2026-12-29T07:42:34.217Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -158,7 +158,7 @@
       "precision": "Approximate area · address shared by organizer",
       "organizer": "Vaibhav Maheshwari, HIGHON AI",
       "fee": "Free",
-      "registration": "open",
+      "registration": "waitlist",
       "partners": null,
       "description": "Some of the biggest youtube channels on the internet have never shown you a face. You don’t know who runs them. You watched anyway. ex. Bright Side (44.5M subscribers), Lofi Girl (15.8M), Mr. Nightmare (7.2M), Casually Explained (4.2M), Escaping Ordinary (1.8M subscribers from just 16 videos) are some Faceless channels on Youtube. We are targeting long form content, so the idea is you need to hold attention for atleast >11 minutes. **WHAT THIS IS NOT** This is not AI Video Hackathon, you can use AI, and we promote the use of AI but the ingredie",
       "team": null,
