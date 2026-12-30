@@ -1,40 +1,40 @@
 {
-  "updatedAt": "2026-12-29T07:42:34.217Z",
+  "updatedAt": "2026-12-30T07:21:11.055Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
-      "lastSuccess": "2026-12-29T07:42:34.217Z",
-      "eligible": 9,
+      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "eligible": 10,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 13,
+      "deferredDetails": 10,
       "detailRequests": 24,
-      "candidates": 58
+      "candidates": 59
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
-      "lastSuccess": "2026-12-29T07:42:34.217Z",
-      "eligible": 2,
+      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "eligible": 1,
       "pages": 12,
-      "scanned": 565
+      "scanned": 573
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
-      "lastSuccess": "2026-12-29T07:42:34.217Z",
+      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "lastSuccess": "2026-12-30T07:21:11.055Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 43
+      "scanned": 41
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "checkedAt": "2026-12-30T07:21:11.055Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -44,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
-      "lastSuccess": "2026-12-29T07:42:34.217Z",
+      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "lastSuccess": "2026-12-30T07:21:11.055Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
-      "lastSuccess": "2026-12-29T07:42:34.217Z",
+      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "lastSuccess": "2026-12-30T07:21:11.055Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -62,16 +62,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
-      "lastSuccess": "2026-12-29T07:42:34.217Z",
+      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "lastSuccess": "2026-12-30T07:21:11.055Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1419
+      "scanned": 1421
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-29T07:42:34.217Z",
+      "checkedAt": "2026-12-30T07:21:11.055Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -81,26 +81,6 @@
     }
   ],
   "events": [
-    {
-      "title": "BIOFORGE 2026 – Interdisciplinary Healthcare Innovation Hackathon",
-      "url": "https://unstop.com/hackathons/bioforge-2026-interdisciplinary-healthcare-innovation-hackathon-dayananda-sagar-college-of-engineering-dsce-b-1819682",
-      "start": null,
-      "end": "2026-12-30T03:30:00.000Z",
-      "deadline": "2026-11-23T15:30:00.000Z",
-      "venue": "CD SAGAR BUILDING IN DAYANANDA SAGAR COLLEGE OF ENGINEERING , Bangalore Urban",
-      "coordinates": null,
-      "precision": null,
-      "organizer": "Dayananda Sagar College of Engineering (DSCE), Bengaluru",
-      "fee": "Paid · see organizer",
-      "team": "3–4",
-      "registration": "Closed",
-      "description": "About the Hackathon * BioForge 2026 is a seven-day, on-campus interdisciplinary healthcare innovation hackathon bringing together undergraduate students from Biotechnology, Computer Science, Artificial Intelligence, Machine Learning, Biomedical Engineering and allied health-science disciplines. * The hackathon aims to transform real-world healthcare challenges into practical, technology-enabled solutions through interdisciplinary collaboration, innovation and industry mentorship. * Participants will work on challenges involving scattered health",
-      "partners": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Unstop",
-      "alsoListed": []
-    },
     {
       "title": "Build With Voqalize 1.0",
       "url": "https://luma.com/tfu3yl4j",
@@ -112,7 +92,7 @@
         77.6325306
       ],
       "precision": "Published venue",
-      "organizer": "Abhishek, Voqalize Technologies, Niharika B",
+      "organizer": "Abhishek, Voqalize Technologies, Niharika B, Sohum Venkatadri, Petrisha V",
       "fee": "Free",
       "registration": "open",
       "partners": null,
@@ -183,6 +163,28 @@
       "registration": "waitlist",
       "partners": null,
       "description": "Most AI hackathons are about building applications on top of models. This one is about training the models themselves. We're bringing together AI researchers and ML engineers in Bangalore to train, fine-tune and experiment with V-JEPA - exploring how machines learn representations of the visual world. 🌙 This is an overnight hackathon! Food, snacks and refreshments will be served, with couches to crash on and dedicated nap rooms available. Feel free to stay overnight, experiment, collaborate and hack at your own pace. Research tracks: The goal ",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
+      "title": "Paytm ❤️ Ai Community Meetup - Bengaluru",
+      "url": "https://luma.com/f8xl2g3r",
+      "start": "2027-01-09T08:30:00.000Z",
+      "end": "2027-01-09T11:30:00.000Z",
+      "venue": "Primeco The Hub, Sy no 8, Infront of, 2 and 9, Police Station, Sarjapur Main Rd, Bellandur, Bengaluru, Karnataka 560103, India",
+      "coordinates": [
+        12.919896399999999,
+        77.668594
+      ],
+      "precision": "Published venue",
+      "organizer": "Paytm Community",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "🚀 Paytm Ai Community Meetup #2 | Bengaluru We've built together at Build for India, we've met at multiple community events, buildathons and workshops all year. We even met as a community for the first time last month and it was a blast! Was so nice, had to do it twice! Join us for the new year's first Paytm Ai Community Meetup: an evening of builders, AI and conversations that go beyond a hackathon weekend. 📅 9th January, 2027 ⏰ 2:00 PM - 5:00 PM 📍 Paytm Office, Bengaluru What's on: 🎤 Talks from Paytm team members on how we're building with",
       "team": null,
       "hiring": null,
       "jobLinks": [],
