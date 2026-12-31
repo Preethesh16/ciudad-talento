@@ -1,32 +1,31 @@
 {
-  "updatedAt": "2026-12-30T07:21:11.055Z",
+  "updatedAt": "2026-12-31T07:25:47.648Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
-      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "lastSuccess": "2026-12-31T07:25:47.648Z",
       "eligible": 10,
       "pages": 2,
       "scanned": 75,
-      "deferredDetails": 10,
-      "detailRequests": 24,
+      "detailRequests": 20,
       "candidates": 59
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
-      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "lastSuccess": "2026-12-31T07:25:47.648Z",
       "eligible": 1,
       "pages": 12,
-      "scanned": 573
+      "scanned": 565
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
-      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "lastSuccess": "2026-12-31T07:25:47.648Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 41
@@ -34,7 +33,7 @@
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -44,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
-      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "lastSuccess": "2026-12-31T07:25:47.648Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -53,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
-      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "lastSuccess": "2026-12-31T07:25:47.648Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -62,16 +61,16 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
-      "lastSuccess": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "lastSuccess": "2026-12-31T07:25:47.648Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 1421
+      "scanned": 1422
     },
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-30T07:21:11.055Z",
+      "checkedAt": "2026-12-31T07:25:47.648Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -94,9 +93,9 @@
       "precision": "Published venue",
       "organizer": "Abhishek, Voqalize Technologies, Niharika B, Sohum Venkatadri, Petrisha V",
       "fee": "Free",
-      "registration": "open",
+      "registration": "sold-out",
       "partners": null,
-      "description": "Build With Voqalize 1.0 An In-Person, Hands-on Building Experience in Bangalore Voqalize Presents Developers Assemble | Powered by OSCode Build With Voqalize 1.0 is a hands-on pre-event experience for the Developers Assemble Virtual Buildathon, designed to help developers, students and builders in Bangalore explore Voqalize's technology, understand its capabilities and get started with building real-world applications. Get ready for a day full of learning, building, mentorship and networking at the Voqalize office in HSR Layout, Bangalore! You'",
+      "description": "Build With Voqalize 1.0 An In-Person, Hands-on Building Experience in Bangalore with 20,000 Prize Pool Voqalize Presents Developers Assemble | Powered by OSCode Build With Voqalize 1.0 is a hands-on pre-event experience for the Developers Assemble Virtual Buildathon, designed to help developers, students and builders in Bangalore explore Voqalize's technology, understand its capabilities and get started with building real-world applications. Get ready for a day full of learning, building, mentorship and networking at the Voqalize office in HSR ",
       "team": null,
       "hiring": null,
       "jobLinks": [],
@@ -192,6 +191,28 @@
       "alsoListed": []
     },
     {
+      "title": "Gemini Audio Hack",
+      "url": "https://luma.com/txxxdli9",
+      "start": "2027-01-10T03:30:00.000Z",
+      "end": "2027-01-10T13:30:00.000Z",
+      "venue": "Bengaluru, Karnataka, India",
+      "coordinates": [
+        12.962895699999999,
+        77.57754
+      ],
+      "precision": "Published venue",
+      "organizer": "Nilay",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "Join us in Bengaluru for a hackathon with the Google Gemini team, focused on turning the latest Gemini audio models into the next generation of AI applications for India. Voice agents that handle natural interruptions. Live speech translation across 70+ languages. Transcription that holds up in noisy rooms. Custom voices and interactive music. Judges from across Google and the AI community will be joining us, and prizes will be announced soon. Note: This event is fully in-person in Bengaluru. Space is limited. The maximum team size is four. All",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
       "title": "Moss Inference Hackathon (Bengaluru Edition)",
       "url": "https://moss-inference-hackathon-blb.devpost.com/",
       "start": "2027-01-13T05:00:00.000Z",
@@ -223,9 +244,9 @@
       "precision": "Published venue",
       "organizer": "QUAD AI, Eleccio",
       "fee": "Free",
-      "registration": "open",
+      "registration": "waitlist",
       "partners": "Hosted by Quad AI in partnership with ELECCIO.",
-      "description": "Open Terminal, India's hackathon tour, comes to Bengaluru on 27 March. This workshop is your first step. Quad AI and ELECCIO are hosting a hands-on workshop at our HSR campus to get you ready for Open Terminal Season 1. Learn what the hackathon is looking for, meet the ELECCIO team, and get a head start on the prototype you'll need to qualify. HOW IT WORKS Part 1: Workshop at Quad AI, HSR Layout (this event) on Saturday, 16 January Part 2: Open Terminal Bengaluru, an 8-hour offline hackathon at Microsoft's office, on Saturday, 27 March WHAT TO ",
+      "description": "Open Terminal, India's hackathon tour, comes to Bengaluru on 27 March. This workshop is your first step. Quad AI and ELECCIO are hosting a hands-on workshop at our HSR campus to get you ready for Open Terminal Season 1. Learn what the hackathon is looking for and get a head start on the prototype you'll need to qualify. HOW IT WORKSPart 1: Workshop at Quad AI, HSR Layout (this event) on Saturday, 16 JanuaryPart 2: Open Terminal Bengaluru, an 8-hour offline hackathon at Microsoft's office, on Saturday, 27 March WHAT TO EXPECT WHO SHOULD COME Beg",
       "team": null,
       "hiring": null,
       "jobLinks": [],
@@ -295,28 +316,6 @@
       "registration": "open",
       "partners": null,
       "description": "✨ FRONTIER STACK SUMMIT HACKATHON 2027 Coming to India for the first time - An AI hackathon like never before!Whether you deploy sophisticated agent workflows, or orchestrating agents is your hobbyWhether you are addicted to agentic building, or just a curious AI explorerWhether you are a creative enamoured with AI exploits in video and audio, or recreating a big SAAS firm in one afternoon in an app, we have got you covered in 2027. We are bringing together Frontier AI labs, AI infrastructure providers, AI solution architects, FDEs and amazing ",
-      "team": null,
-      "hiring": null,
-      "jobLinks": [],
-      "source": "Luma",
-      "alsoListed": []
-    },
-    {
-      "title": "InnovAshtra 2027 – Bengaluru Edition",
-      "url": "https://luma.com/q23smtb2",
-      "start": "2027-02-20T04:30:00.000Z",
-      "end": "2027-02-21T12:00:00.000Z",
-      "venue": "Bengaluru",
-      "coordinates": [
-        12.96274831128342,
-        77.58133811843118
-      ],
-      "precision": "Approximate area · address shared by organizer",
-      "organizer": "InnovAshtra",
-      "fee": "Free",
-      "registration": "open",
-      "partners": null,
-      "description": "Your Idea. Your Innovation. India's Future. What happens when curious minds, ambitious builders, creative thinkers and passionate problem solvers from across India come together with one common purpose — innovation? Welcome to Innovashtra 2027, a national-level, multi-domain hackathon designed to bring together students, working professionals, developers, designers, researchers, entrepreneurs and independent innovators to solve real-world challenges and build meaningful solutions. Innovashtra is more than a hackathon. It is a national innovatio",
       "team": null,
       "hiring": null,
       "jobLinks": [],
