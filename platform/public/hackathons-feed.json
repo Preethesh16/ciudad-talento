@@ -1,39 +1,39 @@
 {
-  "updatedAt": "2026-12-31T07:25:47.648Z",
+  "updatedAt": "2027-01-01T07:41:05.028Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
-      "lastSuccess": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "lastSuccess": "2027-01-01T07:41:05.028Z",
       "eligible": 10,
       "pages": 2,
       "scanned": 75,
-      "detailRequests": 20,
+      "detailRequests": 24,
       "candidates": 59
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
-      "lastSuccess": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "lastSuccess": "2027-01-01T07:41:05.028Z",
       "eligible": 1,
       "pages": 12,
-      "scanned": 565
+      "scanned": 552
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
-      "lastSuccess": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "lastSuccess": "2027-01-01T07:41:05.028Z",
       "eligible": 0,
       "pages": 5,
-      "scanned": 41
+      "scanned": 37
     },
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -43,8 +43,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
-      "lastSuccess": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "lastSuccess": "2027-01-01T07:41:05.028Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -52,8 +52,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
-      "lastSuccess": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "lastSuccess": "2027-01-01T07:41:05.028Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,8 +61,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
-      "lastSuccess": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "lastSuccess": "2027-01-01T07:41:05.028Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1422
@@ -70,7 +70,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2026-12-31T07:25:47.648Z",
+      "checkedAt": "2027-01-01T07:41:05.028Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -264,7 +264,7 @@
         77.6445548
       ],
       "precision": "Published venue",
-      "organizer": "Tavily Events, Abhishek Singh, Nandinee",
+      "organizer": "Tavily Events, Nandinee",
       "fee": "Free",
       "registration": "open",
       "partners": null,
@@ -277,28 +277,21 @@
     },
     {
       "title": "Inceptrix 3.0",
-      "url": "https://unstop.com/hackathons/inceptrix-30-faculty-of-engineering-and-technology-jain-deemed-to-be-university-1794479",
+      "url": "https://eventopia.in/event/inceptrix-3-0-2027-02-19-20v",
       "start": "2027-02-18T18:30:00.000Z",
-      "end": "2027-02-20T14:30:00.000Z",
-      "deadline": "2026-12-31T18:29:47.000Z",
-      "venue": "5th km, NH - 209,Jakkasandra Post, Bengaluru - Kanakapura Rd, Bengaluru, Karnataka, 562112, Bangalore",
+      "end": "2027-02-20T18:29:59.000Z",
       "coordinates": null,
       "precision": null,
-      "organizer": "Faculty of Engineering and Technology, Jain Deemed to be University",
+      "venue": "JAIN - Faculty of Engineering and Technology, Jain Global Campus, Bengaluru",
+      "organizer": null,
       "fee": "Round 1 idea and prototype submission is 100% free of charge for all teams. For the top 120 shortlisted teams selected for the on-ground 24-hour final round at Bengaluru, a nominal confirmed seat registration fee of ₹1,000 per team applies (payable between January 11 and January 20, 2027).",
-      "team": "4–5",
-      "registration": "STARTED",
-      "description": "INCEPTRIX 3.0 – Innovations Begin for a Better Nation 19th–20th February 2027 | JAIN (Deemed-to-be-University), Bengaluru INCEPTRIX 3.0 is the flagship innovation and technology hackathon organised by the Tech Council, Faculty of Engineering & Technology, JAIN (Deemed-to-be-University), Bengaluru. Building upon the success of its previous editions, INCEPTRIX returns with a vision to bring together aspiring innovators, developers, designers, and problem-solvers to transform creative ideas into impactful technological solutions. With a total priz",
       "partners": null,
+      "description": "Inceptrix 3.0 is a 24-hour international-level open-innovation hackathon hosted by the Technical Council at the School of Faculty of Engineering and Technology (JU-FET), JAIN (Deemed-to-be-University), Bengaluru. Centered around the theme \"Intelligence Unbound : Beyond Every Boundary\" the hackathon challenges student builders to conceptualize, engineer, and pitch functional prototypes from scratch across advanced technological frontiers—including Artificial Intelligence, FinTech, Cyber Security, Web3, Smart Infrastructure, Healthcare, and Susta",
+      "team": null,
       "hiring": null,
       "jobLinks": [],
-      "source": "Unstop",
-      "alsoListed": [
-        {
-          "source": "Eventopia",
-          "url": "https://eventopia.in/event/inceptrix-3-0-2027-02-19-20v"
-        }
-      ]
+      "source": "Eventopia",
+      "alsoListed": []
     },
     {
       "title": "Frontier Stack Summit Hackathon 20 Feb 27 to 25 Feb 2027",
@@ -360,6 +353,26 @@
       "hiring": null,
       "jobLinks": [],
       "source": "Eventopia",
+      "alsoListed": []
+    },
+    {
+      "title": "ASTRAVA v2",
+      "url": "https://unstop.com/hackathons/astrava-v2-dr-ambedkar-institute-of-technology-dr-ait-bangalore-1880576",
+      "start": null,
+      "end": "2027-03-25T06:30:00.000Z",
+      "deadline": "2027-02-20T18:29:00.000Z",
+      "venue": "Dr. Ambedkar Institute of Technology, Outer Ring Road, Near Gnana Bharathi, Naagarabhaavi, 560056, Bangalore Urban",
+      "coordinates": null,
+      "precision": null,
+      "organizer": "Dr. Ambedkar Institute of Technology (Dr. AIT), Bangalore",
+      "fee": "Free",
+      "team": "2–4",
+      "registration": "STARTED",
+      "description": "ASTRAVA v2 is a 24-hour national-level hackathon organized by the School of Computer Science and Engineering, Dr. Ambedkar Institute of Technology (Dr. AIT), Bengaluru. Built around innovation, emerging technologies, and real-world problem-solving, ASTRAVA brings together student innovators from across the country to develop impactful technology-driven solutions. Participants will collaborate, ideate, build prototypes, and present their solutions across multiple domains of Artificial Intelligence and advanced technology, with opportunities to l",
+      "partners": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Unstop",
       "alsoListed": []
     }
   ]
