@@ -1,31 +1,32 @@
 {
-  "updatedAt": "2027-01-01T07:41:05.028Z",
+  "updatedAt": "2027-01-02T07:13:14.339Z",
   "checks": [
     {
       "source": "Luma",
       "ok": true,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
-      "lastSuccess": "2027-01-01T07:41:05.028Z",
-      "eligible": 10,
+      "checkedAt": "2027-01-02T07:13:14.339Z",
+      "lastSuccess": "2027-01-02T07:13:14.339Z",
+      "eligible": 11,
       "pages": 2,
       "scanned": 75,
+      "deferredDetails": 6,
       "detailRequests": 24,
-      "candidates": 59
+      "candidates": 61
     },
     {
       "source": "Unstop",
       "ok": true,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
-      "lastSuccess": "2027-01-01T07:41:05.028Z",
+      "checkedAt": "2027-01-02T07:13:14.339Z",
+      "lastSuccess": "2027-01-02T07:13:14.339Z",
       "eligible": 1,
       "pages": 12,
-      "scanned": 552
+      "scanned": 555
     },
     {
       "source": "Devfolio",
       "ok": true,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
-      "lastSuccess": "2027-01-01T07:41:05.028Z",
+      "checkedAt": "2027-01-02T07:13:14.339Z",
+      "lastSuccess": "2027-01-02T07:13:14.339Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 37
@@ -33,7 +34,7 @@
     {
       "source": "Devpost",
       "ok": false,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "checkedAt": "2027-01-02T07:13:14.339Z",
       "lastSuccess": "2026-12-14T14:56:58.723Z",
       "eligible": 1,
       "pages": 2,
@@ -43,8 +44,8 @@
     {
       "source": "Cerebral Valley",
       "ok": true,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
-      "lastSuccess": "2027-01-01T07:41:05.028Z",
+      "checkedAt": "2027-01-02T07:13:14.339Z",
+      "lastSuccess": "2027-01-02T07:13:14.339Z",
       "eligible": 0,
       "pages": 1,
       "scanned": 63
@@ -52,8 +53,8 @@
     {
       "source": "Eventopia",
       "ok": true,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
-      "lastSuccess": "2027-01-01T07:41:05.028Z",
+      "checkedAt": "2027-01-02T07:13:14.339Z",
+      "lastSuccess": "2027-01-02T07:13:14.339Z",
       "eligible": 2,
       "pages": 11,
       "scanned": 10
@@ -61,8 +62,8 @@
     {
       "source": "Google Developer Groups",
       "ok": true,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
-      "lastSuccess": "2027-01-01T07:41:05.028Z",
+      "checkedAt": "2027-01-02T07:13:14.339Z",
+      "lastSuccess": "2027-01-02T07:13:14.339Z",
       "eligible": 0,
       "pages": 5,
       "scanned": 1422
@@ -70,7 +71,7 @@
     {
       "source": "X",
       "ok": false,
-      "checkedAt": "2027-01-01T07:41:05.028Z",
+      "checkedAt": "2027-01-02T07:13:14.339Z",
       "lastSuccess": null,
       "eligible": 0,
       "pages": 0,
@@ -96,6 +97,28 @@
       "registration": "sold-out",
       "partners": null,
       "description": "Build With Voqalize 1.0 An In-Person, Hands-on Building Experience in Bangalore with 20,000 Prize Pool Voqalize Presents Developers Assemble | Powered by OSCode Build With Voqalize 1.0 is a hands-on pre-event experience for the Developers Assemble Virtual Buildathon, designed to help developers, students and builders in Bangalore explore Voqalize's technology, understand its capabilities and get started with building real-world applications. Get ready for a day full of learning, building, mentorship and networking at the Voqalize office in HSR ",
+      "team": null,
+      "hiring": null,
+      "jobLinks": [],
+      "source": "Luma",
+      "alsoListed": []
+    },
+    {
+      "title": "10 Thousand Steps with Stablecorp",
+      "url": "https://luma.com/lsmvv6f1",
+      "start": "2027-01-03T03:00:00.000Z",
+      "end": "2027-01-03T05:30:00.000Z",
+      "venue": "Sri Chamarajendra Park, Nunegundlapalli, Ambedkar Veedhi, Bengaluru, Karnataka 560001, India",
+      "coordinates": [
+        12.976838330607118,
+        77.59882015439399
+      ],
+      "precision": "Published venue",
+      "organizer": "Stablecorp, frikinomad",
+      "fee": "Free",
+      "registration": "open",
+      "partners": null,
+      "description": "We're the team behind Stablecorp. We won Colosseum's Frontier hackathon, raised from Silicon Valley. 65 companies in 13 countries now run on Stablecorp. We learned most of it the hard way: the story, the raise, the cap table, the first customers. We did this, and now we want to help you do it. 15 founders. A 4 km walk through Cubbon Park. Breakfast after, on us. No pitches, no panels. We meet at 8:30, walk for 45 minutes, then sit down for breakfast nearby. You're home by 10:30. For founders building for global customers from India. Kept to 15,",
       "team": null,
       "hiring": null,
       "jobLinks": [],
